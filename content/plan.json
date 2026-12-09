@@ -27,7 +27,7 @@
    "status": "scheduled",
    "video": "videos/d01-s1.mp4",
    "title": "Your TV remote has a secret light 👀 #shorts",
-   "description": "Your TV remote talks to your TV with invisible infrared light. Every button blinks its own secret code, tens of thousands of flickers every second, and a little sensor on the TV decodes it. Try it: point your remote at your phone's front camera and press a button!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "description": "Your TV remote talks to your TV with invisible infrared light. Every button blinks its own secret code, tens of thousands of flickers every second, and a little sensor on the TV decodes it. Try it: point your remote at your phone's front camera and press a button!\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
    "tags": [
     "tv remote",
     "infrared",
@@ -107,7 +107,7 @@
    "status": "scheduled",
    "video": "videos/d01-s2.mp4",
    "title": "Why your phone screen goes black at your ear 📞 #shorts",
-   "description": "A tiny proximity sensor at the top of your phone shines invisible infrared light. When your ear comes close, the light bounces back into a detector, so the phone switches the touchscreen off and your cheek can't press anything. Try it on your next call: cover the top of your phone with a finger!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "description": "A tiny proximity sensor at the top of your phone shines invisible infrared light. When your ear comes close, the light bounces back into a detector, so the phone switches the touchscreen off and your cheek can't press anything. Try it on your next call: cover the top of your phone with a finger!\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
    "tags": [
     "proximity sensor",
     "phone screen turns off during call",
@@ -147,7 +147,7 @@
    "status": "scheduled",
    "video": "videos/d02-s1.mp4",
    "title": "How Face ID sees you in the dark 🌙 #shorts",
-   "description": "iPhones with Face ID have a tiny dot projector that sprays over 30,000 invisible infrared dots across your face. An infrared camera reads how the dots bend around your nose, cheeks and chin, builds a 3D map, and checks it against the one saved when you set it up. That's why it works in the dark, and why a flat photo can't fool it.\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "description": "iPhones with Face ID have a tiny dot projector that sprays over 30,000 invisible infrared dots across your face. An infrared camera reads how the dots bend around your nose, cheeks and chin, builds a 3D map, and checks it against the one saved when you set it up. That's why it works in the dark, and why a flat photo can't fool it.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
    "tags": [
     "face id",
     "how face id works",
@@ -186,10 +186,10 @@
     "check": "Bosch Sensortec or STMicroelectronics accelerometer explainers"
    },
    "linked_long": "d01-long",
-   "status": "made",
+   "status": "scheduled",
    "video": "videos/d02-s2.mp4",
    "title": "How your phone knows which way is up 📱 #shorts",
-   "description": "Inside your phone is an accelerometer: a tiny weight hanging on springs thinner than a human hair, between rows of comb-like fingers. When the weight shifts, the gaps change and the chip measures it with electricity. Gravity always pulls the weight down, so your phone knows which way is up, and it counts your steps too!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "description": "Inside your phone is an accelerometer: a tiny weight hanging on springs thinner than a human hair, between rows of comb-like fingers. When the weight shifts, the gaps change and the chip measures it with electricity. Gravity always pulls the weight down, so your phone knows which way is up, and it counts your steps too!\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
    "tags": [
     "accelerometer",
     "screen rotation",
@@ -204,10 +204,10 @@
     "tech facts"
    ],
    "upload": {
-    "status": "pending",
-    "video_id": null,
-    "scheduled_for": null,
-    "note": null
+    "status": "scheduled",
+    "video_id": "rzuwrHD7qY8",
+    "scheduled_for": "2026-12-11 19:30 +05:30",
+    "note": "Uploaded 2026-12-09 from the Claude browser with __ts.uploadOne."
    },
    "project": "pipeline/shorts/d2s2"
   },
@@ -227,10 +227,10 @@
     "category": "Shopping",
     "check": "GS1 (the barcode standards organisation)"
    },
-   "status": "made",
+   "status": "scheduled",
    "video": "videos/d03-s1.mp4",
    "title": "What the lines on a barcode really mean 🔍 #shorts",
-   "description": "A barcode is really a number: the widths of the black bars and white gaps stand for digits. The scanner's red light bounces brightly off the gaps and barely off the bars, a sensor turns that pattern back into the number, and the shop's computer looks up the product and its price. Plot twist: the price isn't in the barcode at all! The first product ever scanned was a pack of chewing gum in 1974.\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "description": "A barcode is really a number: the widths of the black bars and white gaps stand for digits. The scanner's red light bounces brightly off the gaps and barely off the bars, a sensor turns that pattern back into the number, and the shop's computer looks up the product and its price. Plot twist: the price isn't in the barcode at all! The first product ever scanned was a pack of chewing gum in 1974.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
    "tags": [
     "barcode",
     "how barcodes work",
@@ -245,10 +245,10 @@
     "tech facts"
    ],
    "upload": {
-    "status": "pending",
-    "video_id": null,
-    "scheduled_for": null,
-    "note": null
+    "status": "scheduled",
+    "video_id": "K0fx6M0iHzk",
+    "scheduled_for": "2026-12-12 07:00 +05:30",
+    "note": "Uploaded 2026-12-09 from the Claude browser with __ts.uploadOne."
    },
    "project": "pipeline/shorts/d3s1"
   },

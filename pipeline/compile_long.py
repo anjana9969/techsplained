@@ -5,7 +5,7 @@
 spec.json:
 {
   "segments": [
-    {"project": "d01-long-intro"},                       # a whole project (rendered without progress bar)
+    {"project": "d01-long-intro", "chapter": "Intro"},   # a whole project (rendered without progress bar)
     {"project": "d1s2", "beats": [1, 10]},               # beats 1..10 of an existing Short (skips its CTA and closer)
     {"project": "d01-long-ch2"},
     ...
@@ -13,6 +13,8 @@ spec.json:
   ]
 }
 Each project lives in pipeline/shorts/<project>/ (script.py, scenes.js, sfx.py, index.html).
+"chapter" (optional) names the segment in the YouTube chapter list written to <out>.chapters.txt
+(YouTube needs the first chapter at 0:00, at least 3 chapters, each at least 10 seconds).
 The script renders each segment (no progress bar), cuts its audio from the project's mix,
 fades the music out at the cut, joins everything and normalises loudness to -14 LUFS.
 """
@@ -35,6 +37,7 @@ def run(cmd):
 
 
 seg_files = []
+chapters, t_acc = [], 0.0
 for k, seg in enumerate(spec["segments"]):
     pid = seg["project"]
     sd = f"shorts/{pid}"
@@ -57,6 +60,9 @@ for k, seg in enumerate(spec["segments"]):
          "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"afade=t=out:st={fade:.3f}:d=0.45", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-shortest", seg_out])
     seg_files.append(seg_out)
+    if seg.get("chapter"):
+        chapters.append((t_acc, seg["chapter"]))
+    t_acc += dur
 
 lst = os.path.join(work, "list.txt")
 with open(lst, "w") as fh:
@@ -68,3 +74,8 @@ run(["ffmpeg", "-v", "error", "-y", "-i", joined, "-map", "0:v", "-map", "0:a", 
      "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out + ".tmp.mp4"])
 os.replace(out + ".tmp.mp4", out)
 print("wrote", out)
+if chapters:
+    lines = [f"{int(t // 60)}:{int(t % 60):02d} {title}" for t, title in chapters]
+    cpath = os.path.splitext(out)[0] + ".chapters.txt"
+    open(cpath, "w").write("\n".join(lines) + "\n")
+    print("chapters:\n" + "\n".join(lines))

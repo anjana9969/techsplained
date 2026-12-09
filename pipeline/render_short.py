@@ -39,7 +39,7 @@ with sync_playwright() as p:
             pg.screenshot(path=f"{d}/{k:05d}.jpg", type="jpeg", quality=92)
         tmp = f"{RD}/scene_{i:02d}.tmp.mp4"
         r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{d}/%05d.jpg",
-                            "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp])
+                            "-c:v", "libx264", "-crf", "22", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS), tmp])
         if r.returncode == 0:
             os.replace(tmp, f"{RD}/scene_{i:02d}.mp4")
         print(f"scene {i+1}: {f1-f0} frames in {time.time()-t0:.1f}s", flush=True)
