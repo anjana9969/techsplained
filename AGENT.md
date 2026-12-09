@@ -68,6 +68,22 @@ Goal: every item with `status: "made"` and `upload.status: "pending"` gets uploa
 5. Rebuild the `media` branch without the uploaded videos (one fresh orphan commit, force-push).
 6. Open the Shorts list (`.../videos/short`) and check each one shows Scheduled with the right date (a brand-new upload can show "Pending" while it processes; that is fine).
 
+## Rebuilding the media branch (both run types)
+
+The branch must end up holding exactly the videos of items whose `upload.status` is `pending`: new ones from this run plus any older ones still waiting. Get the older ones from the current branch first:
+
+```bash
+cd /home/claude/techsplained && git fetch --depth 1 origin media:refs/remotes/origin/media
+rm -rf /tmp/media && mkdir -p /tmp/media/videos && cd /tmp/media && git init -q -b media
+git remote add origin https://github.com/anjana9969/techsplained
+# for each pending item: copy a freshly made file, or keep the old one:
+git -C /home/claude/techsplained show origin/media:videos/<id>.mp4 > videos/<id>.mp4
+printf '# Videos waiting to be uploaded\n' > README.md
+git add -A && git commit -q -m "Pending uploads: <ids>" && git push -q -f origin media
+```
+
+Before pushing `main`, run `git pull --rebase origin main` in case another run pushed in the meantime.
+
 ## Rules
 
 - Never type passwords or verification codes. Never change account, channel or security settings.
