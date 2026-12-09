@@ -168,11 +168,11 @@ T.statement = (o) => (lt, t) => {
   if (o.prop) drawProp(o.prop, 540, o.propY || 1600, o.s || 0.55, t);
   overlays(o, t);
 };
-// Chapter title card for long videos.
+// Chapter title card for long videos. o.kicker replaces the "CHAPTER n" line (e.g. 'SENSOR 3').
 T.chapter = (o) => (lt, t) => {
   themeBg(o.theme || 'dark', t, o.seed || 81);
   const p = eob(prog(lt, 0.05, 0.45));
-  txt('CHAPTER ' + o.n, 540, 820, 64, COL.cyan, { font: 'Plex', weight: 600 });
+  txt(o.kicker || ('CHAPTER ' + o.n), 540, 820, 64, COL.cyan, { font: 'Plex', weight: 600 });
   ctx.save(); ctx.translate(540, 1050); ctx.scale(p, p);
   (o.lines || [o.title]).forEach((ln, i, arr) => txt(ln, 0, (i - (arr.length - 1) / 2) * 120, 104, COL.yellow, { stroke: 14 }));
   ctx.restore();

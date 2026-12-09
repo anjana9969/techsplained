@@ -1,0 +1,15 @@
+{
+  "segments": [
+    {"project": "d01-long-intro", "beats": [1, 4], "chapter": "Your phone's hidden senses"},
+    {"project": "d01-long-intro", "beats": [5, 5], "chapter": "1. Motion sensor"},
+    {"project": "d2s2", "beats": [1, 9]},
+    {"project": "d01-long-c2", "chapter": "2. Proximity sensor"},
+    {"project": "d1s2", "beats": [1, 10]},
+    {"project": "d01-long-ch3", "chapter": "3. Light sensor"},
+    {"project": "d01-long-ch4", "chapter": "4 and 5. Compass and air pressure sensor"},
+    {"project": "d01-long-ch5", "chapter": "6. GPS"},
+    {"project": "d01-long-c7", "chapter": "7. Face scanner"},
+    {"project": "d2s1", "beats": [1, 9]},
+    {"project": "d01-long-outro", "chapter": "Recap"}
+  ]
+}

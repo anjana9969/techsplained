@@ -221,3 +221,82 @@ function cushion(x, y, rot, a) {
   ctx.restore();
 }
 
+
+// ---------------- x-ray phone with its sensors (long video: every sensor in your phone) ----------------
+// Chip spots in phone-local coordinates (phone 460 x 940). Label spots (lx, ly, align) assume the phone at (540, 1180), s = 0.8.
+const XCHIPS = {
+  face:    { x: 0,    y: -390, w: 170, h: 46,  col: '#FF4FA8', name: 'FACE SCANNER', lx: 560, ly: 720, al: 'left' },
+  light:   { x: -150, y: -390, w: 52,  h: 46,  col: '#FFD93D', name: 'LIGHT', lx: 40, ly: 850, al: 'left' },
+  prox:    { x: 150,  y: -390, w: 52,  h: 46,  col: '#FF2DAA', name: 'PROXIMITY', lx: 1040, ly: 850, al: 'right' },
+  motion:  { x: -95,  y: -90,  w: 116, h: 116, col: '#3EE7FF', name: 'MOTION', lx: 40, ly: 1080, al: 'left' },
+  compass: { x: 105,  y: -170, w: 92,  h: 92,  col: '#5CFF8A', name: 'COMPASS', lx: 1040, ly: 1010, al: 'right' },
+  baro:    { x: 105,  y: 40,   w: 92,  h: 92,  col: '#9B5CFF', name: 'PRESSURE', lx: 1040, ly: 1250, al: 'right' },
+  gps:     { x: -40,  y: 250,  w: 150, h: 100, col: '#FF9A3D', name: 'GPS', lx: 40, ly: 1450, al: 'left' },
+};
+// o.lit / o.labels: {key: 0..1}; o.open: 0..1 slides the front glass away; o.rot in degrees.
+function xrayPhone(x, y, s, t, o = {}) {
+  const w = 460, h = 940, lit = o.lit || {}, open = clamp(o.open === undefined ? 1 : o.open);
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.45; blob(0, h / 2 + 20, 330, '#000000', 0.6); ctx.restore();
+  RR(-w / 2, -h / 2, w, h, 70); let g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#08303A'); g.addColorStop(1, '#061A2E');
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = rgba(COL.cyan, 0.9); ctx.stroke();
+  ctx.save(); RR(-w / 2 + 16, -h / 2 + 16, w - 32, h - 32, 56); ctx.clip();
+  ctx.strokeStyle = rgba(COL.cyan, 0.14); ctx.lineWidth = 3;
+  for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(i * 44, -h / 2); ctx.lineTo(i * 44, h / 2); ctx.stroke(); }
+  for (let j = -11; j <= 11; j++) { ctx.beginPath(); ctx.moveTo(-w / 2, j * 44); ctx.lineTo(w / 2, j * 44); ctx.stroke(); }
+  // gold traces between chips
+  ctx.strokeStyle = 'rgba(255,214,120,0.35)'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+  [[[-95, -32], [-95, 120], [-40, 200]], [[105, -124], [105, -6]], [[-37, -90], [60, -90], [60, -170]], [[-150, -367], [-150, -200], [-95, -148]], [[0, -367], [0, -250], [105, -216]]]
+    .forEach(pth => { ctx.beginPath(); pth.forEach(([a, b], i) => i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.stroke(); });
+  // battery
+  RR(-170, 360 - 30, 340, 70, 14); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.restore();
+  for (const [k, c] of Object.entries(XCHIPS)) {
+    const p = clamp(lit[k] || 0);
+    if (p > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(c.x, c.y, 150 * (0.6 + 0.4 * p), c.col, 0.55 * p); ctx.restore(); }
+    ctx.fillStyle = 'rgba(200,210,230,0.55)';
+    const pins = Math.max(2, Math.round(c.w / 26));
+    for (let i = 0; i < pins; i++) { const px = c.x - c.w / 2 + (i + 0.5) * c.w / pins; ctx.fillRect(px - 3, c.y - c.h / 2 - 9, 6, 9); ctx.fillRect(px - 3, c.y + c.h / 2, 6, 9); }
+    RR(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h, 10); ctx.fillStyle = '#0B0E14'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = p > 0 ? c.col : 'rgba(255,255,255,0.35)'; ctx.stroke();
+    if (p > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(c.x, c.y, Math.min(c.w, c.h) * 0.6, '#FFFFFF', 0.45 * p); ctx.restore(); }
+  }
+  ctx.restore();
+  if (open < 1) { // the phone's front (glass + screen) sliding off to the right
+    ctx.save(); ctx.globalAlpha = 1 - open;
+    callPhone({ x: x + open * 760, y: y - open * 160, s, rot: (o.rot || 0) + open * 28, t, content: homeScreen });
+    ctx.restore();
+  }
+  for (const [k, p] of Object.entries(o.labels || {})) {
+    const c = XCHIPS[k]; if (!c || p <= 0) continue;
+    label(c.name, x + c.x * s, y + c.y * s, c.lx, c.ly, p, c.col, c.al);
+  }
+}
+
+// ---------------- map app screen (phone content) ----------------
+// o.heading: direction of the blue dot's cone in degrees (0 = up); o.dx/o.dy move the dot.
+function mapScreen(o = {}) {
+  return (w, h, t) => {
+    ctx.fillStyle = '#E9EEF1'; ctx.fillRect(-w / 2, -h / 2, w, h);
+    RR(-w / 2 + 24, -h / 2 + 110, 190, 230, 34); ctx.fillStyle = '#BFE6B3'; ctx.fill();
+    RR(60, 170, 170, 190, 30); ctx.fillStyle = '#BFE6B3'; ctx.fill();
+    ctx.fillStyle = '#A9D5F6'; ctx.beginPath(); ctx.moveTo(w / 2, -40); ctx.bezierCurveTo(80, 40, 20, 260, -w / 2, 330);
+    ctx.lineTo(-w / 2, 420); ctx.bezierCurveTo(70, 350, 150, 120, w / 2, 60); ctx.closePath(); ctx.fill();
+    ctx.lineCap = 'round';
+    [[-w / 2, -150, w / 2, -110, 22], [-60, -h / 2, -20, h / 2, 22], [120, -h / 2, 150, h / 2, 16], [-w / 2, 160, w / 2, 230, 16]].forEach(([a, b, c, d, lw]) => {
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = lw + 8; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
+    });
+    ctx.strokeStyle = '#FFC95C'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-w / 2, -150); ctx.lineTo(w / 2, -110); ctx.stroke();
+    // search bar
+    RR(-w / 2 + 30, -h / 2 + 34, w - 60, 62, 31); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    txt('Search here', -w / 2 + 70, -h / 2 + 66, 26, '#80868B', { align: 'left', font: 'Plex', weight: 600 });
+    // blue dot + heading cone
+    const dx = o.dx || 0, dy = o.dy === undefined ? 40 : o.dy, hd = ((o.heading || 0) - 90) * Math.PI / 180;
+    ctx.save(); ctx.translate(dx, dy);
+    const cg = ctx.createRadialGradient(0, 0, 10, 0, 0, 170); cg.addColorStop(0, 'rgba(26,115,232,0.55)'); cg.addColorStop(1, 'rgba(26,115,232,0)');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 170, hd - 0.5, hd + 0.5); ctx.closePath(); ctx.fill();
+    const pr = (t % 1.6) / 1.6; circ(0, 0, 24 + 60 * pr); ctx.fillStyle = `rgba(26,115,232,${0.35 * (1 - pr)})`; ctx.fill();
+    circ(0, 0, 26); ctx.fillStyle = '#FFFFFF'; ctx.fill(); circ(0, 0, 19); ctx.fillStyle = '#1A73E8'; ctx.fill();
+    ctx.restore();
+  };
+}

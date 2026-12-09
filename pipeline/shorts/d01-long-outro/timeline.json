@@ -1,0 +1,550 @@
+{
+ "duration": 16.049,
+ "fps": 30,
+ "beats": [
+  {
+   "id": 1,
+   "start": 0.12,
+   "end": 8.647,
+   "scene_start": 0.0,
+   "scene_end": 8.967
+  },
+  {
+   "id": 2,
+   "start": 9.087,
+   "end": 11.881,
+   "scene_start": 8.967,
+   "scene_end": 12.201
+  },
+  {
+   "id": 3,
+   "start": 12.321,
+   "end": 15.649,
+   "scene_start": 12.201,
+   "scene_end": 16.049
+  }
+ ],
+ "sentences": [
+  {
+   "beat": 1,
+   "speaker": "F",
+   "start": 0.12,
+   "end": 5.027,
+   "words": [
+    {
+     "w": "Motion,",
+     "s": 0.12,
+     "e": 0.73,
+     "key": true,
+     "col": "c",
+     "emoji": false
+    },
+    {
+     "w": "proximity,",
+     "s": 0.82,
+     "e": 1.48,
+     "key": true,
+     "col": "p",
+     "emoji": false
+    },
+    {
+     "w": "light,",
+     "s": 1.69,
+     "e": 1.98,
+     "key": true,
+     "col": "y",
+     "emoji": false
+    },
+    {
+     "w": "compass,",
+     "s": 2.25,
+     "e": 2.735,
+     "key": true,
+     "col": "g",
+     "emoji": false
+    },
+    {
+     "w": "air",
+     "s": 2.735,
+     "e": 3.014,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "pressure,",
+     "s": 3.014,
+     "e": 3.499,
+     "key": true,
+     "col": "p",
+     "emoji": false
+    },
+    {
+     "w": "GPS,",
+     "s": 3.499,
+     "e": 4.191,
+     "key": true,
+     "col": "o",
+     "emoji": false
+    },
+    {
+     "w": "and",
+     "s": 4.191,
+     "e": 4.469,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "your",
+     "s": 4.469,
+     "e": 4.748,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "face.",
+     "s": 4.748,
+     "e": 5.027,
+     "key": true,
+     "col": "p",
+     "emoji": false
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "speaker": "F",
+   "start": 5.447,
+   "end": 8.647,
+   "words": [
+    {
+     "w": "That's",
+     "s": 5.447,
+     "e": 5.694,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "7",
+     "s": 5.694,
+     "e": 6.125,
+     "key": true,
+     "col": "y",
+     "emoji": false
+    },
+    {
+     "w": "hidden",
+     "s": 6.125,
+     "e": 6.556,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "senses,",
+     "s": 6.556,
+     "e": 6.987,
+     "key": true,
+     "col": "c",
+     "emoji": false
+    },
+    {
+     "w": "in",
+     "s": 7.297,
+     "e": 7.497,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "the",
+     "s": 7.497,
+     "e": 7.697,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "phone",
+     "s": 7.697,
+     "e": 7.897,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "in",
+     "s": 7.897,
+     "e": 8.098,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "your",
+     "s": 8.098,
+     "e": 8.298,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "pocket!",
+     "s": 8.298,
+     "e": 8.647,
+     "key": true,
+     "col": "g",
+     "emoji": false
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "speaker": "F",
+   "start": 9.087,
+   "end": 11.881,
+   "words": [
+    {
+     "w": "Like",
+     "s": 9.087,
+     "e": 9.353,
+     "key": true,
+     "col": "c",
+     "emoji": false
+    },
+    {
+     "w": "and",
+     "s": 9.353,
+     "e": 9.62,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "subscribe",
+     "s": 9.62,
+     "e": 10.084,
+     "key": true,
+     "col": "r",
+     "emoji": false
+    },
+    {
+     "w": "for",
+     "s": 10.084,
+     "e": 10.351,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "more",
+     "s": 10.351,
+     "e": 10.617,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "hidden",
+     "s": 10.617,
+     "e": 11.081,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "tech",
+     "s": 11.081,
+     "e": 11.348,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "like",
+     "s": 11.348,
+     "e": 11.615,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "this!",
+     "s": 11.615,
+     "e": 11.881,
+     "key": false,
+     "col": "",
+     "emoji": false
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "speaker": "F",
+   "start": 12.321,
+   "end": 15.649,
+   "words": [
+    {
+     "w": "Which",
+     "s": 12.321,
+     "e": 12.545,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "sensor",
+     "s": 12.545,
+     "e": 12.935,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "surprised",
+     "s": 12.935,
+     "e": 13.49,
+     "key": true,
+     "col": "y",
+     "emoji": false
+    },
+    {
+     "w": "you",
+     "s": 13.49,
+     "e": 13.714,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "the",
+     "s": 13.714,
+     "e": 13.938,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "most?",
+     "s": 13.938,
+     "e": 14.161,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "Tell",
+     "s": 14.521,
+     "e": 14.718,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "me",
+     "s": 14.718,
+     "e": 14.914,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "in",
+     "s": 14.914,
+     "e": 15.111,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "the",
+     "s": 15.111,
+     "e": 15.307,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "comments!",
+     "s": 15.307,
+     "e": 15.649,
+     "key": true,
+     "col": "c",
+     "emoji": false
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "sent": 0,
+   "words": [
+    0
+   ],
+   "start": 0.12,
+   "end": 0.82
+  },
+  {
+   "sent": 0,
+   "words": [
+    1
+   ],
+   "start": 0.82,
+   "end": 1.69
+  },
+  {
+   "sent": 0,
+   "words": [
+    2
+   ],
+   "start": 1.69,
+   "end": 2.25
+  },
+  {
+   "sent": 0,
+   "words": [
+    3
+   ],
+   "start": 2.25,
+   "end": 2.735
+  },
+  {
+   "sent": 0,
+   "words": [
+    4,
+    5
+   ],
+   "start": 2.735,
+   "end": 3.499
+  },
+  {
+   "sent": 0,
+   "words": [
+    6
+   ],
+   "start": 3.499,
+   "end": 4.191
+  },
+  {
+   "sent": 0,
+   "words": [
+    7,
+    8,
+    9
+   ],
+   "start": 4.191,
+   "end": 5.377
+  },
+  {
+   "sent": 1,
+   "words": [
+    0,
+    1
+   ],
+   "start": 5.447,
+   "end": 6.125
+  },
+  {
+   "sent": 1,
+   "words": [
+    2,
+    3
+   ],
+   "start": 6.125,
+   "end": 7.297
+  },
+  {
+   "sent": 1,
+   "words": [
+    4,
+    5,
+    6
+   ],
+   "start": 7.297,
+   "end": 7.897
+  },
+  {
+   "sent": 1,
+   "words": [
+    7,
+    8,
+    9
+   ],
+   "start": 7.897,
+   "end": 8.997
+  },
+  {
+   "sent": 2,
+   "words": [
+    0,
+    1,
+    2
+   ],
+   "start": 9.087,
+   "end": 10.084
+  },
+  {
+   "sent": 2,
+   "words": [
+    3,
+    4,
+    5
+   ],
+   "start": 10.084,
+   "end": 11.081
+  },
+  {
+   "sent": 2,
+   "words": [
+    6,
+    7,
+    8
+   ],
+   "start": 11.081,
+   "end": 12.231
+  },
+  {
+   "sent": 3,
+   "words": [
+    0,
+    1,
+    2
+   ],
+   "start": 12.321,
+   "end": 13.49
+  },
+  {
+   "sent": 3,
+   "words": [
+    3,
+    4,
+    5
+   ],
+   "start": 13.49,
+   "end": 14.521
+  },
+  {
+   "sent": 3,
+   "words": [
+    6,
+    7
+   ],
+   "start": 14.521,
+   "end": 14.914
+  },
+  {
+   "sent": 3,
+   "words": [
+    8,
+    9,
+    10
+   ],
+   "start": 14.914,
+   "end": 15.999
+  }
+ ],
+ "events": {}
+}

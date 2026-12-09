@@ -1,0 +1,110 @@
+{
+ "duration": 3.059,
+ "fps": 30,
+ "beats": [
+  {
+   "id": 1,
+   "start": 0.12,
+   "end": 2.659,
+   "scene_start": 0.0,
+   "scene_end": 3.059
+  }
+ ],
+ "sentences": [
+  {
+   "beat": 1,
+   "speaker": "F",
+   "start": 0.12,
+   "end": 2.659,
+   "words": [
+    {
+     "w": "And",
+     "s": 0.12,
+     "e": 0.382,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "sensor",
+     "s": 0.382,
+     "e": 0.838,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "number",
+     "s": 0.838,
+     "e": 1.294,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "seven:",
+     "s": 1.294,
+     "e": 1.75,
+     "key": true,
+     "col": "c",
+     "emoji": false
+    },
+    {
+     "w": "the",
+     "s": 1.84,
+     "e": 2.059,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "face",
+     "s": 2.059,
+     "e": 2.278,
+     "key": true,
+     "col": "p",
+     "emoji": false
+    },
+    {
+     "w": "scanner.",
+     "s": 2.278,
+     "e": 2.659,
+     "key": false,
+     "col": "",
+     "emoji": false
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "sent": 0,
+   "words": [
+    0,
+    1,
+    2
+   ],
+   "start": 0.12,
+   "end": 1.294
+  },
+  {
+   "sent": 0,
+   "words": [
+    3,
+    4
+   ],
+   "start": 1.294,
+   "end": 2.059
+  },
+  {
+   "sent": 0,
+   "words": [
+    5,
+    6
+   ],
+   "start": 2.059,
+   "end": 3.009
+  }
+ ],
+ "events": {}
+}
