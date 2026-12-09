@@ -75,7 +75,7 @@
     "d01-s2",
     "d02-s2"
    ],
-   "status": "made",
+   "status": "scheduled",
    "video": "videos/d01-long.mp4",
    "title": "7 hidden sensors inside your phone, explained 📱",
    "description": "Your phone can feel, see, and even sense which way is north. Inside is a team of tiny sensors: a motion sensor, an infrared proximity sensor, a light sensor, a compass, an air pressure sensor, a GPS receiver that only listens to satellites, and the infrared face scanner behind Face ID.\n\n0:00 Your phone's hidden senses\n0:16 1. Motion sensor\n1:10 2. Proximity sensor\n2:07 3. Light sensor\n2:40 4 and 5. Compass and air pressure sensor\n3:36 6. GPS\n4:33 7. Face scanner\n5:29 Recap\n\nNew videos every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science",
@@ -97,10 +97,10 @@
     "tech facts"
    ],
    "upload": {
-    "status": "pending",
-    "video_id": null,
-    "scheduled_for": null,
-    "note": null
+    "status": "scheduled",
+    "video_id": "Whjdk7wDq4E",
+    "scheduled_for": "2026-12-10 17:30 +05:30",
+    "note": "Uploaded 2026-12-09 22:50 from the Claude browser (the 17:35 publish run found the PC offline)."
    },
    "project": "longs/d01-long.json"
   },

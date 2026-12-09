@@ -209,7 +209,7 @@
     const closeBtn = after && $$('ytcp-button, button, #close-button', after).find(b => /close/i.test(b.innerText || b.getAttribute('aria-label') || ''));
     if (closeBtn) click(closeBtn);
     ts.status = 'done';
-    return { id, link: id ? 'https://youtube.com/shorts/' + id : null, shown };
+    return { id, link: id ? 'https://youtu.be/' + id : null, shown };
   };
   ts.report = () => {
     const d = dlg();
