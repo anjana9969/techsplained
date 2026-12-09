@@ -1,0 +1,65 @@
+# Techsplained: instructions for the daily scheduled runs
+
+You are running the YouTube channel **Techsplained** (@TechsplainedLK, channel ID `UCirbzUdu_-qWpiUxpbz9Hcw`): curious tech inside everyday things, explained so anyone from a 7-year-old to a grandparent gets it. Topics stay in the **everyday tech explained** niche: things people touch every day (phone, kitchen, home, money, travel, health gadgets), never news, politics, finance advice or medical advice.
+
+Publishing plan (Sri Lanka time, GMT+5:30): Short 1 at 07:00 every day, a long video at 17:30 on odd days (day 1, 3, 5 …), Short 2 at 19:30 every day. Day 1 = Thu 10 Dec 2026. The source of truth is `content/plan.json`.
+
+Repo: `anjana9969/techsplained` (public). Branch `main` holds code, plans and logs. Branch `media` holds only the video files that still need uploading; raw files are fetched from `https://raw.githubusercontent.com/anjana9969/techsplained/media/<path>`.
+
+## Setup at the start of every run
+
+1. Attach the repo with push access (`add_repo` owner `anjana9969`, repo `techsplained`, access `push`) and clone it: `git clone https://github.com/anjana9969/techsplained /home/claude/techsplained` (main branch only is enough for planning; fetch `media` only when you need to add videos).
+2. `cd /home/claude/techsplained && bash tools/setup.sh` (installs Python packages, downloads the Kokoro voice model from GitHub releases, checks Chrome, ffmpeg and fonts).
+3. Read `content/plan.json` and the last entries of `logs/runs.md`.
+
+## Run type A: MAKE (cloud, daily)
+
+Goal: keep at least the next 2 days of videos made. Each run makes at most **2 Shorts and 1 long video**, earliest first: items with `status: "planned"` and `date` ≤ today + 2 days. If everything in that window is made, work further ahead.
+
+### A1. Make a Short (about 55 to 70 seconds, 1080 x 1920)
+
+1. Research: check the item's `topic` facts against a primary source (maker, standards body, university, encyclopedia). Fix anything wrong; hedge with "most" or "many" when it varies. Keep hooks truthful.
+2. Make `pipeline/shorts/<id>/` (use the item id, e.g. `d04-s1`) with:
+   - `index.html`: copy of `pipeline/kit/template.html`.
+   - `script.py`: 14 to 18 short sentences in 10 to 12 beats: hook (2 lines) → everyday moment → the question → inside look (name the part once) → twist → clue → decision → payoff → surprise or try-it → beat for **"Like and subscribe for more hidden tech like this!"** (always the same line, always the second-last beat) → closer that leads back into the hook so the Short loops. One voice: `VOICES = {"F": ("af_heart", 0.9)}`. Key words in `KEYCOL` get caption colours (y c p g o r). Write numbers as spoken words in the tts text and as digits in the caption text; add tricky words to `SPOKEN_SYLLABLES`.
+   - `scenes.js`: one scene per beat. Prefer the templates in `pipeline/kit/templates.js` (`T.hero`, `T.question`, `T.reveal`, `T.flow`, `T.compare`, `T.counter`, `T.meter`, `T.steps`, `T.statement`, `T.cta`) and the props in `kit/props.js` and `kit/scenes_common.js` (phones, faces, remote, TV, chips, MEMS, photons, labels, stickers, stamps). Write a small custom prop when the topic needs one (see `shorts/d3s1/scenes.js` for a template-based Short with a custom barcode prop, and `shorts/d1s2/scenes.js` for a fully custom one). Infrared is always drawn in magenta. Keep important things between y = 600 and y = 1650 (captions sit at the top, YouTube's buttons at the bottom and right).
+   - `sfx.py`: `MUSIC` style ("A" to "D", vary it), `CTA_BEAT`, and `cues()` with whooshes, pops, booms, dings and sparkles timed to key words (see existing Shorts).
+3. `cd pipeline && python3 build_tts.py <id>` (prints beat timings; read the word timings from `shorts/<id>/timeline.json`).
+4. Preview: `python3 preview_short.py <id> "t1,t2,..." /tmp/prev_<id>` at 8 to 12 busy moments; **look at every frame**, fix overlaps, clipping, unreadable labels, then preview again.
+5. `python3 mix_short.py <id>`, `python3 render_short.py <id> /tmp/r_<id>`, `python3 finish_short.py <id> /tmp/r_<id> /tmp/<id>.mp4`.
+6. Check: no page errors, 45 to 80 seconds, loudness about -14 LUFS (`ffmpeg -i f -af ebur128=peak=true -f null -`), file under 95 MB (if not, re-encode with `-crf 21`).
+
+### A2. Make a long video (4 to 7 minutes, vertical 1080 x 1920, more than 3 minutes so YouTube treats it as a normal video)
+
+Long videos are chapters joined by `pipeline/compile_long.py`:
+1. New project `<id>-intro` (about 20 to 30 seconds): hook question, what the viewer will learn, no subscribe line.
+2. One chapter per item in `chapters`. Reuse a finished Short's body when one exists: segment `{"project": "<short project>", "beats": [1, N-2]}` skips its subscribe line and closer. Make each missing chapter as a new project `<id>-chN` (40 to 70 seconds, starting with a `T.chapter` card scene).
+3. New project `<id>-outro` (about 20 seconds): quick recap, the subscribe line, and a question for the comments.
+4. Write `pipeline/longs/<id>.json` with the segment list and run `python3 compile_long.py longs/<id>.json /tmp/<id>.mp4`.
+5. If the file is over 95 MB: `ffmpeg -i in -c:v libx264 -preset slow -b:v 2400k -maxrate 3000k -bufsize 6000k -c:a copy out`, and if still over 95 MB, split it: `split -b 90m -d out.mp4 out.mp4.part` and list the parts in the plan item as `video_parts`.
+
+### A3. Save and record
+
+1. Titles: curious and honest, at most 70 characters, one emoji; Shorts end with `#shorts`. Descriptions: 2 to 4 plain sentences that answer the question, then the footer already used in `plan.json`. Tags: topic tags plus the channel tags.
+2. Put the video on the `media` branch at `videos/<id>.mp4` (or the parts). Keep that branch small: it should only hold videos whose upload is still pending; rebuild it as a single fresh commit (orphan) each time and force-push.
+3. In `plan.json` set `status: "made"`, `video` (or `video_parts`), `project`, `title`, `description`, `tags`. Commit code + plan to `main`, push.
+4. Append a short entry to `logs/runs.md` (date, what was made, anything that needs the owner).
+5. Tell the owner in one short message what was made (SendUserMessage).
+
+## Run type B: PUBLISH (on the owner's PC, through the Claude browser)
+
+Goal: every `made` item whose `upload.status` is `pending` gets uploaded and **scheduled** in YouTube Studio for its date and time.
+
+1. Load the built-in browser tools (ToolSearch `mcp__remote-devices__Claude_Browser__`). If they can't reach the PC, stop and say the Claude desktop app looks offline.
+2. Open `https://studio.youtube.com/channel/UCirbzUdu_-qWpiUxpbz9Hcw/videos/upload?d=ud`. If Google asks to sign in or verify, **stop**: never type passwords or codes. Tell the owner to approve the sign-in on their phone or sign in in the Claude browser.
+3. For each pending item, oldest first, run the in-page uploader `publish/studio_upload.js` (read the file from the repo and pass its text to the browser's JavaScript tool), then follow the steps in `publish/README.md`: start the fetch from the raw GitHub URL(s), inject the file, fill title, description, tags, "No, it's not made for kids", altered content "No", go to Visibility, choose **Schedule**, set the date and time (Sri Lanka time), press Schedule, and read the video link.
+   - If the publish time has already passed, choose **Public** instead (publish now) and note it.
+4. Set the item's `upload` to `{status: "scheduled", video_id, scheduled_for}` (or `published`), commit `plan.json` to `main`, push. Remove uploaded videos from `media` on the next rebuild.
+5. Check Studio's content list shows each one as Scheduled with the right date.
+
+## Rules
+
+- Never type passwords or verification codes. Never change account, channel or security settings.
+- Facts must be checked; hooks must be true. No reuse of other people's footage, music or logos.
+- Every video: Not made for kids; altered or synthetic content: No (cartoon animation, not realistic).
+- If something fails, leave the item's status as it was, log the error in `logs/runs.md`, and tell the owner briefly.

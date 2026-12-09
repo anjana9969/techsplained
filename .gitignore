@@ -1,0 +1,8 @@
+pipeline/models/
+pipeline/tts/
+pipeline/build_long/
+pipeline/shorts/*/mix_pre.wav
+pipeline/shorts/*/mix_final.wav
+__pycache__/
+*.pyc
+/tmp/

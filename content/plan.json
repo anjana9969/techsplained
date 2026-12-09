@@ -1,0 +1,2522 @@
+{
+ "channel": {
+  "name": "Techsplained",
+  "handle": "@TechsplainedLK",
+  "id": "UCirbzUdu_-qWpiUxpbz9Hcw",
+  "timezone": "Asia/Colombo (GMT+5:30)",
+  "media_branch": "media",
+  "raw_base": "https://raw.githubusercontent.com/anjana9969/techsplained/media/"
+ },
+ "items": [
+  {
+   "id": "d01-s1",
+   "day": 1,
+   "date": "2026-12-10",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a TV remote talk to your TV?",
+    "hook": "Press a button on your TV remote. Something flashes, but you can't see it. What is it?",
+    "answer": "Most remotes have a light at the tip that flashes invisible infrared in a code, a bit like Morse code. A sensor on the TV reads the flashes and does what you asked.",
+    "wow": "Point the remote at your phone's front camera and press a button: you may see the flashes.",
+    "visual": "Slow-motion invisible pulses travel to the TV, revealed as purple flashes.",
+    "category": "Home",
+    "check": "Electronics references on infrared remotes"
+   },
+   "status": "made",
+   "video": "videos/d01-s1.mp4",
+   "title": "Your TV remote has a secret light 👀 #shorts",
+   "description": "Your TV remote talks to your TV with invisible infrared light. Every button blinks its own secret code, tens of thousands of flickers every second, and a little sensor on the TV decodes it. Try it: point your remote at your phone's front camera and press a button!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "tv remote",
+    "infrared",
+    "how does a tv remote work",
+    "IR LED",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   },
+   "project": "pipeline/shorts/d1s1"
+  },
+  {
+   "id": "d01-long",
+   "day": 1,
+   "date": "2026-12-10",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "Every hidden sensor inside your phone, explained",
+    "hook": "Your phone can feel, see, hear and even sense which way is north. How many senses does it really have?",
+    "answer": "A phone carries a team of tiny sensors: motion sensors feel tilts and steps, a light sensor sets brightness, an invisible-light sensor spots your ear, a compass feels Earth's magnetism, and GPS listens to satellites.",
+    "wow": "The moving parts of the motion sensor are thinner than a human hair.",
+    "visual": "Phone floats and splits open; each sensor lights up gold with a label.",
+    "category": "Phone",
+    "check": "Phone makers' spec pages; Bosch Sensortec or STMicroelectronics sensor pages"
+   },
+   "chapters": [
+    "Motion: accelerometer and gyroscope (screen rotation, step counting)",
+    "Proximity and light sensors (screen off at your ear, auto-brightness)",
+    "Compass and barometer (which way is north, which floor you are on)",
+    "GPS: listening to satellites",
+    "Fingerprint and face unlock"
+   ],
+   "spinoffs": [
+    "d01-s2",
+    "d02-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d01-s2",
+   "day": 1,
+   "date": "2026-12-10",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does your screen go dark at your ear?",
+    "hook": "Why does your phone screen switch off the moment you lift it to your ear?",
+    "answer": "A tiny sensor shines invisible infrared light. When your ear is close, the light bounces back, so the phone turns the touchscreen off and your cheek can't press buttons.",
+    "wow": "Some newer phones hide this sensor under the screen, so you can't even see it.",
+    "visual": "Gold beam leaving the phone, bouncing off a cheek back to a detector.",
+    "category": null,
+    "check": "Phone makers' support pages on the proximity sensor"
+   },
+   "linked_long": "d01-long",
+   "status": "made",
+   "video": "videos/d01-s2.mp4",
+   "title": "Why your phone screen goes black at your ear 📞 #shorts",
+   "description": "A tiny proximity sensor at the top of your phone shines invisible infrared light. When your ear comes close, the light bounces back into a detector, so the phone switches the touchscreen off and your cheek can't press anything. Try it on your next call: cover the top of your phone with a finger!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "proximity sensor",
+    "phone screen turns off during call",
+    "infrared",
+    "smartphone sensors",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   },
+   "project": "pipeline/shorts/d1s2"
+  },
+  {
+   "id": "d02-s1",
+   "day": 2,
+   "date": "2026-12-11",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How can your phone recognise your face in the dark?",
+    "hook": "Your phone can unlock with your face in a pitch-black room. How does it see you?",
+    "answer": "Some phones, like iPhones with Face ID, project over 30,000 invisible infrared dots onto your face. A special camera reads how the dots wrap over your nose and cheeks to build a 3D map.",
+    "wow": "That's why a flat photo of your face can't fool it.",
+    "visual": "A dot grid wraps over a face in darkness and a 3D mesh forms.",
+    "category": "Phone",
+    "check": "Apple Face ID security page"
+   },
+   "status": "made",
+   "video": "videos/d02-s1.mp4",
+   "title": "How Face ID sees you in the dark 🌙 #shorts",
+   "description": "iPhones with Face ID have a tiny dot projector that sprays over 30,000 invisible infrared dots across your face. An infrared camera reads how the dots bend around your nose, cheeks and chin, builds a 3D map, and checks it against the one saved when you set it up. That's why it works in the dark, and why a flat photo can't fool it.\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "face id",
+    "how face id works",
+    "dot projector",
+    "infrared",
+    "iphone",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   },
+   "project": "pipeline/shorts/d2s1"
+  },
+  {
+   "id": "d02-s2",
+   "day": 2,
+   "date": "2026-12-11",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does your phone know which way is up?",
+    "hook": "Turn your phone sideways and the picture turns too. How does it know which way you turned it?",
+    "answer": "Inside a chip is a tiny weight held on springs. Gravity pulls the weight, the chip measures how far it moves, and so the phone always knows where 'down' is.",
+    "wow": "The springs and weight are carved from silicon and are thinner than a human hair.",
+    "visual": "Zoom into a chip: a comb-shaped weight swings as the phone tilts.",
+    "category": null,
+    "check": "Bosch Sensortec or STMicroelectronics accelerometer explainers"
+   },
+   "linked_long": "d01-long",
+   "status": "made",
+   "video": "videos/d02-s2.mp4",
+   "title": "How your phone knows which way is up 📱 #shorts",
+   "description": "Inside your phone is an accelerometer: a tiny weight hanging on springs thinner than a human hair, between rows of comb-like fingers. When the weight shifts, the gaps change and the chip measures it with electricity. Gravity always pulls the weight down, so your phone knows which way is up, and it counts your steps too!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "accelerometer",
+    "screen rotation",
+    "how does my phone know which way is up",
+    "MEMS",
+    "step counter",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   },
+   "project": "pipeline/shorts/d2s2"
+  },
+  {
+   "id": "d03-s1",
+   "day": 3,
+   "date": "2026-12-12",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "What do the lines on a barcode mean?",
+    "hook": "Every barcode is a secret message written in lines. What does it say?",
+    "answer": "The widths of the black bars and white gaps stand for numbers. The scanner's light bounces back from the white but not the black, turning the pattern into the product's number.",
+    "wow": "The first product ever scanned in a shop was a pack of chewing gum, in 1974.",
+    "visual": "A red scan line sweeps across and the bars turn into digits.",
+    "category": "Shopping",
+    "check": "GS1 (the barcode standards organisation)"
+   },
+   "status": "made",
+   "video": "videos/d03-s1.mp4",
+   "title": "What the lines on a barcode really mean 🔍 #shorts",
+   "description": "A barcode is really a number: the widths of the black bars and white gaps stand for digits. The scanner's red light bounces brightly off the gaps and barely off the bars, a sensor turns that pattern back into the number, and the shop's computer looks up the product and its price. Plot twist: the price isn't in the barcode at all! The first product ever scanned was a pack of chewing gum in 1974.\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "barcode",
+    "how barcodes work",
+    "barcode scanner",
+    "UPC",
+    "supermarket",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   },
+   "project": "pipeline/shorts/d3s1"
+  },
+  {
+   "id": "d03-long",
+   "day": 3,
+   "date": "2026-12-12",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How a microwave really heats your food",
+    "hook": "A microwave can boil water in a cup with no flame and no hot coil. So where does the heat come from?",
+    "answer": "A part called a magnetron makes invisible microwaves. They make the water in food wiggle back and forth billions of times a second, and that wiggling becomes heat.",
+    "wow": "The waves flip direction about 2.45 billion times every second.",
+    "visual": "Cutaway oven: waves bouncing off metal walls, water molecules spinning.",
+    "category": "Kitchen",
+    "check": "US FDA page on microwave oven radiation; physics textbooks"
+   },
+   "chapters": [
+    "The magnetron: where the microwaves come from",
+    "Why water heats up (and dry things barely do)",
+    "Hot and cold spots, and why the plate spins",
+    "The door mesh that keeps the waves inside",
+    "Myths: radioactive food, cooking from the inside out, sparking metal"
+   ],
+   "spinoffs": [
+    "d03-s2",
+    "d04-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d03-s2",
+   "day": 3,
+   "date": "2026-12-12",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why don't microwaves escape through the glass door?",
+    "hook": "You can see your food through the microwave door. So why can't the microwaves get out?",
+    "answer": "The door has a metal mesh with tiny holes. Light waves are small enough to pass through, but microwaves are about 12 cm long, far too big for the holes.",
+    "wow": "The same idea keeps passengers safe when lightning hits a plane: the metal skin acts as a cage.",
+    "visual": "A giant wave bumps into the mesh while tiny light waves slip through.",
+    "category": null,
+    "check": "US FDA microwave oven page; physics references on Faraday cages"
+   },
+   "linked_long": "d03-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d04-s1",
+   "day": 4,
+   "date": "2026-12-13",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does an induction stove heat only the pan?",
+    "hook": "An induction stove can boil water while the glass around the pan stays much cooler. How?",
+    "answer": "A coil under the glass makes a fast-changing magnetic field. It sets electric currents swirling inside an iron pan, and those currents heat the pan itself.",
+    "wow": "Test your pans: if a fridge magnet sticks to the bottom, it will work.",
+    "visual": "Magnetic field lines rise into a pan; swirling currents glow orange.",
+    "category": "Kitchen",
+    "check": "Appliance makers' guides; energy.gov on induction cooking"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d04-s2",
+   "day": 4,
+   "date": "2026-12-13",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does your microwave have a spinning plate?",
+    "hook": "Why does the plate in your microwave keep going round and round?",
+    "answer": "Microwaves bounce around and make a fixed pattern of hot and cold spots. Spinning moves every part of the food through the hot spots, so it heats more evenly.",
+    "wow": "Take the plate out and warm a bar of chocolate: the melted spots are about 6 cm apart, and that gap lets you measure the speed of light.",
+    "visual": "Top view: hot spots glowing in a grid while food circles through them.",
+    "category": null,
+    "check": "Physics education pages on the microwave speed-of-light experiment"
+   },
+   "linked_long": "d03-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d05-s1",
+   "day": 5,
+   "date": "2026-12-14",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a quartz watch keep such good time?",
+    "hook": "A cheap quartz watch keeps better time than many expensive wind-up watches. How?",
+    "answer": "Inside is a tiny quartz crystal shaped like a tuning fork. Electricity makes it vibrate exactly 32,768 times a second, and a chip counts the vibrations to tick off each second.",
+    "wow": "32,768 is 2 multiplied by itself 15 times, which makes it easy for a chip to count down to one second.",
+    "visual": "A tiny tuning fork buzzes; a counter halves 15 times down to 1.",
+    "category": "Everyday objects",
+    "check": "NIST time and frequency pages; watchmaker references"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d05-long",
+   "day": 5,
+   "date": "2026-12-14",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How tap-to-pay works: cards, phones and watches",
+    "hook": "You tap a card for a second and the money moves. How does a card with no battery talk to the machine?",
+    "answer": "The payment machine makes a magnetic field that powers a chip in your card. The chip sends a one-time secret code, so the payment can't be copied and reused.",
+    "wow": "Your card's antenna is a loop of wire hidden around the edge of the card.",
+    "visual": "X-ray of a card: the antenna loop and chip glow as it nears a terminal.",
+    "category": "Money",
+    "check": "EMVCo; NFC Forum; your bank's contactless FAQ"
+   },
+   "chapters": [
+    "NFC: short-range radio that only works up close",
+    "Powering a card with no battery",
+    "The one-time code that stops copying",
+    "Phones and watches: tokens instead of your card number",
+    "Tap limits, and when you still need a PIN"
+   ],
+   "spinoffs": [
+    "d05-s2",
+    "d06-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d05-s2",
+   "day": 5,
+   "date": "2026-12-14",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does a bank card work without a battery?",
+    "hook": "Your bank card has a computer chip but no battery. So where does it get power?",
+    "answer": "The card reader makes an invisible magnetic field. A loop of wire inside the card catches that energy, like a wireless charger, and wakes the chip for a split second.",
+    "wow": "The whole conversation with the reader is usually over in less than a second.",
+    "visual": "Card approaches terminal; field lines appear; the antenna loop lights up.",
+    "category": null,
+    "check": "NFC Forum; EMVCo"
+   },
+   "linked_long": "d05-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d06-s1",
+   "day": 6,
+   "date": "2026-12-15",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does Bluetooth avoid crashing into other signals?",
+    "hook": "Your earbuds, your Wi-Fi and your neighbour's speaker share the same airwaves. Why don't they crash?",
+    "answer": "Classic Bluetooth jumps between 79 channels about 1,600 times a second. If one channel is busy, it has already hopped to the next.",
+    "wow": "Bluetooth is named after a Viking king, and its logo is made from his initials in runes.",
+    "visual": "A signal dot hops across a row of channel lanes.",
+    "category": "Gadgets",
+    "check": "Bluetooth SIG (bluetooth.com)"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d06-s2",
+   "day": 6,
+   "date": "2026-12-15",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why can't someone copy your card by tapping it?",
+    "hook": "If your card sends its details through the air, can't someone just copy them?",
+    "answer": "Every tap, the chip makes a brand-new secret code using a key that never leaves the chip. A copied code is useless because it only works once.",
+    "wow": "Phone wallets go further: they don't send your real card number at all.",
+    "visual": "Codes print out like tickets, each stamped USED after one tap.",
+    "category": null,
+    "check": "EMVCo pages on cryptograms and tokenisation"
+   },
+   "linked_long": "d05-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d07-s1",
+   "day": 7,
+   "date": "2026-12-16",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a mosquito racket zap?",
+    "hook": "Why does a mosquito racket go 'zap' the moment a mosquito touches it?",
+    "answer": "Its batteries charge a part called a capacitor to a high voltage. The racket has layers of mesh with a small gap, and when a mosquito bridges the gap, the stored charge rushes through it.",
+    "wow": "The voltage is high but the charge is tiny and brief. Still, never touch the mesh while pressing the button.",
+    "visual": "Cutaway handle: batteries, circuit and capacitor filling up; a spark crosses the mesh.",
+    "category": "Home",
+    "check": "Electronics references on capacitors; product safety manuals"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d07-long",
+   "day": 7,
+   "date": "2026-12-16",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How GPS finds you anywhere on Earth",
+    "hook": "Your phone knows where you are to within a few metres, even in the middle of nowhere. Who is telling it?",
+    "answer": "Satellites high above keep sending out the exact time. Your phone measures how late each message arrives, works out its distance from four or more satellites, and finds the one spot that fits.",
+    "wow": "Without corrections for Einstein's relativity, GPS would drift by about 10 km every day.",
+    "visual": "Earth with satellites; spheres of distance meet at one phone.",
+    "category": "Travel",
+    "check": "GPS.gov (US government)"
+   },
+   "chapters": [
+    "The satellites and their atomic clocks",
+    "Turning time into distance",
+    "Why it needs four satellites, not three",
+    "Einstein's correction",
+    "Why your phone also uses Wi-Fi and phone towers"
+   ],
+   "spinoffs": [
+    "d07-s2",
+    "d08-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d07-s2",
+   "day": 7,
+   "date": "2026-12-16",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Does your phone send signals to GPS satellites?",
+    "hook": "When you use maps, is your phone talking to satellites in space?",
+    "answer": "No. GPS satellites only broadcast, and your phone only listens. That's why billions of people can use GPS at once, and why it finds you even without mobile data.",
+    "wow": "GPS satellites orbit about 20,000 km above the ground.",
+    "visual": "Satellites send rings outward; phones below only receive.",
+    "category": null,
+    "check": "GPS.gov"
+   },
+   "linked_long": "d07-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d08-s1",
+   "day": 8,
+   "date": "2026-12-17",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How do automatic doors know you're coming?",
+    "hook": "Walk toward a shop and the door slides open before you touch it. What saw you?",
+    "answer": "A sensor above the door sends out invisible radio waves or infrared light. When you move, the reflection changes, and the door opens.",
+    "wow": "Many use the same effect as a police speed radar: moving things change the echo.",
+    "visual": "Invisible waves bounce off a person; the echo squeezes as they approach.",
+    "category": "Out and about",
+    "check": "Door sensor makers' pages; physics references on the Doppler effect"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d08-s2",
+   "day": 8,
+   "date": "2026-12-17",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why your GPS needs Einstein",
+    "hook": "Your map app depends on ideas Einstein published more than 100 years ago. Here's why.",
+    "answer": "Clocks on fast, high satellites tick at a slightly different speed from clocks on the ground. GPS corrects for this; without it, your location would drift about 10 km a day.",
+    "wow": "The satellite clocks gain about 38 millionths of a second every day.",
+    "visual": "Two clocks, one on a satellite ticking faster; a map pin drifts away.",
+    "category": null,
+    "check": "GPS.gov; physics references on relativity in GPS"
+   },
+   "linked_long": "d07-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d09-s1",
+   "day": 9,
+   "date": "2026-12-18",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a fingerprint sensor read your finger?",
+    "hook": "How can a tiny sensor read the lines on your fingertip in a split second?",
+    "answer": "Many sensors are a grid of tiny cells. Where a ridge of your fingerprint touches, the electrical reading changes; where a valley leaves a gap, it doesn't. That builds a map of your print.",
+    "wow": "Some phones read your finger through the glass using sound waves.",
+    "visual": "A fingertip presses on a glowing grid and the ridges light up cells.",
+    "category": "Phone",
+    "check": "Sensor makers' pages (such as Qualcomm or Synaptics)"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d09-long",
+   "day": 9,
+   "date": "2026-12-18",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How noise-cancelling headphones erase sound",
+    "hook": "How can headphones make a plane engine disappear just by adding more sound?",
+    "answer": "Tiny microphones listen to the noise outside. A chip instantly makes the opposite sound wave, and when the two meet they cancel each other out.",
+    "wow": "It works best on steady, low sounds like engines; sudden high sounds are mostly blocked by the ear cushions.",
+    "visual": "A wave and its mirror-image wave meet and flatten into a line.",
+    "category": "Gadgets",
+    "check": "Acoustics references; headphone makers' technology pages"
+   },
+   "chapters": [
+    "What sound waves look like",
+    "Making the opposite wave",
+    "Why low sounds cancel best",
+    "Transparency mode: letting the world back in",
+    "Why voices still get through"
+   ],
+   "spinoffs": [
+    "d09-s2",
+    "d10-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d09-s2",
+   "day": 9,
+   "date": "2026-12-18",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How can adding sound make things quieter?",
+    "hook": "What if the way to silence a noise is to play more noise?",
+    "answer": "Sound is a wave of ups and downs. Add a wave with downs exactly where the noise has ups, and they cancel, so you hear almost nothing.",
+    "wow": "The chip must react in a tiny fraction of a second, or the waves won't line up.",
+    "visual": "Gold wave and blue mirror wave merge into a flat line.",
+    "category": null,
+    "check": "Acoustics textbooks; physics education sites"
+   },
+   "linked_long": "d09-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d10-s1",
+   "day": 10,
+   "date": "2026-12-19",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "Why does a pressure cooker cook so fast?",
+    "hook": "A pressure cooker cooks beans in a fraction of the time. What's the secret?",
+    "answer": "Sealing the pot traps steam and raises the pressure. Under pressure, water boils at about 120°C instead of 100°C, and hotter water cooks faster.",
+    "wow": "On top of Mount Everest, water boils at only about 70°C, so cooking takes longer up there.",
+    "visual": "A thermometer climbs past 100 as the lid locks; pressure arrows push in.",
+    "category": "Kitchen",
+    "check": "University food science pages; physics references on boiling point"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d10-s2",
+   "day": 10,
+   "date": "2026-12-19",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How do earbuds let you hear outside without taking them off?",
+    "hook": "Your earbuds are blocking your ears, so how can you suddenly hear the person next to you?",
+    "answer": "Microphones on the outside pick up the sounds around you and play them into your ears in real time, mixed with your music.",
+    "wow": "Some earbuds can turn down sudden loud sounds, like a passing siren, while keeping voices clear.",
+    "visual": "Sound enters an outer microphone and travels through the earbud into the ear.",
+    "category": null,
+    "check": "Earbud makers' support pages on transparency mode"
+   },
+   "linked_long": "d09-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d11-s1",
+   "day": 11,
+   "date": "2026-12-20",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does an LED make light without a glowing wire?",
+    "hook": "Old bulbs glowed because a wire got white-hot. LEDs have no wire. So where does the light come from?",
+    "answer": "An LED is a tiny sandwich of special materials. When electricity flows, electrons drop into lower-energy spots and give off their extra energy as light.",
+    "wow": "The blue LED, which made white LED bulbs possible, won the 2014 Nobel Prize in Physics.",
+    "visual": "Electrons fall into gaps and release bursts of light.",
+    "category": "Home",
+    "check": "nobelprize.org (Physics 2014); energy.gov LED pages"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d11-long",
+   "day": 11,
+   "date": "2026-12-20",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How your fridge makes cold (it actually doesn't)",
+    "hook": "Your fridge doesn't make cold at all. It does something much cleverer.",
+    "answer": "A fridge moves heat. A special liquid soaks up heat inside as it turns into gas, a pump squeezes it, and coils on the outside release that heat into your kitchen.",
+    "wow": "A fridge moves more heat energy out of the box than the electrical energy it uses.",
+    "visual": "Cutaway fridge with a gold refrigerant loop; heat arrows flow out the back.",
+    "category": "Home",
+    "check": "US Department of Energy (energy.gov) pages on refrigerators and air conditioners"
+   },
+   "chapters": [
+    "Cold is just missing heat",
+    "The refrigerant: a liquid that boils below freezing",
+    "The compressor and the warm coils",
+    "Air conditioners: a fridge for your room",
+    "Why it hums, clicks and drips"
+   ],
+   "spinoffs": [
+    "d11-s2",
+    "d12-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d11-s2",
+   "day": 11,
+   "date": "2026-12-20",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why is the back of your fridge warm?",
+    "hook": "Touch the back or sides of your fridge. Why is it warm when the inside is cold?",
+    "answer": "That warmth is the heat taken out of your food. The fridge pumps it outside the box and lets it escape into the room.",
+    "wow": "That's why fridges need a gap behind them: trapped heat makes them work harder.",
+    "visual": "Heat leaves the food as a red glow and travels through pipes to the outer coils.",
+    "category": null,
+    "check": "Fridge makers' manuals; energy.gov"
+   },
+   "linked_long": "d11-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d12-s1",
+   "day": 12,
+   "date": "2026-12-21",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does fast charging fill your phone so quickly?",
+    "hook": "How can a charger fill half your phone in about 30 minutes without hurting it?",
+    "answer": "Your phone and charger talk first and agree on a higher power level. The phone charges fastest when nearly empty and slows down as it fills, to protect the battery.",
+    "wow": "That's why the first half is quick but the last 20% takes much longer.",
+    "visual": "Phone and charger shake hands; the charge curve rises steeply, then flattens.",
+    "category": "Phone",
+    "check": "USB-IF (USB Power Delivery); phone makers' charging pages"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d12-s2",
+   "day": 12,
+   "date": "2026-12-21",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Can an open fridge cool your kitchen?",
+    "hook": "It's a hot day. What if you just leave the fridge door open?",
+    "answer": "Your kitchen gets warmer, not cooler. The fridge pushes the heat it removes back into the same room, plus extra heat from its motor.",
+    "wow": "Air conditioners avoid this by putting their hot side outside the house.",
+    "visual": "Split screen: cold air out the front, more heat out the back, a thermometer rising.",
+    "category": null,
+    "check": "energy.gov; thermodynamics references"
+   },
+   "linked_long": "d11-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d13-s1",
+   "day": 13,
+   "date": "2026-12-22",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does an airbag know to open in a crash?",
+    "hook": "In a crash, an airbag opens faster than you can blink. How does it know when?",
+    "answer": "Motion sensors in the car feel the sudden stop. A computer decides within thousandths of a second and fires a gas charge that fills the bag.",
+    "wow": "An airbag can fill in about 30 milliseconds, several times faster than a blink.",
+    "visual": "Slow motion: a sensor spike, a signal, the bag unfolding.",
+    "category": "Car",
+    "check": "NHTSA (US road safety agency) airbag pages"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d13-long",
+   "day": 13,
+   "date": "2026-12-22",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How your phone takes photos in the dark",
+    "hook": "Your phone's camera lens is only a few millimetres wide, yet it can photograph a dark room. How?",
+    "answer": "In night mode your phone takes many photos in a row, lines them up and blends them. Random grainy specks cancel out while the real details add up.",
+    "wow": "Some phones can collect starlight for up to 4 minutes on a tripod.",
+    "visual": "A stack of grainy frames slides together into one clean photo.",
+    "category": "Phone",
+    "check": "Google Research blog on Night Sight; phone makers' camera pages"
+   },
+   "chapters": [
+    "Why tiny cameras struggle in the dark",
+    "Taking many photos instead of one",
+    "Lining up shaky frames",
+    "AI that cleans up the grain",
+    "Portrait mode and other computational tricks"
+   ],
+   "spinoffs": [
+    "d13-s2",
+    "d14-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d13-s2",
+   "day": 13,
+   "date": "2026-12-22",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does night mode ask you to hold still?",
+    "hook": "Why does your phone say 'hold still' for a few seconds in the dark?",
+    "answer": "It isn't taking one photo, it's taking many. Holding still helps it line them up and blend them into one bright, clear picture.",
+    "wow": "When it senses a tripod, some phones keep collecting light for much longer.",
+    "visual": "Countdown on screen; frames stack up like playing cards.",
+    "category": null,
+    "check": "Google Research blog on Night Sight"
+   },
+   "linked_long": "d13-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d14-s1",
+   "day": 14,
+   "date": "2026-12-23",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a flask keep tea hot and ice cold?",
+    "hook": "How can the same flask keep tea hot in the morning and water ice cold in the afternoon?",
+    "answer": "A flask has two walls with almost no air between them. Heat struggles to cross empty space, and shiny walls bounce heat rays back.",
+    "wow": "It was invented in 1892 by the scientist James Dewar, to keep very cold gases cold.",
+    "visual": "Cutaway flask: heat arrows are stopped by the empty gap.",
+    "category": "Kitchen",
+    "check": "Royal Institution pages on James Dewar"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d14-s2",
+   "day": 14,
+   "date": "2026-12-23",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does portrait mode blur the background?",
+    "hook": "Your phone can blur the background like an expensive camera. How does it know what's background?",
+    "answer": "It works out how far away each part of the scene is, using two cameras like two eyes or a depth-guessing AI. Then it blurs everything far away.",
+    "wow": "Your own two eyes use the same trick to judge distance.",
+    "visual": "The scene splits into depth layers like cardboard cut-outs; back layers blur.",
+    "category": null,
+    "check": "Phone makers' camera pages; Google Research blog on portrait mode"
+   },
+   "linked_long": "d13-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d15-s1",
+   "day": 15,
+   "date": "2026-12-24",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a computer mouse see where it moves?",
+    "hook": "There's a tiny camera under your mouse. What is it looking at?",
+    "answer": "An optical mouse shines a light on your desk and takes thousands of tiny photos every second. Comparing them shows which way the surface moved.",
+    "wow": "That's why many mice struggle on glass: there's no texture to see.",
+    "visual": "Underside view: light on the desk's texture as frames shift.",
+    "category": "Computer",
+    "check": "Mouse sensor makers' pages; electronics references"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d15-long",
+   "day": 15,
+   "date": "2026-12-24",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "Home machines that think without a computer",
+    "hook": "A basic rice cooker knows exactly when the rice is done, and it has no computer chip. How?",
+    "answer": "Simple home machines use clever switches: a magnet that stops being magnetic when it gets too hot, and metal discs and strips that bend or snap when heated.",
+    "wow": "At normal air pressure, boiling water can't get hotter than 100°C, and the rice cooker uses that fact.",
+    "visual": "Cutaways of a rice cooker, kettle and toaster with their switches glowing.",
+    "category": "Kitchen",
+    "check": "Appliance makers' manuals; physics references on thermostats and Curie temperature"
+   },
+   "chapters": [
+    "Rice cooker: the magnet that lets go",
+    "Electric kettle: the snapping steam disc",
+    "Toaster: the timer and the pop",
+    "Clothes iron: the bending metal strip",
+    "Why these simple switches are so reliable"
+   ],
+   "spinoffs": [
+    "d15-s2",
+    "d16-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d15-s2",
+   "day": 15,
+   "date": "2026-12-24",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does a rice cooker know the rice is done?",
+    "hook": "A basic rice cooker has no computer chip. So how does it know the rice is ready?",
+    "answer": "While there's water in the pot, it stays at about 100°C. When the rice soaks up the last water, the pot gets hotter, a special magnet loses its pull, and the switch clicks to 'warm'.",
+    "wow": "The magnet is made to stop being magnetic just above the boiling point of water.",
+    "visual": "Thermometer stuck at 100, then jumping; the magnet releases with a click.",
+    "category": null,
+    "check": "Appliance makers' explanations; physics references on Curie temperature"
+   },
+   "linked_long": "d15-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d16-s1",
+   "day": 16,
+   "date": "2026-12-25",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a click lighter spark without a battery?",
+    "hook": "Click a gas lighter and there's a spark, but there's no battery inside. Where does the electricity come from?",
+    "answer": "Pressing the button snaps a tiny hammer onto a special crystal. Squeezing that crystal suddenly makes electricity, enough for a spark.",
+    "wow": "The same kind of crystal works the other way round to make the beep in buzzers.",
+    "visual": "A spring hammer strikes a crystal; a spark jumps a gap.",
+    "category": "Home",
+    "check": "Physics references on piezoelectricity"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d16-s2",
+   "day": 16,
+   "date": "2026-12-25",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does an electric kettle switch off by itself?",
+    "hook": "How does your kettle know the water is boiling, and click off on its own?",
+    "answer": "Steam travels down a little channel to a disc made of two metals. The heat makes the disc snap into a new shape, which flips the switch.",
+    "wow": "The disc is two metals stuck together that grow by different amounts when heated.",
+    "visual": "The steam path glows; the disc snaps from a dome to a dip.",
+    "category": null,
+    "check": "Kettle control makers (such as Strix); physics references on bimetallic strips"
+   },
+   "linked_long": "d15-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d17-s1",
+   "day": 17,
+   "date": "2026-12-26",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How do traffic lights know a car is waiting?",
+    "hook": "Some traffic lights change just for you. How do they know you're there?",
+    "answer": "Many have a loop of wire buried in the road near the stop line. A car's metal body changes the loop's magnetic field, so the controller knows someone is waiting. Others use cameras or radar.",
+    "wow": "Look for rectangle-shaped cut lines in the road at the stop line: that's the loop.",
+    "visual": "Road cutaway: a buried wire loop glows as a car rolls over it.",
+    "category": "Out and about",
+    "check": "US Federal Highway Administration guides on loop detectors"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d17-long",
+   "day": 17,
+   "date": "2026-12-26",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How touchscreens know exactly where you touch",
+    "hook": "Your screen knows the exact spot your finger touches, even with two fingers at once. How?",
+    "answer": "Under the glass is an invisible grid of see-through wires. Your finger slightly changes the electricity at the crossing points under it, and a chip checks every crossing many times a second.",
+    "wow": "The grid is made of a metal oxide that carries electricity yet is almost completely clear.",
+    "visual": "The glass peels back to show a glowing grid; a finger lights up crossing points.",
+    "category": "Phone",
+    "check": "Display makers' technology pages; electronics references on capacitive touch"
+   },
+   "chapters": [
+    "The invisible grid under the glass",
+    "Why your finger counts but a plastic pen doesn't",
+    "Pinch and zoom: tracking many fingers",
+    "Water, gloves and other trouble",
+    "Old-style pressure screens and styluses"
+   ],
+   "spinoffs": [
+    "d17-s2",
+    "d18-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d17-s2",
+   "day": 17,
+   "date": "2026-12-26",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why don't touchscreens work with gloves?",
+    "hook": "Put on gloves and your phone suddenly ignores you. Why?",
+    "answer": "Your screen senses the tiny electric effect of your finger. Glove fabric blocks it, so the screen can't feel you.",
+    "wow": "Touchscreen gloves have conductive thread in the fingertips that carries the effect through.",
+    "visual": "A finger's glow is blocked by a woolly glove; a conductive thread lights up.",
+    "category": null,
+    "check": "Electronics references on capacitive touch"
+   },
+   "linked_long": "d17-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d18-s1",
+   "day": 18,
+   "date": "2026-12-27",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a smoke alarm smell smoke?",
+    "hook": "A smoke alarm has no nose. So how does it smell smoke?",
+    "answer": "Some shine a light inside a dark chamber, and smoke scatters the light onto a sensor. Others pass a tiny electric current through the air, and smoke interrupts it.",
+    "wow": "That second kind contains a speck of radioactive material, sealed and safe in normal use.",
+    "visual": "Dark chamber: smoke particles scatter a beam onto a sensor.",
+    "category": "Home",
+    "check": "US EPA or your national fire service pages on smoke alarms"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d18-s2",
+   "day": 18,
+   "date": "2026-12-27",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does a wet screen go crazy?",
+    "hook": "Ever had raindrops make your phone tap things on its own?",
+    "answer": "Water conducts electricity a little, so the screen can mistake drops for fingers and get confused.",
+    "wow": "Some phones and watches have a water lock mode that ignores touches.",
+    "visual": "Raindrops land and each one lights a fake touch point on the grid.",
+    "category": null,
+    "check": "Phone and watch makers' support pages"
+   },
+   "linked_long": "d17-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d19-s1",
+   "day": 19,
+   "date": "2026-12-28",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does your phone know which way is north?",
+    "hook": "Open the compass app. How does a phone with no needle know where north is?",
+    "answer": "A tiny magnetic sensor feels Earth's magnetic field in three directions. The phone combines that with its tilt sensors to point you north.",
+    "wow": "Waving your phone in a figure 8 helps it ignore nearby magnets and metal.",
+    "visual": "Earth's field lines flow through a phone; an arrow settles on north.",
+    "category": "Phone",
+    "check": "Sensor makers' pages; phone support pages on compass calibration"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d19-long",
+   "day": 19,
+   "date": "2026-12-28",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How wireless charging sends power through the air",
+    "hook": "Your phone charges just by lying on a pad. How does electricity cross the gap?",
+    "answer": "A coil in the pad makes a changing magnetic field. A matching coil in your phone catches it and turns it back into electricity.",
+    "wow": "Electric toothbrushes have charged this way for decades.",
+    "visual": "The phone lifts away to reveal two coils with field lines pulsing between them.",
+    "category": "Phone",
+    "check": "Wireless Power Consortium (Qi standard)"
+   },
+   "chapters": [
+    "Electricity and magnetism: two sides of one force",
+    "Two coils that pass energy",
+    "Why position matters, and how magnets help",
+    "Heat and efficiency compared with a cable",
+    "Where else it's used: toothbrushes, watches, cars"
+   ],
+   "spinoffs": [
+    "d19-s2",
+    "d20-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d19-s2",
+   "day": 19,
+   "date": "2026-12-28",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does wireless charging need the exact right spot?",
+    "hook": "Why does your phone stop charging if it's a little off the pad?",
+    "answer": "The two coils have to sit right on top of each other. Slide one aside and most of the magnetic field misses.",
+    "wow": "That's why newer chargers use magnets to snap the phone into place.",
+    "visual": "Top view: two coil rings slide apart and the field lines fade.",
+    "category": null,
+    "check": "Wireless Power Consortium (Qi2)"
+   },
+   "linked_long": "d19-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d20-s1",
+   "day": 20,
+   "date": "2026-12-29",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does an air conditioner cool your room?",
+    "hook": "An air conditioner doesn't make cold air. It does something sneakier.",
+    "answer": "It's a fridge for your room. It soaks up heat from the indoor air and pumps it through pipes to the outdoor unit, which dumps the heat outside.",
+    "wow": "The water that drips outside comes from your room's air: the cold coil pulls moisture out, like a cold glass on a hot day.",
+    "visual": "Heat arrows travel from the room to the outdoor unit; droplets form on the coil.",
+    "category": "Home",
+    "check": "energy.gov pages on air conditioners"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d20-s2",
+   "day": 20,
+   "date": "2026-12-29",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does your phone get warm on a wireless charger?",
+    "hook": "Why does wireless charging make your phone warmer than a cable does?",
+    "answer": "Some energy turns into heat in the coils on the way. Your phone watches its temperature and slows charging if it gets too warm.",
+    "wow": "Heat is a battery's worst enemy, which is why phones protect themselves.",
+    "visual": "Thermal-camera colours spread across the phone as the charging speed drops.",
+    "category": null,
+    "check": "Wireless Power Consortium; phone makers' battery pages"
+   },
+   "linked_long": "d19-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d21-s1",
+   "day": 21,
+   "date": "2026-12-30",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does Shazam name a song in seconds?",
+    "hook": "Hold your phone up in a noisy café and it names the song in seconds. How?",
+    "answer": "The app turns a few seconds of sound into a map of the loudest notes, like stars in the sky. Then it searches a giant library for the same star pattern.",
+    "wow": "Because it only needs the strongest notes, chatter and clinking cups barely matter.",
+    "visual": "Sound turns into a star map; a matching constellation lights up.",
+    "category": "Gadgets",
+    "check": "Avery Wang's 2003 paper on the Shazam algorithm"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d21-long",
+   "day": 21,
+   "date": "2026-12-30",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How a smartwatch reads your body",
+    "hook": "Your watch can count your heartbeat without a needle or a stethoscope. How?",
+    "answer": "Lights on the back shine into your skin. Blood soaks up some of that light, and each heartbeat pushes more blood through, so the reflected light pulses with your heart.",
+    "wow": "Blood looks red because it soaks up green light, which is exactly why watches use green.",
+    "visual": "Wrist cross-section: green light flashes as blood vessels swell with each beat.",
+    "category": "Wearables",
+    "check": "Apple and Samsung health-sensor pages; medical references on photoplethysmography"
+   },
+   "chapters": [
+    "Heart rate with green light",
+    "Blood oxygen with red and infrared light",
+    "ECG: electrical signals from your heart",
+    "Fall detection with motion sensors",
+    "What a watch can and can't tell you (it is not a doctor)"
+   ],
+   "spinoffs": [
+    "d21-s2",
+    "d22-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d21-s2",
+   "day": 21,
+   "date": "2026-12-30",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does your smartwatch flash green?",
+    "hook": "Turn your watch over in the dark. Why is it flashing green light into your wrist?",
+    "answer": "Blood soaks up green light. With every heartbeat there's a little more blood under the watch, so less green bounces back, and the watch counts those pulses.",
+    "wow": "The lights can flash hundreds of times every second.",
+    "visual": "Green pulses enter the skin; a graph of reflected light rises and falls.",
+    "category": null,
+    "check": "Apple support page on Apple Watch heart rate"
+   },
+   "linked_long": "d21-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d22-s1",
+   "day": 22,
+   "date": "2026-12-31",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a key open a lock?",
+    "hook": "Why does only one key open your door, when another key looks almost the same?",
+    "answer": "Inside are little pins of different lengths. The right key's bumps lift every pin to exactly the right height, so the lock can turn. One wrong bump and a pin blocks it.",
+    "wow": "Locks with pins go back thousands of years, to wooden locks in ancient Egypt.",
+    "visual": "Cutaway lock: the key slides in and the pins line up on a gold line.",
+    "category": "Home",
+    "check": "Museum and lock-maker history pages"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d22-s2",
+   "day": 22,
+   "date": "2026-12-31",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does a watch know you fell?",
+    "hook": "How can a watch tell a fall from you just sitting down fast?",
+    "answer": "Motion sensors look for a special pattern: a sudden drop, a hard stop, then stillness. If you don't respond, some watches can call for help.",
+    "wow": "It studies the path your wrist takes and the force of the impact.",
+    "visual": "The wrist's path traced in gold during a fall; an impact spike on a graph.",
+    "category": null,
+    "check": "Apple and Samsung support pages on fall detection"
+   },
+   "linked_long": "d21-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d23-s1",
+   "day": 23,
+   "date": "2027-01-01",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a lift (elevator) know which floor it's on?",
+    "hook": "How does a lift stop exactly level with your floor, every single time?",
+    "answer": "Sensors count how far the lift travels and read markers placed at each floor. As it nears your floor it slows down and lines up to within millimetres.",
+    "wow": "In 1854, Elisha Otis had his own lift's rope cut in front of a crowd to prove his safety brake worked.",
+    "visual": "Shaft view: markers at each floor; the car slows and lines up.",
+    "category": "Out and about",
+    "check": "Lift makers' history pages (such as Otis)"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d23-long",
+   "day": 23,
+   "date": "2027-01-01",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How the internet reaches your phone",
+    "hook": "When you open a video, it can come from a computer on the other side of the world in a blink. What path does it take?",
+    "answer": "Your phone sends radio waves to a nearby tower or Wi-Fi router. From there your request races as flashes of light through glass cables, sometimes under the ocean, to a data centre and back.",
+    "wow": "Almost all internet traffic between continents travels through cables on the sea floor, not through satellites.",
+    "visual": "A signal hops from phone to tower, then races as light along a cable on the ocean floor.",
+    "category": "Internet",
+    "check": "TeleGeography submarine cable map; ITU"
+   },
+   "chapters": [
+    "Your phone to the tower: radio waves",
+    "The tower to the world: fibre optic cables",
+    "Under the ocean: the cables that link continents",
+    "Data centres: where videos live",
+    "Packets: how data is chopped up and rebuilt"
+   ],
+   "spinoffs": [
+    "d23-s2",
+    "d24-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d23-s2",
+   "day": 23,
+   "date": "2027-01-01",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does the internet cross the ocean?",
+    "hook": "Is the internet up in the sky? Most of it is actually at the bottom of the sea.",
+    "answer": "Huge cables lie on the ocean floor, carrying data as pulses of light between continents. Special ships lay them and repair them.",
+    "wow": "In the deep ocean, a cable can be about as thick as a garden hose.",
+    "visual": "A cable unspools from a ship and sinks to the sea floor.",
+    "category": null,
+    "check": "TeleGeography submarine cable map"
+   },
+   "linked_long": "d23-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d24-s1",
+   "day": 24,
+   "date": "2027-01-02",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does your phone hear its wake word without draining the battery?",
+    "hook": "Your phone hears 'Hey Google' or 'Hey Siri' from across the room. Isn't it listening all the time?",
+    "answer": "A tiny low-power part listens for just that one phrase. Only when it hears it does it wake the phone's main, power-hungry processor.",
+    "wow": "That's why it can work even when the screen is off and locked.",
+    "visual": "A small chip glows alone; the big chip wakes when the phrase arrives.",
+    "category": "Gadgets",
+    "check": "Apple Machine Learning Research article on Hey Siri; Google support pages"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d24-s2",
+   "day": 24,
+   "date": "2027-01-02",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "How does light carry a video through glass?",
+    "hook": "Your videos travel as flashes of light inside glass threads about as thin as a hair. How does the light stay inside?",
+    "answer": "The light keeps bouncing off the inside walls of the glass, like a ball in a long tube, so it follows every bend. Flashes on and off spell out the ones and zeros of your video.",
+    "wow": "The light can travel tens of kilometres before it needs a boost.",
+    "visual": "A glowing beam zig-zags inside a glass thread around a bend.",
+    "category": null,
+    "check": "ITU; fibre optic references"
+   },
+   "linked_long": "d23-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d25-s1",
+   "day": 25,
+   "date": "2027-01-03",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a solar panel turn sunlight into electricity?",
+    "hook": "A solar panel has no moving parts, yet it makes electricity all day. How?",
+    "answer": "It's made of thin slices of silicon. Sunlight knocks electrons loose, and a built-in electric push inside the cell sends them flowing as a current.",
+    "wow": "Satellites have run on solar panels since 1958.",
+    "visual": "Light hits silicon and electrons stream into a wire.",
+    "category": "Energy",
+    "check": "energy.gov solar pages; NASA history (Vanguard 1)"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d25-long",
+   "day": 25,
+   "date": "2027-01-03",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "Why batteries die, and how to make yours last",
+    "hook": "Your new phone lasts all day. Two years later it's dying by lunch. What changed inside the battery?",
+    "answer": "Charging pushes tiny particles called lithium ions from one side of the battery to the other. Over time, heat and extreme charge levels wear the materials out, so the battery holds less.",
+    "wow": "Heat ages a battery faster than almost anything else.",
+    "visual": "Glowing ions swim between two layers; the layers slowly crack over the years.",
+    "category": "Phone",
+    "check": "Battery University; Apple and Samsung battery pages"
+   },
+   "chapters": [
+    "What's inside a lithium-ion battery",
+    "What happens when you charge and use it",
+    "Why batteries wear out",
+    "Cold, heat and your battery",
+    "Five habits that make a battery last"
+   ],
+   "spinoffs": [
+    "d25-s2",
+    "d26-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d25-s2",
+   "day": 25,
+   "date": "2027-01-03",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does your phone die faster in the cold?",
+    "hook": "Why does your battery drop so fast on a cold day?",
+    "answer": "Cold slows the chemical reactions inside the battery, so it can't deliver power as easily. Warm it up and most of that charge comes back.",
+    "wow": "That's why a phone can shut down in the cold while still showing charge left.",
+    "visual": "Ions crawl through icy blue, then speed up as it warms.",
+    "category": null,
+    "check": "Battery University; phone makers' temperature guidance"
+   },
+   "linked_long": "d25-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d26-s1",
+   "day": 26,
+   "date": "2027-01-04",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a car key unlock the car from far away?",
+    "hook": "Press the button and your car unlocks from across the car park. What's in that signal?",
+    "answer": "The key sends a radio message with a code. Each press uses a new code from a secret sequence the car also knows, so an old recorded code won't work again.",
+    "wow": "Many keys also have a backup chip that lets the car start even when the key's battery is dead.",
+    "visual": "Codes scroll like a combination lock, each used once.",
+    "category": "Car",
+    "check": "Car makers' owner manuals; electronics references on rolling codes"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d26-s2",
+   "day": 26,
+   "date": "2027-01-04",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Is charging your phone overnight bad?",
+    "hook": "Should you unplug your phone the moment it hits 100%?",
+    "answer": "Modern phones stop charging when full, and many wait at about 80% until just before you wake. Heat is the bigger danger, so never charge under a pillow.",
+    "wow": "Your phone can learn your routine and finish charging just before your alarm.",
+    "visual": "The charge bar pauses at 80% overnight and finishes at sunrise.",
+    "category": null,
+    "check": "Apple and Google support pages on optimised and adaptive charging"
+   },
+   "linked_long": "d25-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d27-s1",
+   "day": 27,
+   "date": "2027-01-05",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How do machines spot fake money?",
+    "hook": "A machine can spot a fake banknote in a split second. What does it check?",
+    "answer": "Note readers measure size and thickness, look for magnetic ink, and shine invisible ultraviolet and infrared light to find hidden marks that fakes usually miss.",
+    "wow": "Under ultraviolet light, real banknote paper stays dull while ordinary paper glows bright.",
+    "visual": "A banknote slides past sensors; hidden marks glow under UV.",
+    "category": "Money",
+    "check": "Your central bank's banknote security pages (such as the Central Bank of Sri Lanka)"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d27-long",
+   "day": 27,
+   "date": "2027-01-05",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How your screen makes millions of colours",
+    "hook": "Your screen shows millions of colours, but it only uses three. How?",
+    "answer": "Every dot on your screen is made of tiny red, green and blue lights. Mixing them at different brightness makes every colour you see.",
+    "wow": "There is no yellow light on your screen: yellow is red and green shining together.",
+    "visual": "Macro zoom from a photo into glowing red, green and blue subpixels.",
+    "category": "Home",
+    "check": "Display makers' technology pages; colour science references"
+   },
+   "chapters": [
+    "Pixels and subpixels",
+    "LCD screens: a backlight and tiny shutters",
+    "OLED screens: pixels that make their own light",
+    "Why black looks different on each",
+    "Refresh rate: how many pictures per second"
+   ],
+   "spinoffs": [
+    "d27-s2",
+    "d28-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d27-s2",
+   "day": 27,
+   "date": "2027-01-05",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Your screen only has three colours",
+    "hook": "Zoom into your screen as close as you can. You'll only find three colours.",
+    "answer": "Each pixel is built from red, green and blue dots. Up close they are just dots, but from a distance your eyes blend them into every colour.",
+    "wow": "Try it: a drop of water on the screen works like a magnifying glass.",
+    "visual": "A water droplet magnifies the subpixels.",
+    "category": null,
+    "check": "Colour science references"
+   },
+   "linked_long": "d27-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d28-s1",
+   "day": 28,
+   "date": "2027-01-06",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a printer put ink exactly where it should?",
+    "hook": "Your printer draws a photo with dots too small to see. How does it aim them?",
+    "answer": "The print head has hundreds of tiny nozzles. In many inkjets, a heater boils a speck of ink for a few millionths of a second, and the bubble shoots out a droplet.",
+    "wow": "Each nozzle can fire thousands of droplets every second.",
+    "visual": "Nozzle cutaway: a bubble forms and a droplet flies onto paper.",
+    "category": "Computer",
+    "check": "Printer makers' technology pages (such as HP or Canon)"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d28-s2",
+   "day": 28,
+   "date": "2027-01-06",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Does dark mode really save battery?",
+    "hook": "Does switching to dark mode actually save your battery?",
+    "answer": "On OLED screens, yes: black pixels switch off completely. On LCD screens the backlight stays on, so the saving is tiny.",
+    "wow": "On an OLED screen, true black is simply a pixel that's turned off.",
+    "visual": "Two phones side by side: one with pixels switching off, one with a backlight glowing behind black.",
+    "category": null,
+    "check": "Display makers' pages; independent battery tests"
+   },
+   "linked_long": "d27-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d29-s1",
+   "day": 29,
+   "date": "2027-01-07",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How does a USB stick remember without power?",
+    "hook": "Leave a USB stick in a drawer for years and your files are still there. Where are they kept?",
+    "answer": "Each bit is stored by trapping a few electrons in a tiny box wrapped in insulation. Trapped or not trapped means one or zero, and they stay put without power.",
+    "wow": "A thumbnail-sized chip can hold hundreds of billions of these tiny traps.",
+    "visual": "Electrons locked in tiny cages across a chip grid.",
+    "category": "Computer",
+    "check": "Memory makers' pages (such as Micron or Samsung) on flash memory"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d29-long",
+   "day": 29,
+   "date": "2027-01-07",
+   "slot": "long",
+   "time": "17:30",
+   "kind": "long",
+   "topic": {
+    "title": "How QR codes work, even with a logo in the middle",
+    "hook": "Many QR codes still scan with a logo stuck in the middle. How?",
+    "answer": "A QR code stores extra backup information using clever maths. Up to about 30% of it can be covered or damaged and your phone can still rebuild the message.",
+    "wow": "QR codes were invented in 1994 to track car parts in Japanese factories.",
+    "visual": "A QR code builds square by square; a logo drops into the middle.",
+    "category": "Everyday objects",
+    "check": "Denso Wave (the QR code inventor) official site"
+   },
+   "chapters": [
+    "Where QR codes came from",
+    "The three big squares: finding and turning the code",
+    "How black and white squares store letters and links",
+    "Error correction: the built-in backup",
+    "Staying safe: check the link before you open it"
+   ],
+   "spinoffs": [
+    "d29-s2",
+    "d30-s2"
+   ],
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d29-s2",
+   "day": 29,
+   "date": "2027-01-07",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "Why does a QR code still work with a logo in the middle?",
+    "hook": "Why can you put a logo right in the middle of a QR code and it still scans?",
+    "answer": "QR codes carry backup information spread across the whole code. Your phone uses it to fill in the covered part, like solving a puzzle from clues.",
+    "wow": "At the highest setting, about 30% of a code can be missing.",
+    "visual": "Covered squares are rebuilt from glowing clues.",
+    "category": null,
+    "check": "Denso Wave official QR code site"
+   },
+   "linked_long": "d29-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d30-s1",
+   "day": 30,
+   "date": "2027-01-08",
+   "slot": "s1",
+   "time": "07:00",
+   "kind": "short",
+   "topic": {
+    "title": "How do glow-in-the-dark stickers glow?",
+    "hook": "Turn off the lights and the stars on your ceiling glow. Where does that light come from?",
+    "answer": "They soak up light while the lights are on and release it slowly in the dark. Their special materials store the energy and let it out bit by bit.",
+    "wow": "Old glowing watch hands used radioactive radium paint. Today's stickers just store ordinary light.",
+    "visual": "Stars charge up with light, then glow slowly in the dark.",
+    "category": "Home",
+    "check": "Chemistry references on phosphorescence"
+   },
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  },
+  {
+   "id": "d30-s2",
+   "day": 30,
+   "date": "2027-01-08",
+   "slot": "s2",
+   "time": "19:30",
+   "kind": "short",
+   "topic": {
+    "title": "What are the three big squares on a QR code for?",
+    "hook": "Every QR code has three big squares in its corners. What are they for?",
+    "answer": "They tell your camera where the code is, how big it is and which way it's turned, so you can scan it sideways or at an angle.",
+    "wow": "The fourth corner has no big square on purpose, so the phone knows which way is up.",
+    "visual": "Camera view locks onto three squares; the code rotates into place.",
+    "category": null,
+    "check": "Denso Wave official QR code site"
+   },
+   "linked_long": "d29-long",
+   "status": "planned",
+   "video": null,
+   "title": null,
+   "description": null,
+   "tags": null,
+   "upload": {
+    "status": "pending",
+    "video_id": null,
+    "scheduled_for": null,
+    "note": null
+   }
+  }
+ ],
+ "backlog": [
+  {
+   "title": "How does a calculator do maths with only on and off?",
+   "answer": "Millions of tiny switches add numbers written in ones and zeros.",
+   "category": "Computer"
+  },
+  {
+   "title": "How does a sensor tap know your hands are there?",
+   "answer": "Infrared light bounces off your hands back to a sensor.",
+   "category": "Out and about"
+  },
+  {
+   "title": "How does a self-checkout know you skipped an item?",
+   "answer": "Scales compare the weight in the bagging area with what you scanned.",
+   "category": "Shopping"
+  },
+  {
+   "title": "How does a forehead thermometer read your temperature?",
+   "answer": "It measures the invisible infrared heat your skin gives off.",
+   "category": "Health tech"
+  },
+  {
+   "title": "How does a finger clip read the oxygen in your blood?",
+   "answer": "Blood with and without oxygen soaks up red and infrared light differently.",
+   "category": "Health tech"
+  },
+  {
+   "title": "How does an e-reader screen look like paper?",
+   "answer": "Tiny capsules of black and white particles flip with electric charge and need power only to change.",
+   "category": "Gadgets"
+  },
+  {
+   "title": "How does a speaker turn electricity into sound?",
+   "answer": "A coil and a magnet push a cone back and forth.",
+   "category": "Gadgets"
+  },
+  {
+   "title": "How does a microphone turn your voice into electricity?",
+   "answer": "Sound moves a thin plate, which changes an electrical signal.",
+   "category": "Gadgets"
+  },
+  {
+   "title": "Why does your phone vibrate?",
+   "answer": "A small motor or magnet shakes a tiny weight.",
+   "category": "Phone"
+  },
+  {
+   "title": "How does a USB-C plug work either way up?",
+   "answer": "It has matching contacts on both sides and the devices detect which way it went in.",
+   "category": "Phone"
+  },
+  {
+   "title": "How is an SSD different from a hard drive?",
+   "answer": "Spinning magnetic disks versus electrons trapped in chips.",
+   "category": "Computer"
+  },
+  {
+   "title": "How does a projector make a giant picture?",
+   "answer": "Bright light passes through or reflects off a tiny image chip, and a lens enlarges it.",
+   "category": "Home"
+  },
+  {
+   "title": "How does a smart bulb change colour?",
+   "answer": "Red, green, blue and white LEDs are mixed by a small chip controlled over Wi-Fi or Bluetooth.",
+   "category": "Home"
+  },
+  {
+   "title": "How does a washing machine know how much water to use?",
+   "answer": "A pressure sensor measures the water level; some machines also weigh the load.",
+   "category": "Home"
+  },
+  {
+   "title": "How does a fan regulator change the speed?",
+   "answer": "It changes how much power reaches the motor.",
+   "category": "Home"
+  },
+  {
+   "title": "How does an inverter air conditioner save power?",
+   "answer": "It changes the compressor's speed instead of switching on and off.",
+   "category": "Home"
+  },
+  {
+   "title": "How does a metal detector find metal?",
+   "answer": "A coil's magnetic field changes when metal is nearby.",
+   "category": "Out and about"
+  },
+  {
+   "title": "How do airport X-ray machines see inside bags?",
+   "answer": "Materials block X-rays by different amounts, and colours show what they are made of.",
+   "category": "Travel"
+  },
+  {
+   "title": "How does a speed camera measure your speed?",
+   "answer": "Radar or laser timing measures how fast the distance changes.",
+   "category": "Car"
+  },
+  {
+   "title": "How do parking sensors beep faster as you get closer?",
+   "answer": "Ultrasonic echoes time the distance to the wall.",
+   "category": "Car"
+  },
+  {
+   "title": "How does a phone keep video steady when your hand shakes?",
+   "answer": "A motion sensor measures the shake and the lens or crop moves the other way.",
+   "category": "Phone"
+  },
+  {
+   "title": "How does autocorrect guess your next word?",
+   "answer": "It predicts from patterns in huge amounts of text and in your own typing.",
+   "category": "Phone"
+  },
+  {
+   "title": "How does a SIM card prove it's you?",
+   "answer": "A secret key inside the SIM answers a challenge from the network.",
+   "category": "Phone"
+  },
+  {
+   "title": "How does an eSIM work without a card?",
+   "answer": "A chip in the phone downloads your operator's profile.",
+   "category": "Phone"
+  },
+  {
+   "title": "How do lost earbuds get found without internet?",
+   "answer": "Nearby phones anonymously pass on their Bluetooth signal.",
+   "category": "Gadgets"
+  },
+  {
+   "title": "How do 3D movie glasses trick your eyes?",
+   "answer": "Each eye gets a slightly different picture.",
+   "category": "Home"
+  },
+  {
+   "title": "How does a non-stick pan stay non-stick?",
+   "answer": "A very slippery coating that almost nothing can grip.",
+   "category": "Kitchen"
+  },
+  {
+   "title": "How does a zip lock its teeth together?",
+   "answer": "The slider's Y-shaped channel wedges the teeth into each other.",
+   "category": "Everyday objects"
+  },
+  {
+   "title": "How does a ballpoint pen write without leaking?",
+   "answer": "A tiny ball rolls ink onto the paper and seals the tip.",
+   "category": "Everyday objects"
+  },
+  {
+   "title": "How does sticky tape stick and peel off?",
+   "answer": "Soft glue flows into tiny bumps on the surface under pressure.",
+   "category": "Everyday objects"
+  }
+ ]
+}
