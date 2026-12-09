@@ -24,7 +24,7 @@
     "category": "Home",
     "check": "Electronics references on infrared remotes"
    },
-   "status": "made",
+   "status": "scheduled",
    "video": "videos/d01-s1.mp4",
    "title": "Your TV remote has a secret light 👀 #shorts",
    "description": "Your TV remote talks to your TV with invisible infrared light. Every button blinks its own secret code, tens of thousands of flickers every second, and a little sensor on the TV decodes it. Try it: point your remote at your phone's front camera and press a button!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
@@ -41,10 +41,10 @@
     "tech facts"
    ],
    "upload": {
-    "status": "pending",
-    "video_id": null,
-    "scheduled_for": null,
-    "note": null
+    "status": "scheduled",
+    "video_id": "CnumD-vqwBo",
+    "scheduled_for": "2026-12-10 07:00 +05:30",
+    "note": "Uploaded 2026-12-09 from the Claude browser (original 64 MB file)."
    },
    "project": "pipeline/shorts/d1s1"
   },
@@ -104,7 +104,7 @@
     "check": "Phone makers' support pages on the proximity sensor"
    },
    "linked_long": "d01-long",
-   "status": "made",
+   "status": "scheduled",
    "video": "videos/d01-s2.mp4",
    "title": "Why your phone screen goes black at your ear 📞 #shorts",
    "description": "A tiny proximity sensor at the top of your phone shines invisible infrared light. When your ear comes close, the light bounces back into a detector, so the phone switches the touchscreen off and your cheek can't press anything. Try it on your next call: cover the top of your phone with a finger!\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
@@ -121,10 +121,10 @@
     "tech facts"
    ],
    "upload": {
-    "status": "pending",
-    "video_id": null,
-    "scheduled_for": null,
-    "note": null
+    "status": "scheduled",
+    "video_id": "cjIHksA71iU",
+    "scheduled_for": "2026-12-10 19:30 +05:30",
+    "note": "Uploaded 2026-12-09 from the Claude browser."
    },
    "project": "pipeline/shorts/d1s2"
   },
@@ -144,7 +144,7 @@
     "category": "Phone",
     "check": "Apple Face ID security page"
    },
-   "status": "made",
+   "status": "scheduled",
    "video": "videos/d02-s1.mp4",
    "title": "How Face ID sees you in the dark 🌙 #shorts",
    "description": "iPhones with Face ID have a tiny dot projector that sprays over 30,000 invisible infrared dots across your face. An infrared camera reads how the dots bend around your nose, cheeks and chin, builds a 3D map, and checks it against the one saved when you set it up. That's why it works in the dark, and why a flat photo can't fool it.\n\nNew Shorts every day. Subscribe for more hidden tech!\n\n#techsplained #howitworks #everydaytech #science #shorts",
@@ -162,10 +162,10 @@
     "tech facts"
    ],
    "upload": {
-    "status": "pending",
-    "video_id": null,
-    "scheduled_for": null,
-    "note": null
+    "status": "scheduled",
+    "video_id": "ArhTYNRdJK0",
+    "scheduled_for": "2026-12-11 07:00 +05:30",
+    "note": "Uploaded 2026-12-09 from the Claude browser."
    },
    "project": "pipeline/shorts/d2s1"
   },
