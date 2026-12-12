@@ -1,0 +1,128 @@
+{
+ "duration": 3.485,
+ "fps": 30,
+ "beats": [
+  {
+   "id": 1,
+   "start": 0.12,
+   "end": 3.085,
+   "scene_start": 0.0,
+   "scene_end": 3.485
+  }
+ ],
+ "sentences": [
+  {
+   "beat": 1,
+   "speaker": "F",
+   "start": 0.12,
+   "end": 3.085,
+   "words": [
+    {
+     "w": "Chapter",
+     "s": 0.12,
+     "e": 0.609,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "four:",
+     "s": 0.609,
+     "e": 0.89,
+     "key": true,
+     "col": "c",
+     "emoji": false
+    },
+    {
+     "w": "the",
+     "s": 1.2,
+     "e": 1.422,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "door",
+     "s": 1.422,
+     "e": 1.645,
+     "key": true,
+     "col": "y",
+     "emoji": false
+    },
+    {
+     "w": "that",
+     "s": 1.645,
+     "e": 1.867,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "keeps",
+     "s": 1.867,
+     "e": 2.089,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "the",
+     "s": 2.089,
+     "e": 2.311,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "waves",
+     "s": 2.311,
+     "e": 2.698,
+     "key": false,
+     "col": "",
+     "emoji": false
+    },
+    {
+     "w": "inside.",
+     "s": 2.698,
+     "e": 3.085,
+     "key": true,
+     "col": "o",
+     "emoji": false
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "sent": 0,
+   "words": [
+    0,
+    1
+   ],
+   "start": 0.12,
+   "end": 1.2
+  },
+  {
+   "sent": 0,
+   "words": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": 1.2,
+   "end": 2.089
+  },
+  {
+   "sent": 0,
+   "words": [
+    6,
+    7,
+    8
+   ],
+   "start": 2.089,
+   "end": 3.435
+  }
+ ],
+ "events": {}
+}

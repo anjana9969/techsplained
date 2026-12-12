@@ -300,3 +300,344 @@ function mapScreen(o = {}) {
     ctx.restore();
   };
 }
+
+
+// ---------------- microwave oven (day 3 long video and its Shorts) ----------------
+// Microwaves are always drawn in orange, visible light in yellow.
+const MWC = '#FF9A3D';
+// A sine wave drawn along the line (x1,y1)-(x2,y2). wl = wavelength in px, phase in radians, from/to = 0..1 of the length.
+function sineWave(x1, y1, x2, y2, wl, amp, phase, o = {}) {
+  const { color = MWC, width = 10, alpha = 1, glow = true, from = 0, to = 1 } = o;
+  if (alpha <= 0 || to <= from) return;
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux;
+  const d0 = L * from, d1 = L * to, step = Math.max(2, wl / 24);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+  for (let d = d0, first = true; d <= d1 + 0.01; d += step, first = false) {
+    const a = Math.sin((d / wl) * Math.PI * 2 - phase) * amp;
+    const px = x1 + ux * d + nx * a, py = y1 + uy * d + ny * a;
+    if (first) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  if (glow) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3 * alpha; ctx.strokeStyle = color; ctx.lineWidth = width * 3; ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; }
+  ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+  ctx.globalAlpha = 0.75 * alpha; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(1.5, width * 0.32); ctx.stroke();
+  ctx.restore();
+}
+// A wave packet travelling right along y, centred at c, hitting a metal wall at xw and bouncing back (flipped).
+function bouncePacket(x0, xw, y, c, wl, amp, o = {}) {
+  const { color = MWC, width = 12, alpha = 1, sig = wl * 0.9 } = o;
+  if (alpha <= 0) return;
+  const f = x => Math.exp(-((x - c) ** 2) / (2 * sig * sig)) * Math.sin(((x - c) / wl) * Math.PI * 2);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+  for (let x = x0; x <= xw; x += 4) { const v = (f(x) - f(2 * xw - x)) * amp; if (x === x0) ctx.moveTo(x, y + v); else ctx.lineTo(x, y + v); }
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.3 * alpha; ctx.strokeStyle = color; ctx.lineWidth = width * 3; ctx.stroke();
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.stroke();
+  ctx.globalAlpha = 0.75 * alpha; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = width * 0.32; ctx.stroke();
+  ctx.restore();
+}
+function soupBowl(x, y, s, t, steam = 0, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (steam > 0) {
+    ctx.lineCap = 'round';
+    for (let i = -1; i <= 1; i++) {
+      for (let k = 0; k < 12; k++) {
+        const yy = -40 - k * 12, xx = i * 34 + Math.sin(k * 0.7 - t * 5 + i * 2) * 12, xx2 = i * 34 + Math.sin((k + 1) * 0.7 - t * 5 + i * 2) * 12;
+        ctx.strokeStyle = `rgba(255,255,255,${0.6 * steam * (1 - k / 12)})`; ctx.lineWidth = 10 - k * 0.5;
+        ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx2, yy - 12); ctx.stroke();
+      }
+    }
+  }
+  ctx.beginPath(); ctx.moveTo(-95, -12); ctx.quadraticCurveTo(-90, 74, 0, 78); ctx.quadraticCurveTo(90, 74, 95, -12); ctx.closePath();
+  let g = ctx.createLinearGradient(-95, 0, 95, 0); g.addColorStop(0, '#2F6FD0'); g.addColorStop(0.45, '#7FC0FF'); g.addColorStop(1, '#1F4F9F'); ctx.fillStyle = g; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, -12, 95, 24, 0, 0, Math.PI * 2); ctx.fillStyle = '#1F4F9F'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, -10, 84, 18, 0, 0, Math.PI * 2); ctx.fillStyle = o.soup || '#FF7A2D'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-24, -13, 34, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.fill();
+  ctx.restore();
+}
+const _meshTile = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 18; const g = c.getContext('2d');
+  g.fillStyle = 'rgba(10,10,16,0.66)'; g.fillRect(0, 0, 18, 18); g.globalCompositeOperation = 'destination-out';
+  g.beginPath(); g.arc(9, 9, 6, 0, Math.PI * 2); g.fill(); return c;
+})();
+let _meshPat = null;
+function meshFill(x, y, w, h, a = 1) {
+  if (a <= 0) return;
+  if (!_meshPat) _meshPat = ctx.createPattern(_meshTile, 'repeat');
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = _meshPat; ctx.fillRect(x, y, w, h); ctx.restore();
+}
+// Inside of the oven seen through the window (back wall, turntable, food).
+function ovenInside(x, y, w, h, t, light, spin, o = {}) {
+  const cx = x + w / 2;
+  let g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#FFE7A3'); g.addColorStop(1, '#E8963A');
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  const bx = x + 70, by = y + 48, bw = w - 140, bh = h - 118;
+  ctx.fillStyle = 'rgba(150,70,10,0.16)'; ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = 'rgba(110,50,0,0.35)'; ctx.lineWidth = 3; ctx.beginPath();
+  ctx.moveTo(x, y); ctx.lineTo(bx, by); ctx.moveTo(x + w, y); ctx.lineTo(bx + bw, by); ctx.moveTo(x, y + h); ctx.lineTo(bx, by + bh); ctx.moveTo(x + w, y + h); ctx.lineTo(bx + bw, by + bh);
+  ctx.stroke(); ctx.strokeRect(bx, by, bw, bh);
+  const ty = by + bh + 10;
+  ctx.beginPath(); ctx.ellipse(cx, ty, w * 0.36, 30, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3; ctx.stroke();
+  if (o.food !== false) {
+    const fx = cx + Math.cos(spin) * w * 0.12, fy = ty - 36 + Math.sin(spin) * 8;
+    if (o.foodFn) o.foodFn(fx, fy, 0.75, t); else soupBowl(fx, fy, 0.75 + 0.04 * Math.sin(spin), t, o.steam === undefined ? 0.6 : o.steam);
+  }
+  if (light > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(cx, y + 40, w * 0.6, '#FFF3C4', 0.25 * light); ctx.restore(); }
+  if (light < 1) { ctx.fillStyle = `rgba(16,16,24,${0.85 * (1 - light)})`; ctx.fillRect(x, y, w, h); }
+}
+function ovenWaves(x, y, w, h, t, a, wl = 180) {
+  [[0.28, 0.0, 1], [0.52, 1.7, -1], [0.76, 3.1, 1]].forEach(([fy, ph, dir]) =>
+    sineWave(x - 30, y + h * fy + 30 * dir, x + w + 30, y + h * fy - 30 * dir, wl, 30, t * 7 * dir + ph, { width: 10, alpha: a }));
+}
+// Front view of a microwave oven (800 x 500 at s = 1). The window is at local (-345..125, -178..178), centre (-110, 0).
+// o: light 0..1, mesh 0..1 (door screen dots), waves 0..1, spin (turntable angle), steam, timer, doorHi 0..1, food (false = none), foodFn.
+function ovenFront(x, y, s, t, o = {}) {
+  const light = o.light === undefined ? 1 : o.light, mesh = o.mesh === undefined ? 1 : o.mesh;
+  const spin = o.spin === undefined ? t * 1.3 : o.spin;
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.5; blob(0, 280, 520, '#000000', 0.6); ctx.restore();
+  ctx.fillStyle = '#1A1D25'; RR(-340, 236, 70, 28, 8); ctx.fill(); RR(270, 236, 70, 28, 8); ctx.fill();
+  RR(-400, -250, 800, 500, 42);
+  let g = ctx.createLinearGradient(0, -250, 0, 250); g.addColorStop(0, '#EEF1F7'); g.addColorStop(1, '#A9B1C2'); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = '#5E667A'; ctx.stroke();
+  RR(-382, -232, 568, 464, 30); g = ctx.createLinearGradient(-382, 0, 186, 0); g.addColorStop(0, '#2C313D'); g.addColorStop(1, '#14171F'); ctx.fillStyle = g; ctx.fill();
+  const wx = -345, wy = -178, ww = 470, wh = 356;
+  ctx.save(); RR(wx, wy, ww, wh, 22); ctx.clip();
+  ovenInside(wx, wy, ww, wh, t, light, spin, o);
+  meshFill(wx, wy, ww, wh, mesh);
+  if (o.waves > 0) ovenWaves(wx, wy, ww, wh, t, o.waves);
+  g = ctx.createLinearGradient(wx, wy, wx + ww, wy + wh); g.addColorStop(0, 'rgba(255,255,255,0.18)'); g.addColorStop(0.4, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
+  ctx.restore();
+  RR(wx, wy, ww, wh, 22); ctx.lineWidth = 6; ctx.strokeStyle = '#07080C'; ctx.stroke();
+  RR(146, -160, 24, 320, 12); g = ctx.createLinearGradient(146, 0, 170, 0); g.addColorStop(0, '#F2F5FA'); g.addColorStop(1, '#78808F'); ctx.fillStyle = g; ctx.fill();
+  RR(206, -212, 166, 72, 12); ctx.fillStyle = '#04140B'; ctx.fill();
+  txt(o.timer || '1:30', 289, -175, 46, light > 0.2 ? '#5CFF8A' : '#24563A', { font: 'Plex', weight: 600 });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { RR(214 + c * 52, -118 + r * 46, 42, 32, 8); ctx.fillStyle = '#D9DFE9'; ctx.fill(); ctx.strokeStyle = '#8A93A8'; ctx.lineWidth = 2; ctx.stroke(); }
+  RR(214, 80, 146, 56, 14); ctx.fillStyle = '#3DDC84'; ctx.fill(); txt('START', 287, 109, 27, '#05301A', { weight: 800 });
+  RR(214, 150, 146, 46, 14); ctx.fillStyle = '#FF4D4D'; ctx.fill(); txt('STOP', 287, 174, 23, '#FFFFFF', { weight: 800 });
+  if (o.doorHi > 0) { ctx.save(); ctx.globalAlpha = clamp(o.doorHi); ctx.shadowColor = COL.cyan; ctx.shadowBlur = 30; RR(-382, -232, 568, 464, 30); ctx.lineWidth = 12; ctx.strokeStyle = COL.cyan; ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+}
+// A round magnifier showing the door screen up close: a metal sheet full of holes, warm oven light behind.
+function meshMacro(cx, cy, r, t, o = {}) {
+  if (r <= 2) return;
+  const hole = o.hole || 24, pitch = o.pitch || 72;
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#3A2614'; ctx.lineWidth = 46;
+  ctx.beginPath(); ctx.moveTo(cx + (r + 14) * 0.7, cy + (r + 14) * 0.7); ctx.lineTo(cx + (r + 170) * 0.7, cy + (r + 170) * 0.7); ctx.stroke(); ctx.restore();
+  ctx.save(); circ(cx, cy, r); ctx.clip();
+  let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, '#FFEFB8'); g.addColorStop(1, '#F0A040'); ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  if (o.glow) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(cx, cy, r, '#FFFFFF', 0.25 * o.glow); ctx.restore(); }
+  ctx.beginPath(); ctx.rect(cx - r, cy - r, 2 * r, 2 * r);
+  const n = Math.ceil(r / pitch) + 1;
+  for (let j = -n; j <= n; j++) for (let i = -n - 1; i <= n + 1; i++) {
+    const hx = cx + i * pitch + (Math.abs(j) % 2 ? pitch / 2 : 0), hy = cy + j * pitch * 0.87;
+    ctx.moveTo(hx + hole, hy); ctx.arc(hx, hy, hole, 0, Math.PI * 2);
+  }
+  g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r); g.addColorStop(0, '#7A8396'); g.addColorStop(0.5, '#2E3340'); g.addColorStop(1, '#565E72');
+  ctx.fillStyle = g; ctx.fill('evenodd');
+  ctx.restore();
+  ctx.save(); ctx.lineWidth = 24; ctx.strokeStyle = '#E8ECF4'; circ(cx, cy, r + 10); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = '#07080C'; circ(cx, cy, r + 23); ctx.stroke(); circ(cx, cy, r - 2); ctx.stroke(); ctx.restore();
+}
+// Side view of the door screen: a metal wall with small gaps (the holes, drawn bigger than life). Returns the gap centres.
+function screenSide(x, y0, y1, o = {}) {
+  const gap = o.gap || 30, pitch = o.pitch || 90, th = o.th || 26, gaps = [];
+  for (let yy = y0; yy < y1; yy += pitch) {
+    const segH = Math.min(pitch - gap, y1 - yy);
+    RR(x - th / 2, yy, th, segH, 8);
+    const g = ctx.createLinearGradient(x - th / 2, 0, x + th / 2, 0); g.addColorStop(0, '#4A5266'); g.addColorStop(0.5, '#DDE3EC'); g.addColorStop(1, '#3A4152');
+    ctx.fillStyle = g; ctx.fill();
+    if (yy + pitch - gap / 2 < y1) gaps.push(yy + pitch - gap / 2);
+  }
+  return gaps;
+}
+function eyeBall(x, y, s, t, look = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-110, 0); ctx.quadraticCurveTo(0, -95, 110, 0); ctx.quadraticCurveTo(0, 95, -110, 0); ctx.closePath();
+  ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#0A0A12'; ctx.stroke();
+  ctx.save(); ctx.clip(); circ(-18 + look * 20, 0, 46); ctx.fillStyle = '#3A7BD5'; ctx.fill(); circ(-18 + look * 20, 0, 22); ctx.fillStyle = '#05060A'; ctx.fill();
+  circ(-4 + look * 20, -14, 10); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+  ctx.restore();
+}
+
+// X-ray front view of a microwave oven: cooking box, magnetron in the side compartment, waveguide along the top.
+// o: mag (magnetron glow 0..1), guide (waveguide highlight), walls (metal walls highlight), waves (0..1 reach of the wave path), food, spin.
+const OVX = { mag: [272, 70], guide: [[272, 10], [272, -178], [150, -178]], box: [-372, -222, 522, 444] };
+function ovenXray(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.45; blob(0, 280, 520, '#000000', 0.6); ctx.restore();
+  RR(-400, -250, 800, 500, 42); ctx.fillStyle = 'rgba(6,26,40,0.92)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = rgba(COL.cyan, 0.9); ctx.stroke();
+  ctx.save(); RR(-400, -250, 800, 500, 42); ctx.clip(); ctx.strokeStyle = rgba(COL.cyan, 0.08); ctx.lineWidth = 2;
+  for (let i = -400; i <= 400; i += 40) { ctx.beginPath(); ctx.moveTo(i, -250); ctx.lineTo(i, 250); ctx.stroke(); }
+  for (let j = -250; j <= 250; j += 40) { ctx.beginPath(); ctx.moveTo(-400, j); ctx.lineTo(400, j); ctx.stroke(); }
+  ctx.restore();
+  // cooking box with metal walls
+  const [bx, by, bw, bh] = OVX.box, wa = o.walls || 0;
+  RR(bx, by, bw, bh, 14); ctx.fillStyle = 'rgba(255,200,120,0.08)'; ctx.fill();
+  ctx.lineWidth = 10 + 6 * wa; ctx.strokeStyle = wa > 0 ? rgba('#E8EEF8', 0.6 + 0.4 * wa) : 'rgba(200,210,230,0.55)';
+  if (wa > 0) { ctx.save(); ctx.shadowColor = '#FFFFFF'; ctx.shadowBlur = 24 * wa; ctx.stroke(); ctx.restore(); } else ctx.stroke();
+  // turntable + food
+  ctx.beginPath(); ctx.ellipse(bx + bw / 2, by + bh - 50, bw * 0.38, 26, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 3; ctx.stroke();
+  if (o.food !== false) { const sp = o.spin === undefined ? t * 1.3 : o.spin; soupBowl(bx + bw / 2 + Math.cos(sp) * 60, by + bh - 88 + Math.sin(sp) * 6, 0.7, t, o.steam || 0.4); }
+  // waveguide
+  const gd = o.guide || 0;
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
+  ctx.strokeStyle = gd > 0 ? rgba(COL.yellow, 0.55 + 0.45 * gd) : 'rgba(200,210,230,0.5)'; ctx.lineWidth = 56;
+  ctx.beginPath(); OVX.guide.forEach(([a, b], i) => i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.stroke();
+  ctx.strokeStyle = '#0A1A28'; ctx.lineWidth = 40; ctx.stroke();
+  ctx.restore();
+  // magnetron with cooling fins
+  const [mx, my] = OVX.mag, mg = o.mag || 0;
+  if (mg > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(mx, my, 200, MWC, 0.55 * mg); ctx.restore(); }
+  for (let i = 0; i < 7; i++) { RR(mx - 80, my - 66 + i * 20, 160, 8, 3); ctx.fillStyle = '#B8C0CF'; ctx.fill(); }
+  RR(mx - 52, my - 76, 104, 152, 14); let g = ctx.createLinearGradient(mx - 52, 0, mx + 52, 0); g.addColorStop(0, '#C9783A'); g.addColorStop(0.5, '#F2A866'); g.addColorStop(1, '#9A4A1A');
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = mg > 0 ? COL.yellow : '#5A2A0A'; ctx.stroke();
+  RR(mx - 12, my - 110, 24, 40, 6); ctx.fillStyle = '#DDE3EC'; ctx.fill();
+  // waves: along the waveguide, then bouncing around the box
+  const wv = o.waves || 0;
+  if (wv > 0) {
+    const pts = [[mx, my - 90], ...OVX.guide.slice(1), [120, -178], [-60, 200], [-250, -200], [-360, 60], [-150, 210], [80, -210]];
+    photonPath(pts, t, { reach: wv, color: MWC, speed: 700, spacing: 54, r: 11 });
+  }
+  ctx.restore();
+}
+// Cross-section of a magnetron: copper block with 8 cavities, hot cathode in the middle, electrons whirling.
+// o: hot 0..1, electrons 0..1, swirl 0..1 (0 = straight out, 1 = whirling pinwheel), ring 0..1 (cavities ringing), out 0..1 (waves leaving)
+function magnetronCut(x, y, s, t, o = {}) {
+  const R = 300, r0 = 150;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.45; blob(0, 40, 420, '#000000', 0.7); ctx.restore();
+  if (o.out > 0) for (let k = 0; k < 3; k++) sineWave(-30 + k * 30, -R - 10, -60 + k * 60, -R - 520, 90, 22, t * 9 + k, { width: 8, alpha: o.out * (1 - k * 0.2), to: clamp(o.out * 1.2) });
+  circ(0, 0, R); let g = ctx.createRadialGradient(-80, -90, 40, 0, 0, R); g.addColorStop(0, '#F6B27A'); g.addColorStop(0.6, '#C96A2E'); g.addColorStop(1, '#7A3A12');
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#5A2A0A'; ctx.stroke();
+  // cavities + slots (vacuum)
+  ctx.fillStyle = '#0B0E18';
+  for (let k = 0; k < 8; k++) {
+    const a = k * Math.PI / 4 - Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+    circ(ca * 218, sa * 218, 44); ctx.fill();
+    ctx.save(); ctx.rotate(a); ctx.fillRect(r0 - 10, -12, 80, 24); ctx.restore();
+  }
+  circ(0, 0, r0); ctx.fill();
+  if (o.ring > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 - Math.PI / 2, v = 0.5 + 0.5 * Math.sin(t * 14 + k * Math.PI); blob(Math.cos(a) * 218, Math.sin(a) * 218, 90, MWC, 0.85 * o.ring * v); }
+    ctx.restore();
+  }
+  // electrons
+  const ne = o.electrons || 0, sw = o.swirl || 0;
+  if (ne > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 64; i++) {
+      const spoke = i % 4, life = ((t * 0.9 + hash(i) * 3) % 1), rr = 48 + life * 100;
+      const a0 = (spoke * Math.PI / 2) * sw + hash(i * 7) * Math.PI * 2 * (1 - sw);
+      const a = a0 + sw * (t * 3.2 + 1.6 * (rr - 48) / 100) + (hash(i * 3) - 0.5) * 0.25 * sw;
+      const px = Math.cos(a) * rr, py = Math.sin(a) * rr, al = ne * clamp(life * 4) * clamp((1 - life) * 4);
+      blob(px, py, 22, COL.cyan, 0.7 * al); circ(px, py, 5); ctx.fillStyle = rgba('#FFFFFF', al); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // hot cathode
+  const hot = o.hot === undefined ? 1 : o.hot;
+  circ(0, 0, 40); g = ctx.createRadialGradient(0, 0, 4, 0, 0, 40); g.addColorStop(0, hot > 0.5 ? '#FFF6D0' : '#C9C9C9'); g.addColorStop(1, hot > 0.5 ? '#FF7A1A' : '#6A6A6A');
+  ctx.fillStyle = g; ctx.fill();
+  if (hot > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(0, 0, 120, '#FF8A3D', 0.6 * hot); ctx.restore(); }
+  ctx.restore();
+}
+function radarScope(x, y, r, t, o = {}) {
+  ctx.save(); ctx.translate(x, y);
+  circ(0, 0, r + 26); ctx.fillStyle = '#1A222C'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#4A5568'; ctx.stroke();
+  circ(0, 0, r); let g = ctx.createRadialGradient(0, 0, 10, 0, 0, r); g.addColorStop(0, '#0B3A1E'); g.addColorStop(1, '#03140A'); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(92,255,138,0.35)'; ctx.lineWidth = 3;
+  for (let k = 1; k <= 3; k++) { circ(0, 0, r * k / 3); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
+  const ang = (t * 2.2) % (Math.PI * 2);
+  ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, ang - 1.1, ang); ctx.closePath(); ctx.clip();
+  g = ctx.createConicGradient(ang - 1.1, 0, 0); g.addColorStop(0, 'rgba(92,255,138,0)'); g.addColorStop(1.1 / (Math.PI * 2), 'rgba(92,255,138,0.55)'); g.addColorStop(1, 'rgba(92,255,138,0)');
+  ctx.fillStyle = g; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+  ctx.strokeStyle = '#B8FFCB'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); ctx.stroke();
+  [[0.55, -0.8], [0.72, 2.2], [0.35, 3.9]].forEach(([d, a]) => {
+    let since = (ang - a) % (Math.PI * 2); if (since < 0) since += Math.PI * 2;
+    const v = clamp(1 - since / 3);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(Math.cos(a) * r * d, Math.sin(a) * r * d, 40, COL.green, 0.9 * v); ctx.restore();
+    circ(Math.cos(a) * r * d, Math.sin(a) * r * d, 8); ctx.fillStyle = rgba('#DFFFE8', v); ctx.fill();
+  });
+  ctx.restore();
+}
+// A water molecule: big oxygen, two hydrogens. ang in radians (0 = hydrogens pointing down). o.charges 0..1 shows + and -.
+function waterMolecule(x, y, s, ang, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+  const ha = 52.25 * Math.PI / 180, d = 100;
+  const hp = [[Math.sin(ha) * d, Math.cos(ha) * d], [-Math.sin(ha) * d, Math.cos(ha) * d]];
+  ctx.strokeStyle = '#DDE3EC'; ctx.lineWidth = 16; hp.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(a, b); ctx.stroke(); });
+  hp.forEach(([a, b]) => { circ(a, b, 44); const g = ctx.createRadialGradient(a - 14, b - 14, 4, a, b, 44); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#AEB8C8'); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#5E667A'; ctx.stroke(); });
+  circ(0, 0, 74); let g = ctx.createRadialGradient(-24, -24, 8, 0, 0, 74); g.addColorStop(0, '#FF8A8A'); g.addColorStop(1, '#C81E3A'); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#6A0A1A'; ctx.stroke();
+  const minus = o.minus === undefined ? (o.charges || 0) : o.minus, plus = o.plus === undefined ? (o.charges || 0) : o.plus;
+  if (minus > 0) { ctx.save(); ctx.globalAlpha = clamp(minus); ctx.translate(0, -122); ctx.rotate(-ang); txt('−', 0, -4, 92, COL.cyan, { stroke: 12 }); ctx.restore(); }
+  if (plus > 0) { ctx.save(); ctx.globalAlpha = clamp(plus); ctx.translate(0, 172); ctx.rotate(-ang); txt('+', 0, 0, 92, '#FF6B6B', { stroke: 12 }); ctx.restore(); }
+  ctx.restore();
+}
+// The family of light: radio .. microwaves .. infrared .. visible .. ultraviolet. o.hi = index to highlight, o.p = reveal 0..1
+const SPECTRUM = [['RADIO', '#7A6AA8'], ['MICROWAVES', MWC], ['INFRARED', COL.magenta], ['VISIBLE', null], ['UV', '#9B5CFF']];
+function spectrumBar(x, y, w, t, o = {}) {
+  const h = 120, ws = [0.2, 0.27, 0.2, 0.18, 0.15];
+  let cx = x - w / 2;
+  SPECTRUM.forEach(([name, col], i) => {
+    const sw = w * ws[i], p = clamp((o.p === undefined ? 1 : o.p) * 5 - i);
+    if (p <= 0) { cx += sw; return; }
+    const hi = o.hi === i ? (o.hiAmt === undefined ? 1 : o.hiAmt) : 0;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate(cx + sw / 2, y); ctx.scale(1 + 0.12 * hi, 1 + 0.25 * hi);
+    RR(-sw / 2 + 3, -h / 2, sw - 6, h, 16);
+    if (col) ctx.fillStyle = col; else { const g = ctx.createLinearGradient(-sw / 2, 0, sw / 2, 0); ['#FF3B3B', '#FF9A3D', '#FFD93D', '#5CFF8A', '#3D7BFF', '#9B5CFF'].forEach((c, k) => g.addColorStop(k / 5, c)); ctx.fillStyle = g; }
+    ctx.fill(); ctx.lineWidth = hi > 0 ? 7 : 3; ctx.strokeStyle = hi > 0 ? '#FFFFFF' : 'rgba(0,0,0,0.5)'; ctx.stroke();
+    ctx.restore();
+    txt(name, cx + sw / 2, y + h / 2 + 46, 30, hi > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.8)', { font: 'Plex', weight: 600 });
+    cx += sw;
+  });
+}
+// Chocolate bar seen from above (680 x 300 at s = 1). o.melt 0..1 adds glossy melted spots 240 px apart (6 cm).
+function chocolateBar(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.5; blob(10, 30, 420, '#000000', 0.6); ctx.restore();
+  RR(-340, -150, 680, 300, 18); ctx.fillStyle = '#3B1E0E'; ctx.fill();
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) {
+    const cx = -340 + 10 + i * 111.6, cy = -150 + 10 + j * 93.3;
+    RR(cx, cy, 101, 83, 10); const g = ctx.createLinearGradient(cx, cy, cx + 101, cy + 83); g.addColorStop(0, '#8A4A22'); g.addColorStop(1, '#4A220C'); ctx.fillStyle = g; ctx.fill();
+    RR(cx + 12, cy + 10, 77, 63, 8); ctx.fillStyle = '#6A3416'; ctx.fill();
+  }
+  const m = o.melt || 0;
+  if (m > 0) [-240, 0, 240].forEach((sx, k) => {
+    const q = clamp(m * 1.4 - k * 0.2); if (q <= 0) return;
+    ctx.save(); ctx.beginPath(); ctx.ellipse(sx, (k - 1) * 18, 78 * q, 62 * q, 0.3 * k, 0, Math.PI * 2);
+    const g = ctx.createRadialGradient(sx - 18, (k - 1) * 18 - 16, 4, sx, (k - 1) * 18, 80); g.addColorStop(0, '#C8875A'); g.addColorStop(0.5, '#7A3A16'); g.addColorStop(1, '#4A200A');
+    ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(sx, (k - 1) * 18, 120, '#FF9A3D', 0.25 * q); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(sx - 22, (k - 1) * 18 - 20, 24 * q, 9 * q, -0.4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+  });
+  ctx.restore();
+}
+// Top view of the oven floor: fixed hot spots, a turning plate carrying food through them.
+// o.spots 0..1, o.plate 0..1, o.spin (angle), o.trail 0..1 (food glows where it passes hot spots)
+const HOTSPOTS = [[-210, -170], [30, -190], [250, -150], [-120, 0], [130, 30], [-240, 180], [10, 200], [240, 190]];
+function hotSpotsTop(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  RR(-400, -340, 800, 680, 30); let g = ctx.createLinearGradient(0, -340, 0, 340); g.addColorStop(0, '#2A303C'); g.addColorStop(1, '#161A22'); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 12; ctx.strokeStyle = '#C9D0DC'; ctx.stroke();
+  const sp = o.spots === undefined ? 1 : o.spots;
+  if (sp > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    HOTSPOTS.forEach(([a, b], i) => { const v = 0.85 + 0.15 * Math.sin(t * 5 + i); blob(a, b, 130, '#FF4A1A', 0.75 * sp * v); blob(a, b, 55, '#FFD93D', 0.55 * sp * v); });
+    ctx.restore();
+  }
+  const pl = o.plate || 0;
+  if (pl > 0) {
+    const ang = o.spin || 0;
+    ctx.save(); ctx.globalAlpha = pl; ctx.rotate(ang);
+    circ(0, 0, 290); ctx.fillStyle = 'rgba(220,235,255,0.22)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.stroke();
+    // food: a plate of rice and curry, drawn as a lumpy ring of colours
+    circ(0, 0, 210); ctx.fillStyle = '#F4F1EA'; ctx.fill();
+    for (let i = 0; i < 40; i++) { const a = hash(i) * Math.PI * 2, rr = 40 + hash(i * 3) * 140; circ(Math.cos(a) * rr, Math.sin(a) * rr, 26 + hash(i * 5) * 14); ctx.fillStyle = i % 3 ? '#FFF8E8' : '#E8B04A'; ctx.fill(); }
+    circ(80, -60, 70); ctx.fillStyle = '#D8742A'; ctx.fill(); circ(-90, 70, 60); ctx.fillStyle = '#5CAA3A'; ctx.fill();
+    ctx.restore();
+    if (o.glowFood) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; HOTSPOTS.forEach(([a, b]) => { if (Math.hypot(a, b) < 230) blob(a, b, 90, '#FFB347', 0.35 * pl); }); ctx.restore(); }
+  }
+  ctx.restore();
+}

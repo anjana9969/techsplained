@@ -1,0 +1,12 @@
+{
+  "segments": [
+    {"project": "d03-long-intro", "chapter": "Where does the heat come from?"},
+    {"project": "d03-long-ch1", "chapter": "1. The magnetron"},
+    {"project": "d03-long-ch2", "chapter": "2. Why water heats up"},
+    {"project": "d03-long-ch3", "chapter": "3. Hot spots and the spinning plate"},
+    {"project": "d03-long-c4", "chapter": "4. Why the waves stay inside"},
+    {"project": "d03-s2", "beats": [1, 9]},
+    {"project": "d03-long-ch5", "chapter": "5. Microwave myths"},
+    {"project": "d03-long-outro", "chapter": "Recap"}
+  ]
+}

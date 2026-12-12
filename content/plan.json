@@ -296,17 +296,32 @@
     "d03-s2",
     "d04-s2"
    ],
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d03-long.mp4",
+   "title": "How a microwave really heats your food (+ 3 myths busted) 🍲",
+   "description": "A part called a magnetron makes invisible microwaves, about 2.45 billion waves every second. They tug on the water molecules in your food, which twist and jostle each other, and that jostling is heat. Inside the oven the waves bounce around and make hot and cold spots that stay put, so the plate carries your food through them, and the door's metal screen keeps the waves in while letting light out. Plus three microwave myths, busted.\n\n0:00 Where does the heat come from?\n0:23 1. The magnetron\n1:28 2. Why water heats up\n2:16 3. Hot spots and the spinning plate\n3:22 4. Why the waves stay inside\n4:25 5. Microwave myths\n5:36 Recap\n\nNew videos every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science",
+   "tags": [
+    "microwave oven",
+    "how does a microwave work",
+    "magnetron",
+    "microwave myths",
+    "microwave hot spots",
+    "speed of light chocolate",
+    "how microwaves heat food",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "longs/d03-long.json"
   },
   {
    "id": "d03-s2",
@@ -325,17 +340,31 @@
     "check": "US FDA microwave oven page; physics references on Faraday cages"
    },
    "linked_long": "d03-long",
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d03-s2.mp4",
+   "title": "Your microwave door is a window AND a wall 🤯 #shorts",
+   "description": "The microwave door has a metal screen full of holes about a millimetre wide. Microwaves are about 12 cm long, around a hundred times bigger than the holes, so to them the screen is a solid wall that keeps them inside. Light waves are thousands of times smaller than the holes, so they slip straight through and you can watch your food.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "microwave door",
+    "microwave oven",
+    "how does a microwave work",
+    "microwave mesh",
+    "why microwaves don't escape",
+    "faraday cage",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d03-s2"
   },
   {
    "id": "d04-s1",
@@ -353,17 +382,30 @@
     "category": "Kitchen",
     "check": "Appliance makers' guides; energy.gov on induction cooking"
    },
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d04-s1.mp4",
+   "title": "On an induction stove, the pan IS the heater 🍳 #shorts",
+   "description": "Under the glass of an induction stove is a flat copper coil. Electricity flips back and forth through it tens of thousands of times a second, making a magnetic field that keeps flipping. That field stirs up swirling electric currents inside an iron pan, and those currents heat the pan itself, so the glass only gets warm from the hot pan. Test your pans: if a fridge magnet sticks to the bottom, they will work.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "induction stove",
+    "induction cooktop",
+    "how does induction cooking work",
+    "eddy currents",
+    "induction pans magnet test",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d04-s1"
   },
   {
    "id": "d04-s2",
