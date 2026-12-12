@@ -17,7 +17,8 @@
 - Made d03-long "How a microwave really heats your food (+ 3 myths busted)" (5:54, 86 MB, -14.1 LUFS): new intro, chapters on the magnetron, water, hot spots and the spinning plate, and myths, a card for chapter 4 and an outro; chapter 4 reuses the body of d03-s2. Chapter list is in its plan description.
 - Made d03-s2 (microwave door screen, 1:06, 19 MB, -14.1 LUFS) and d04-s1 (induction stove, 1:10, 17 MB, -14.2 LUFS).
 - Facts checked against FDA, EPA and ARPANSA (radioactive and inside-out myths, metal, leakage limit, superheated water), HyperPhysics and the Univ. of Illinois Physics Van (1 mm door holes vs 12 cm waves, magnetron), OpenLearn (chocolate speed-of-light test), APS News, IEEE Spectrum, Lemelson-MIT and the Linda Hall Library (Percy Spencer, first Radarange), Scientific American and McGill OSS (lightning on planes), PBS NOVA, US DOE and GE Appliances (induction).
-- All three are on the media branch (one fresh commit), waiting for the publish run. d03-long is due today at 17:30, so the 17:35 publish run will publish it straight away, a few minutes late.
+- All three are on the media branch (one fresh commit), waiting for upload. d03-long is due today at 17:30 and d03-s2 at 19:30.
+- Needs the owner: the "Techsplained daily publish" task has been paused since 10 Dec 09:35 (device absent: the PC was offline), and its last run on 9 Dec stopped at the usage limit. Until it is turned back on with the PC and the Claude desktop app online, nothing will upload these videos.
 - No make run was logged on 10 or 11 Dec, so the day-3 videos were still unmade when this run started.
 - New shared props in pipeline/kit/props.js: microwave oven (front and x-ray), door screen, magnetron, radar scope, water molecule, light spectrum, chocolate bar, hot-spot map.
 - Next to make: d04-s2 (spinning plate), then d05-s1, d05-long, d05-s2.
