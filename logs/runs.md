@@ -22,3 +22,7 @@
 - No make run was logged on 10 or 11 Dec, so the day-3 videos were still unmade when this run started.
 - New shared props in pipeline/kit/props.js: microwave oven (front and x-ray), door screen, magnetron, radar scope, water molecule, light spectrum, chocolate bar, hot-spot map.
 - Next to make: d04-s2 (spinning plate), then d05-s1, d05-long, d05-s2.
+
+## 2026-12-12 (publish run, owner's PC, 22:05)
+- The publish task was turned back on and its 17:35 run fired late, at 22:04. The PC and the Claude browser were reachable, but Studio redirected to Google's sign-in page ("Sign in to continue to YouTube"): the Claude browser is signed out of Google. Stopped without typing anything and asked the owner to sign in in the Claude browser.
+- Nothing uploaded: d03-long (due 12 Dec 17:30), d03-s2 (due 12 Dec 19:30) and d04-s1 (due 13 Dec 07:00) are still pending on the media branch. The next run is 13 Dec 09:35, after d04-s1's slot, so all three will go out as "publish now" then unless the owner signs in and asks for an upload sooner.
