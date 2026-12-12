@@ -4,7 +4,7 @@ You are running the YouTube channel **Techsplained** (@TechsplainedLK, channel I
 
 Publishing plan (Sri Lanka time, GMT+5:30): Short 1 at 07:00 every day, a long video at 17:30 on odd days (day 1, 3, 5 …), Short 2 at 19:30 every day. Day 1 = Thu 10 Dec 2026. The source of truth is `content/plan.json`.
 
-Repo: `anjana9969/techsplained` (public). Branch `main` holds code, plans and logs. Branch `media` holds only the video files that still need uploading. The uploader in Studio fetches them through the GitHub contents API (see `publish/README.md`).
+Repo: `anjana9969/techsplained` (public). Branch `main` holds code, plans and logs. Branch `media` holds only the video files that still need uploading. Uploading is normally done **without Claude** by the PC uploader (`publish/pc/ts_publish.py`, run every hour by Task Scheduler on the owner's PC; see `publish/pc/README.md`). It downloads pending videos from `media`, uploads and schedules them in YouTube Studio, records them in `plan.json` and tidies `media`. The Claude PUBLISH run below is the fallback.
 
 Item states in `plan.json`: `status` is `planned` → `made` → `scheduled` (or `published`); `upload.status` is `pending` until the video is on YouTube, then `scheduled` or `published` with `video_id` and `scheduled_for`.
 
@@ -53,11 +53,13 @@ Long videos are chapters joined by `pipeline/compile_long.py`:
 2. Rebuild the `media` branch as one fresh orphan commit holding `videos/<id>.mp4` (or the parts) for **every item whose `upload.status` is still `pending`**, plus a short README, and force-push it. Nothing already on YouTube stays there.
 3. In `plan.json` set `status: "made"`, `video` (or `video_parts`), `project`, `title`, `description`, `tags`. Commit code + plan to `main`, push.
 4. Append a short entry to `logs/runs.md` (date, what was made, anything that needs the owner).
-5. Tell the owner in one short message what was made (SendUserMessage).
+5. Tell the owner in one short message what was made (SendUserMessage). The PC uploader picks the new videos up within the hour while the PC is on.
 
-## Run type B: PUBLISH (on the owner's PC, through the Claude browser)
+## Run type B: PUBLISH (on the owner's PC, through the Claude browser; fallback)
 
 Goal: every item with `status: "made"` and `upload.status: "pending"` gets uploaded and **scheduled** in YouTube Studio for its date and time.
+
+The PC uploader (`publish/pc/`) normally does this by itself every hour. Before uploading anything here, read `plan.json` again: anything it already uploaded has `upload.note` naming the PC uploader and is not pending any more. Never upload an item twice.
 
 1. Load the built-in browser tools (ToolSearch `mcp__remote-devices__Claude_Browser__`, one call). If they can't reach the PC, stop and log that the PC or the Claude desktop app looked offline.
 2. Open `https://studio.youtube.com/channel/UCirbzUdu_-qWpiUxpbz9Hcw/videos/upload?d=ud` (reuse the Studio tab if there is one). If Google asks to sign in or verify, **stop**: never type passwords or codes. Tell the owner to approve the sign-in on their phone or sign in in the Claude browser.
