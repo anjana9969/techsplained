@@ -85,8 +85,13 @@ Say "Task Scheduler: '$TaskName' runs every hour at :10."
 # 6. Connect the channel once (skipped when it is already connected)
 & $VPy "$Dir\ts_publish.py" check | Out-Null
 if ($LASTEXITCODE -ne 0) {
-  Say "`nA browser opens now. Sign in with the Google account that owns the channel, pick TECHSPLAINED (not Guess It in 3 or Cosmos by Numbers) and allow access." Yellow
-  & $VPy "$Dir\ts_publish.py" connect
+  if ($env:TS_CONNECT_CLAUDE) {  # set by Claude when it finishes the Google sign-in in the Claude app's browser
+    Say "`nWaiting for the YouTube sign-in to be finished in the Claude app's browser panel (link: $Dir\logs\connect-url.txt) ..." Yellow
+    & $VPy "$Dir\ts_publish.py" connect --claude-browser
+  } else {
+    Say "`nA browser opens now. Sign in with the Google account that owns the channel, pick TECHSPLAINED (not Guess It in 3 or Cosmos by Numbers) and allow access." Yellow
+    & $VPy "$Dir\ts_publish.py" connect
+  }
 }
 & $VPy "$Dir\ts_publish.py" check
 if ($LASTEXITCODE -eq 0) {
