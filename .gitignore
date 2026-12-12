@@ -6,3 +6,13 @@ pipeline/shorts/*/mix_final.wav
 __pycache__/
 *.pyc
 /tmp/
+# PC uploader runtime files (never commit the channel connection or the Google key)
+publish/pc/secrets/
+publish/pc/client_secret*.json
+publish/pc/config.json
+publish/pc/state.json
+publish/pc/run.lock
+publish/pc/content/
+publish/pc/logs/
+publish/pc/videos/
+publish/pc/.venv/

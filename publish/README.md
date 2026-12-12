@@ -1,6 +1,6 @@
 # Publishing through the Claude browser on the owner's PC
 
-**Normally not needed:** the PC uploader in `publish/pc/` does the same job without Claude. Task Scheduler runs it on the owner's PC every hour; see `publish/pc/README.md`. It uses the same `studio_upload.js` helper (attaching the file with Playwright instead of fetching it in the page), so fixes to that file help both. The steps below are the Claude-browser fallback.
+**Normally not needed:** the PC uploader in `publish/pc/` does this job without Claude. It uses the YouTube Data API, like the owner's Guess It in 3 channel, and Task Scheduler runs it every hour; see `publish/pc/README.md`. The steps below are a fallback for when the owner asks. Before uploading, check Studio for a video with the same title, because the PC uploader keeps its record on the PC.
 
 The videos live on the `media` branch. Studio fetches them straight from GitHub inside the page, so nothing is installed on the PC and no file dialog is used.
 

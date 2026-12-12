@@ -4,7 +4,7 @@ You are running the YouTube channel **Techsplained** (@TechsplainedLK, channel I
 
 Publishing plan (Sri Lanka time, GMT+5:30): Short 1 at 07:00 every day, a long video at 17:30 on odd days (day 1, 3, 5 …), Short 2 at 19:30 every day. Day 1 = Thu 10 Dec 2026. The source of truth is `content/plan.json`.
 
-Repo: `anjana9969/techsplained` (public). Branch `main` holds code, plans and logs. Branch `media` holds only the video files that still need uploading. Uploading is normally done **without Claude** by the PC uploader (`publish/pc/ts_publish.py`, run every hour by Task Scheduler on the owner's PC; see `publish/pc/README.md`). It downloads pending videos from `media`, uploads and schedules them in YouTube Studio, records them in `plan.json` and tidies `media`. The Claude PUBLISH run below is the fallback.
+Repo: `anjana9969/techsplained` (public). Branch `main` holds code, plans and logs. Branch `media` holds only the video files that still need uploading. Uploading is done **without Claude** by the PC uploader (`publish/pc/ts_publish.py` in `F:\CosmosByNumbers\Techsplained` on the owner's PC, run every hour by Task Scheduler; see `publish/pc/README.md`). Like the owner's Guess It in 3 channel, it uses the YouTube Data API: it downloads pending videos from `media` and uploads each one as private with `publishAt` set to its slot, or public at once if the slot has passed. It keeps its own record in `content\published.json` on the PC. It can't write to GitHub unless a token is configured, so plan.json may still say `pending` for videos that are already on YouTube. The Claude PUBLISH run below is only a fallback the owner asks for.
 
 Item states in `plan.json`: `status` is `planned` → `made` → `scheduled` (or `published`); `upload.status` is `pending` until the video is on YouTube, then `scheduled` or `published` with `video_id` and `scheduled_for`.
 
@@ -50,16 +50,16 @@ Long videos are chapters joined by `pipeline/compile_long.py`:
    #techsplained #howitworks #everydaytech #science #shorts
    ```
    Tags: topic tags plus the channel tags (how it works, everyday tech, technology explained, science explained, techsplained, tech facts).
-2. Rebuild the `media` branch as one fresh orphan commit holding `videos/<id>.mp4` (or the parts) for **every item whose `upload.status` is still `pending`**, plus a short README, and force-push it. Nothing already on YouTube stays there.
+2. Rebuild the `media` branch as one fresh orphan commit holding `videos/<id>.mp4` (or the parts) for **every item whose `upload.status` is still `pending` and whose slot is less than 3 days ago**, plus a short README, and force-push it. Older ones have been uploaded by the PC uploader by then (or are too late), so they are dropped; this keeps the branch small.
 3. In `plan.json` set `status: "made"`, `video` (or `video_parts`), `project`, `title`, `description`, `tags`. Commit code + plan to `main`, push.
 4. Append a short entry to `logs/runs.md` (date, what was made, anything that needs the owner).
 5. Tell the owner in one short message what was made (SendUserMessage). The PC uploader picks the new videos up within the hour while the PC is on.
 
-## Run type B: PUBLISH (on the owner's PC, through the Claude browser; fallback)
+## Run type B: PUBLISH (on the owner's PC, through the Claude browser; only when the owner asks)
 
 Goal: every item with `status: "made"` and `upload.status: "pending"` gets uploaded and **scheduled** in YouTube Studio for its date and time.
 
-The PC uploader (`publish/pc/`) normally does this by itself every hour. Before uploading anything here, read `plan.json` again: anything it already uploaded has `upload.note` naming the PC uploader and is not pending any more. Never upload an item twice.
+The PC uploader (`publish/pc/`) normally does this by itself every hour, and its record lives on the PC (`content\published.json`), not in plan.json. Before uploading anything here, look in Studio's content list for a video with the same title: if it is there, record its id instead of uploading. Never upload an item twice.
 
 1. Load the built-in browser tools (ToolSearch `mcp__remote-devices__Claude_Browser__`, one call). If they can't reach the PC, stop and log that the PC or the Claude desktop app looked offline.
 2. Open `https://studio.youtube.com/channel/UCirbzUdu_-qWpiUxpbz9Hcw/videos/upload?d=ud` (reuse the Studio tab if there is one). If Google asks to sign in or verify, **stop**: never type passwords or codes. Tell the owner to approve the sign-in on their phone or sign in in the Claude browser.
@@ -72,7 +72,7 @@ The PC uploader (`publish/pc/`) normally does this by itself every hour. Before 
 
 ## Rebuilding the media branch (both run types)
 
-The branch must end up holding exactly the videos of items whose `upload.status` is `pending`: new ones from this run plus any older ones still waiting. Get the older ones from the current branch first:
+The branch must end up holding exactly the videos of items whose `upload.status` is `pending` and whose slot is less than 3 days ago: new ones from this run plus any older ones still waiting. Get the older ones from the current branch first:
 
 ```bash
 cd /home/claude/techsplained && git fetch --depth 1 origin media:refs/remotes/origin/media
