@@ -752,6 +752,45 @@ def self_update(gh, argv):
     return subprocess.call([sys.executable, str(me), *argv], env=dict(os.environ, TS_UPDATED='1'))
 
 
+STARTUP_PS = r'''
+$me = "$env:USERDOMAIN\$env:USERNAME"
+$out = @()
+foreach ($pair in @(@('Techsplained - upload', 'PT1M'), @('Guess It in 3 - daily', 'PT2M'))) {
+  $name = $pair[0]
+  try {
+    $t = Get-ScheduledTask -TaskName $name -ErrorAction Stop
+    if ($t.Triggers | Where-Object { $_.CimClass.CimClassName -eq 'MSFT_TaskLogonTrigger' }) { $out += "${name}: already starts when the PC is turned on"; continue }
+    $logon = New-ScheduledTaskTrigger -AtLogOn -User $me
+    $logon.Delay = $pair[1]
+    Set-ScheduledTask -TaskName $name -Trigger (@($t.Triggers) + $logon) -ErrorAction Stop | Out-Null
+    $out += "${name}: now also starts when the PC is turned on"
+  } catch { $out += "${name}: FAILED $($_.Exception.Message)" }
+}
+$out -join "`n"
+'''
+
+
+def ensure_startup_triggers():
+    """The owner wants Techsplained and Guess It in 3 to run together as soon as the PC is turned on:
+    give both scheduled tasks a log-on trigger (1 and 2 minutes after signing in). Done once."""
+    if os.name != 'nt':
+        return
+    state = load_json(STATE, {})
+    if state.get('startup_triggers'):
+        return
+    try:
+        enc = base64.b64encode(STARTUP_PS.encode('utf-16-le')).decode('ascii')  # no quoting trouble
+        r = subprocess.run(['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', enc],
+                           capture_output=True, text=True, timeout=120, creationflags=0x08000000)
+        out = norm((r.stdout or '') + ' ' + (r.stderr or ''))
+    except Exception as e:
+        out = f'FAILED {short(e)}'
+    log(f'Start with the PC: {out}')
+    if 'FAILED' not in out and 'Techsplained - upload' in out:
+        state['startup_triggers'] = time.time()
+        save_json(STATE, state)
+
+
 def take_lock():
     HOME.mkdir(parents=True, exist_ok=True)
     try:
@@ -796,6 +835,8 @@ def main(argv=None, yt_factory=None):
             if updated is not None:
                 code = updated
                 return code
+        if args.command in ('run', 'daily', 'upload') and not args.dry_run:
+            ensure_startup_triggers()
         if args.command == 'connect':
             code = connect(args.claude_browser)
         elif args.command == 'check':

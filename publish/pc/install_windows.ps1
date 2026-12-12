@@ -77,8 +77,10 @@ foreach ($name in $bats.Keys) { [IO.File]::WriteAllText((Join-Path $Dir $name), 
 $action = New-ScheduledTaskAction -Execute $VPyw -Argument "`"$Dir\ts_publish.py`" run" -WorkingDirectory $Dir
 $trigger = New-ScheduledTaskTrigger -Daily -At '00:10'
 $trigger.Repetition = (New-ScheduledTaskTrigger -Once -At '00:10' -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Hours 23 -Minutes 55)).Repetition
+$logon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+$logon.Delay = 'PT1M'  # also as soon as the PC is turned on
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2) -MultipleInstances IgnoreNew
-Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Force `
+Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger @($trigger, $logon) -Settings $settings -Force `
   -Description 'Uploads and schedules Techsplained videos with the YouTube API (ts_publish.py). Quiet when nothing is waiting.' | Out-Null
 Say "Task Scheduler: '$TaskName' runs every hour at :10."
 
