@@ -18,9 +18,9 @@ function Say($text, $color = 'Cyan') { Write-Host $text -ForegroundColor $color 
 
 function Find-Python {
   $cands = @()
-  foreach ($cmd in @(@('py', '-3'), @('python'))) {
+  foreach ($cmd in @('py -3', 'python')) {
     try {
-      $exe = $cmd[0]; $rest = @($cmd | Select-Object -Skip 1)
+      $parts = @($cmd -split ' '); $exe = $parts[0]; $rest = @($parts | Select-Object -Skip 1)
       $p = & $exe @rest -c "import sys; print(sys.executable if sys.version_info >= (3, 9) else '')" 2>$null
       if ($p) { $cands += "$p".Trim() }
     } catch {}
@@ -79,7 +79,9 @@ if (-not $cfg.github_token) {
   Say '  Permissions: Repository permissions -> Contents -> Read and write'
   Say '  Press "Generate token" and copy it.'
   $sec = Read-Host 'Paste the token here and press Enter (it stays hidden)' -AsSecureString
-  $cfg.github_token = ([Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))).Trim()
+  $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+  try { $cfg.github_token = ([Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)).Trim() }
+  finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
 } else {
   Say 'GitHub token: already set (delete config.json in the Techsplained folder to change it).'
 }
