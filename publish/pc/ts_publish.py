@@ -702,7 +702,13 @@ def connect(claude_browser=False):
         class _Save:
             def open(self, url, *a, **k):
                 url_file.write_text(url, encoding='utf-8')
-                log('The Google sign-in link is in logs\\connect-url.txt. Finish it in the Claude app\'s browser panel.')
+                if os.name == 'nt':  # also on the clipboard, so Claude can pick it up without folder access
+                    try:
+                        subprocess.run(['clip'], input=url.encode('ascii', 'ignore'), timeout=10, check=False)
+                    except Exception:
+                        pass
+                log('The Google sign-in link is in logs\\connect-url.txt and on the clipboard. '
+                    'Finish it in the Claude app\'s browser panel.')
                 return True
             open_new = open_new_tab = open
 
