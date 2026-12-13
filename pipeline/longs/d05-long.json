@@ -1,0 +1,11 @@
+{
+  "segments": [
+    {"project": "d05-long-intro", "chapter": "How does a card with no battery pay?"},
+    {"project": "d05-long-ch1", "chapter": "1. NFC: the radio that only works up close"},
+    {"project": "d05-long-ch2", "chapter": "2. Power without a battery"},
+    {"project": "d05-long-ch3", "chapter": "3. The one-time code"},
+    {"project": "d05-long-ch4", "chapter": "4. Phones and watches: tokens"},
+    {"project": "d05-long-ch5", "chapter": "5. Tap limits and your PIN"},
+    {"project": "d05-long-outro", "chapter": "Recap"}
+  ]
+}

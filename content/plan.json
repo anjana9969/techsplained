@@ -424,17 +424,31 @@
     "check": "Physics education pages on the microwave speed-of-light experiment"
    },
    "linked_long": "d03-long",
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d04-s2.mp4",
+   "title": "Your microwave plate is secretly fighting hot spots 🔥 #shorts",
+   "description": "Inside a microwave, the waves bounce off the metal walls and cross over each other. Where they add up you get hot spots, where they cancel out almost nothing heats, and those spots stay in the same places. So the spinning plate carries every part of your food through the hot spots, and microwaves without a plate often hide spinning metal blades that keep moving the hot spots around. With a grown-up's help, stop the plate and warm some chocolate: it melts in spots about 6 cm apart!\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "microwave turntable",
+    "why does the microwave plate spin",
+    "microwave hot spots",
+    "standing waves",
+    "microwave chocolate experiment",
+    "microwave stirrer",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d04-s2"
   },
   {
    "id": "d05-s1",
@@ -452,17 +466,32 @@
     "category": "Everyday objects",
     "check": "NIST time and frequency pages; watchmaker references"
    },
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d05-s1.mp4",
+   "title": "A cheap quartz watch can beat a fancy wind-up one ⌚ #shorts",
+   "description": "Inside a quartz watch is a tiny quartz crystal shaped like a tuning fork. Electricity makes quartz bend, so the watch keeps flipping the electricity and the fork vibrates 32,768 times every second. A chip halves that count 15 times to get exactly one tick a second, which nudges a tiny motor that moves the second hand. That's why many cheap quartz watches stay within about a second a day, while many wind-up watches drift by a few seconds.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "quartz watch",
+    "how does a quartz watch work",
+    "32768 hz",
+    "quartz crystal",
+    "tuning fork crystal",
+    "piezoelectric effect",
+    "quartz vs mechanical watch",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d05-s1"
   },
   {
    "id": "d05-long",
@@ -491,17 +520,35 @@
     "d05-s2",
     "d06-s2"
    ],
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d05-long.mp4",
+   "title": "How tap-to-pay works: cards, phones and watches 💳",
+   "description": "A contactless card has a chip but no battery. The card machine's coil makes a fast-flipping magnetic field that pushes electricity around a loop of copper wire hidden in your card, waking the chip for a quick chat over NFC, a radio that only works within about 4 cm. Every tap, the chip makes a brand-new one-time code with a secret key that never leaves it, so a copied code is useless, and phone and watch wallets go further by using a token instead of your real card number. Plus: tap limits, and when you still need your PIN.\n\n0:00 How does a card with no battery pay?\n0:32 1. NFC: the radio that only works up close\n1:21 2. Power without a battery\n2:10 3. The one-time code\n2:49 4. Phones and watches: tokens\n3:30 5. Tap limits and your PIN\n4:08 Recap\n\nNew videos every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science",
+   "tags": [
+    "tap to pay",
+    "contactless payment",
+    "how does contactless payment work",
+    "nfc",
+    "contactless card",
+    "how does a card work without a battery",
+    "payment token",
+    "phone wallet",
+    "emv chip",
+    "contactless limit",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "longs/d05-long.json"
   },
   {
    "id": "d05-s2",

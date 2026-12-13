@@ -641,3 +641,191 @@ function hotSpotsTop(x, y, s, t, o = {}) {
   }
   ctx.restore();
 }
+
+
+// ---------------- tap to pay (day 5 long video and its Shorts) ----------------
+// The reader's magnetic field is always drawn in cyan (FIELDC), the card's antenna in copper, data in green.
+const FIELDC = '#3EE7FF';
+// point at fraction u (0..1) along the edge of a rectangle, clockwise from the top-left corner
+function rectPt(x0, y0, w, h, u) {
+  const L = 2 * (w + h); let d = ((u % 1) + 1) % 1 * L;
+  if (d < w) return [x0 + d, y0]; d -= w;
+  if (d < h) return [x0 + w, y0 + d]; d -= h;
+  if (d < w) return [x0 + w - d, y0 + h]; d -= w;
+  return [x0, y0 + h - d];
+}
+// Bank card (856 x 540 at s = 1, ID-1 proportions). o.xray 0..1 shows the antenna: 4 windings of copper wire in the upper part
+// of the card (as in real credit and debit cards) joined to the chip; o.current 0..1 sends glowing charges round the loop;
+// o.chip 0..1 lights the chip up; o.num, o.name, o.bank, o.color ([c1, c2]); o.back (true = no printed number).
+const CARD_CHIP = [-270, -30];
+function bankCard(x, y, s, t, o = {}) {
+  const [c1, c2] = o.color || ['#3D5BFF', '#9B5CFF'], xr = o.xray || 0;
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.5; blob(14, 34, 560, '#000000', 0.55); ctx.restore();
+  RR(-428, -270, 856, 540, 40);
+  let g = ctx.createLinearGradient(-428, -270, 428, 270); g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.fill();
+  if (xr > 0) { ctx.fillStyle = rgba('#041A24', 0.82 * xr); ctx.fill(); }
+  ctx.lineWidth = 4; ctx.strokeStyle = xr > 0 ? rgba(COL.cyan, 0.35 + 0.5 * xr) : 'rgba(255,255,255,0.35)'; ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 1 - 0.85 * xr;
+  ctx.save(); RR(-428, -270, 856, 540, 40); ctx.clip(); ctx.globalCompositeOperation = 'lighter'; blob(-220, -270, 520, '#FFFFFF', 0.16); ctx.restore();
+  txt(o.bank || 'MY BANK', -370, -196, 44, '#FFFFFF', { align: 'left' });
+  if (!o.back) {
+    txt(o.num || '1234 5678 9012 3456', -370, 112, 56, '#FFFFFF', { align: 'left', font: 'Plex', weight: 600 });
+    txt(o.name || 'A. CARDHOLDER', -370, 196, 34, 'rgba(255,255,255,0.85)', { align: 'left', font: 'Plex', weight: 600 });
+  }
+  ctx.restore();
+  const wind = k => { const m = 26 + k * 15; return [-428 + m, -270 + m, 856 - 2 * m, 340 - 2 * m + k * 15]; };
+  if (xr > 0) {
+    ctx.save(); ctx.globalAlpha = xr; ctx.lineJoin = 'round';
+    for (let k = 0; k < 4; k++) { const [a, b, w, h] = wind(k); ctx.beginPath(); ctx.rect(a, b, w, h); ctx.lineWidth = 7; ctx.strokeStyle = '#B8642A'; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#FFD0A0'; ctx.stroke(); }
+    const [ia, ib] = wind(3);
+    ctx.lineWidth = 5; ctx.strokeStyle = '#E8955A'; ctx.beginPath(); ctx.moveTo(ia, CARD_CHIP[1] - 30); ctx.lineTo(CARD_CHIP[0] - 60, CARD_CHIP[1] - 30); ctx.moveTo(ia, CARD_CHIP[1] + 30); ctx.lineTo(CARD_CHIP[0] - 60, CARD_CHIP[1] + 30); ctx.stroke();
+    ctx.restore();
+  }
+  const cur = o.current || 0;
+  if (cur > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 4; k++) { const [a, b, w, h] = wind(k); for (let i = 0; i < 9; i++) { const [px, py] = rectPt(a, b, w, h, i / 9 + t * 0.35 + k * 0.03); blob(px, py, 26, COL.yellow, 0.7 * cur); circ(px, py, 5); ctx.fillStyle = rgba('#FFFFFF', cur); ctx.fill(); } }
+    ctx.restore();
+  }
+  // chip
+  const [cx, cy] = CARD_CHIP;
+  RR(cx - 62, cy - 50, 124, 100, 16); g = ctx.createLinearGradient(cx - 62, cy - 50, cx + 62, cy + 50); g.addColorStop(0, '#FFF2B8'); g.addColorStop(0.5, '#E8B84A'); g.addColorStop(1, '#9A7012');
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#6A4A08'; ctx.stroke();
+  ctx.strokeStyle = 'rgba(90,60,0,0.7)'; ctx.lineWidth = 3; ctx.beginPath();
+  ctx.moveTo(cx - 62, cy - 16); ctx.lineTo(cx - 20, cy - 16); ctx.moveTo(cx - 62, cy + 16); ctx.lineTo(cx - 20, cy + 16); ctx.moveTo(cx + 20, cy - 16); ctx.lineTo(cx + 62, cy - 16); ctx.moveTo(cx + 20, cy + 16); ctx.lineTo(cx + 62, cy + 16);
+  ctx.moveTo(cx - 20, cy - 50); ctx.lineTo(cx - 20, cy + 50); ctx.moveTo(cx + 20, cy - 50); ctx.lineTo(cx + 20, cy + 50); ctx.stroke();
+  const ch = o.chip || 0;
+  if (ch > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(cx, cy, 200, COL.green, 0.55 * ch); blob(cx, cy, 70, '#FFFFFF', 0.4 * ch); ctx.restore(); }
+  ctx.restore();
+}
+function cardChipPt(x, y, s, rot = 0) { const r = rot * Math.PI / 180; return [x + (CARD_CHIP[0] * Math.cos(r) - CARD_CHIP[1] * Math.sin(r)) * s, y + (CARD_CHIP[0] * Math.sin(r) + CARD_CHIP[1] * Math.cos(r)) * s]; }
+// Card machine, front view (440 x 800 at s = 1); the tap zone is the screen (centre (0, -200)).
+// o.screen: 'tap' | 'read' | 'ok' | 'pin' | 'no'; o.amount; o.coil 0..1 (x-ray of the reader coil under the screen); o.ripple 0..1 (field rings)
+const TERM_TAP = [0, -200];
+function payTerminal(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.5; blob(14, 40, 520, '#000000', 0.6); ctx.restore();
+  RR(-220, -400, 440, 800, 60); let g = ctx.createLinearGradient(-220, 0, 220, 0); g.addColorStop(0, '#2A2F3B'); g.addColorStop(0.5, '#3A4152'); g.addColorStop(1, '#1A1D25');
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#5E667A'; ctx.stroke();
+  RR(-185, -355, 370, 310, 28); ctx.fillStyle = '#061424'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#0A0B10'; ctx.stroke();
+  const sc = o.screen || 'tap', amt = o.amount || '450.00';
+  ctx.save(); RR(-185, -355, 370, 310, 28); ctx.clip();
+  if (sc === 'ok') { ctx.fillStyle = '#0E6B3A'; ctx.fillRect(-185, -355, 370, 310); txt('✓', 0, -230, 120, '#FFFFFF', { weight: 900 }); txt('APPROVED', 0, -110, 46, '#FFFFFF'); }
+  else if (sc === 'no') { ctx.fillStyle = '#7A1020'; ctx.fillRect(-185, -355, 370, 310); txt('✕', 0, -230, 110, '#FFFFFF', { weight: 900 }); txt('DECLINED', 0, -110, 46, '#FFFFFF'); }
+  else if (sc === 'idle') { txt('READY', 0, -290, 40, 'rgba(255,255,255,0.8)'); txt('- - -', 0, -190, 64, 'rgba(255,255,255,0.5)', { font: 'Plex', weight: 600 }); }
+  else if (sc === 'pin') { txt('ENTER PIN', 0, -290, 40, '#FFFFFF'); const n = Math.floor(clamp(o.pinDots || 0) * 4 + 1e-6);
+    for (let k = 0; k < 4; k++) { circ(-96 + k * 64, -190, 20); ctx.fillStyle = k < n ? '#FFFFFF' : 'rgba(255,255,255,0.18)'; ctx.fill(); } txt(amt, 0, -100, 40, COL.green, { font: 'Plex', weight: 600 }); }
+  else {
+    txt(sc === 'read' ? 'READING...' : 'TAP TO PAY', 0, -310, 36, '#FFFFFF');
+    txt(amt, 0, -110, 52, COL.green, { font: 'Plex', weight: 600 });
+    ctx.save(); ctx.translate(0, -210); ctx.strokeStyle = sc === 'read' ? COL.yellow : 'rgba(255,255,255,0.85)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    for (let k = 1; k <= 3; k++) { ctx.globalAlpha = sc === 'read' ? 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 9 - k)) : 0.85; ctx.beginPath(); ctx.arc(-40, 0, 22 * k, -0.7, 0.7); ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.restore();
+  const cl = o.coil || 0;
+  if (cl > 0) {
+    ctx.save(); ctx.globalAlpha = cl; ctx.lineJoin = 'round';
+    for (let k = 0; k < 4; k++) { const m = 22 + k * 14; RR(-185 + m, -355 + m, 370 - 2 * m, 310 - 2 * m, 24); ctx.lineWidth = 7; ctx.strokeStyle = '#B8642A'; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#FFD0A0'; ctx.stroke(); }
+    if (o.current > 0) { ctx.globalCompositeOperation = 'lighter'; for (let k = 0; k < 4; k++) { const m = 22 + k * 14; for (let i = 0; i < 8; i++) { const [px, py] = rectPt(-185 + m, -355 + m, 370 - 2 * m, 310 - 2 * m, i / 8 + Math.sin(t * 12) * 0.03 + k * 0.05); blob(px, py, 22, COL.yellow, 0.7 * o.current); } } }
+    ctx.restore();
+  }
+  // keypad
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '✕', '0', '✓'];
+  keys.forEach((k, i) => { const kx = -130 + (i % 3) * 130, ky = 20 + Math.floor(i / 3) * 90; RR(kx - 52, ky - 34, 104, 68, 16);
+    ctx.fillStyle = k === '✕' ? '#C0392B' : k === '✓' ? '#1E8E4E' : '#5E667A'; if (o.pressKey === i) ctx.fillStyle = '#FFFFFF'; ctx.fill(); txt(k, kx, ky + 2, 38, o.pressKey === i ? '#0A0A12' : '#FFFFFF', { weight: 800 }); });
+  const rp = o.ripple || 0;
+  if (rp > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 8;
+    for (let k = 0; k < 4; k++) { const q = (t * 0.9 + k / 4) % 1; ctx.strokeStyle = rgba(FIELDC, 0.7 * rp * (1 - q)); circ(TERM_TAP[0], TERM_TAP[1], 120 + q * 300); ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+// Magnetic field loops above a flat coil centred at (cx, cy) (side view): dashed half-ellipses whose arrows flip direction.
+function fieldLoops(cx, cy, t, a, o = {}) {
+  if (a <= 0) return;
+  const n = o.n || 4, rx0 = o.rx || 70, ry0 = o.ry || 80, flip = o.flip === undefined ? 0.9 : o.flip;
+  const dir = Math.sin(t * Math.PI * 2 / flip) >= 0 ? 1 : -1;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let k = 1; k <= n; k++) {
+    const rx = rx0 * k, ry = ry0 * k * (o.squash || 1);
+    ctx.globalAlpha = a * (1 - k * 0.12); ctx.strokeStyle = FIELDC; ctx.lineWidth = 6; ctx.setLineDash([22, 16]); ctx.lineDashOffset = -dir * t * 90;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]); ctx.save(); ctx.translate(cx, cy - ry); ctx.rotate(dir > 0 ? 0 : Math.PI); ctx.fillStyle = FIELDC;
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-14, -15); ctx.lineTo(-14, 15); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+// Phone wallet screen for callPhone({content}). o.state: 'hold' | 'look' | 'done'; o.token (show the token under the card)
+function walletScreen(o = {}) {
+  return (w, h, t) => {
+    let g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#0E1530'); g.addColorStop(1, '#1A0E36'); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h);
+    txt('WALLET', 0, -h / 2 + 120, 34, 'rgba(255,255,255,0.8)', { font: 'Plex', weight: 600 });
+    bankCard(0, -h / 2 + 300, 0.46, t, { back: true, color: o.color });
+    if (o.token) { txt('TOKEN', 0, -h / 2 + 470, 30, COL.yellow, { font: 'Plex', weight: 600 }); txt(o.tokenNum || '8402 •••• 0718', 0, -h / 2 + 515, 34, '#FFFFFF', { font: 'Plex', weight: 600 }); }
+    const st = o.state || 'hold';
+    if (st === 'look') { faceIdGlyph(0, 150, 1.2, o.scan || 0.5, COL.cyan); txt('UNLOCK TO PAY', 0, 290, 30, '#FFFFFF', { font: 'Plex', weight: 600 }); }
+    else if (st === 'done') { circ(0, 170, 80); ctx.fillStyle = '#1E8E4E'; ctx.fill(); txt('✓', 0, 176, 90, '#FFFFFF'); txt('DONE', 0, 300, 40, '#FFFFFF'); }
+    else { ctx.save(); ctx.translate(-30, 170); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7; ctx.lineCap = 'round'; for (let k = 1; k <= 3; k++) { ctx.globalAlpha = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 6 - k)); ctx.beginPath(); ctx.arc(0, 0, 26 * k, -0.7, 0.7); ctx.stroke(); } ctx.restore();
+      txt('HOLD NEAR READER', 0, 300, 30, '#FFFFFF', { font: 'Plex', weight: 600 }); }
+  };
+}
+// Smartwatch, front view (about 300 x 760 at s = 1). o.screen: 'pay' | 'done' | 'clock'
+function smartWatch(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.5; blob(12, 36, 360, '#000000', 0.6); ctx.restore();
+  [-1, 1].forEach(sd => { RR(-120, sd > 0 ? 150 : -390, 240, 240, 40); ctx.fillStyle = o.band || '#FF4FA8'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.stroke(); });
+  RR(150, -70, 26, 90, 10); ctx.fillStyle = '#9AA3B8'; ctx.fill();
+  RR(-165, -200, 330, 400, 80); let g = ctx.createLinearGradient(-165, -200, 165, 200); g.addColorStop(0, '#5E667A'); g.addColorStop(0.5, '#2A2F3B'); g.addColorStop(1, '#14161D'); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = '#8A93A8'; ctx.stroke();
+  RR(-140, -175, 280, 350, 60); ctx.fillStyle = '#05060A'; ctx.fill();
+  ctx.save(); RR(-140, -175, 280, 350, 60); ctx.clip();
+  const sc = o.screen || 'pay';
+  if (sc === 'clock') { txt('10:09', 0, 0, 90, '#FFFFFF', { weight: 600 }); }
+  else if (sc === 'done') { circ(0, -10, 80); ctx.fillStyle = '#1E8E4E'; ctx.fill(); txt('✓', 0, -4, 90, '#FFFFFF'); txt('DONE', 0, 120, 40, '#FFFFFF'); }
+  else { bankCard(0, -40, 0.28, t, { back: true, color: o.color }); txt('HOLD NEAR', 0, 90, 30, '#FFFFFF', { font: 'Plex', weight: 600 }); txt('READER', 0, 128, 30, '#FFFFFF', { font: 'Plex', weight: 600 }); }
+  ctx.restore();
+  ctx.restore();
+}
+// A paper ticket holding a one-time code (560 x 240 at s = 1). o.used 0..1 stamps it USED.
+function codeTicket(x, y, s, t, code, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.45; blob(10, 26, 360, '#000000', 0.6); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-280, -120); ctx.lineTo(280, -120); ctx.lineTo(280, -30); ctx.arc(280, 0, 30, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(280, 120); ctx.lineTo(-280, 120); ctx.lineTo(-280, 30); ctx.arc(-280, 0, 30, Math.PI / 2, -Math.PI / 2, true); ctx.closePath();
+  ctx.fillStyle = o.paper || '#FFF6DC'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#B8A070'; ctx.stroke();
+  ctx.save(); ctx.setLineDash([10, 10]); ctx.strokeStyle = '#C9B488'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-200, -100); ctx.lineTo(-200, 100); ctx.stroke(); ctx.restore();
+  txt('ONE-TIME', -240, -40, 22, '#8A6A2A', { font: 'Plex', weight: 600, align: 'left' }); txt('CODE', -240, -10, 22, '#8A6A2A', { font: 'Plex', weight: 600, align: 'left' });
+  txt(code, 45, 6, 72, '#2A2018', { font: 'Plex', weight: 600 });
+  if (o.used > 0) stamp('USED', 40, 0, -12, COL.red, o.used, 96);
+  ctx.restore();
+}
+// Side view of a card reader's flat coil (720 wide at s = 1) with its top surface at y = gy. o.current 0..1 lights the wires
+// (the two sides of the loop light in turn: the current flips back and forth), o.field 0..1 draws the magnetic field above it.
+function readerSide(cx, gy, t, o = {}) {
+  RR(cx - 380, gy, 760, 150, 28); let g = ctx.createLinearGradient(0, gy, 0, gy + 150); g.addColorStop(0, '#3A4152'); g.addColorStop(1, '#1A1D25'); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#5E667A'; ctx.stroke();
+  RR(cx - 360, gy + 6, 720, 10, 5); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fill();
+  const cur = o.current || 0, ph = Math.sin(t * Math.PI * 2 / 0.6);
+  for (let i = 0; i < 4; i++) [-1, 1].forEach(sd => {
+    const x = cx + sd * (190 + i * 34), y = gy + 60;
+    circ(x, y, 14); const gg = ctx.createRadialGradient(x - 4, y - 4, 2, x, y, 14); gg.addColorStop(0, '#FFD0A0'); gg.addColorStop(1, '#B8642A'); ctx.fillStyle = gg; ctx.fill();
+    if (cur > 0) { const v = 0.5 + 0.5 * ph * sd; ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(x, y, 34, COL.yellow, 0.6 * cur * v); ctx.restore(); }
+  });
+  if (o.label !== false) txt(o.label || 'CARD MACHINE', cx, gy + 118, 34, 'rgba(255,255,255,0.75)', { font: 'Plex', weight: 600 });
+  fieldLoops(cx, gy + 60, t, o.field || 0, { n: o.n || 4, rx: o.rx || 80, ry: o.ry || 95, flip: o.flip });
+}
+// Side view of a bank card (600 wide at s = 1), centre (cx, y). o.current 0..1 lights the antenna wires, o.chip 0..1 the chip.
+function cardSide(cx, y, t, o = {}) {
+  ctx.save(); ctx.translate(cx, y); ctx.rotate((o.rot || 0) * Math.PI / 180);
+  RR(-300, -14, 600, 28, 10); let g = ctx.createLinearGradient(-300, 0, 300, 0); g.addColorStop(0, '#3D5BFF'); g.addColorStop(1, '#9B5CFF'); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.stroke();
+  const cur = o.current || 0;
+  for (let i = 0; i < 4; i++) [-1, 1].forEach(sd => { const x = sd * (270 - i * 16); circ(x, 0, 6); ctx.fillStyle = '#E8955A'; ctx.fill();
+    if (cur > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(x, 0, 26, COL.yellow, 0.6 * cur); ctx.restore(); } });
+  RR(-200, -20, 90, 12, 4); g = ctx.createLinearGradient(-200, 0, -110, 0); g.addColorStop(0, '#FFF2B8'); g.addColorStop(1, '#9A7012'); ctx.fillStyle = g; ctx.fill();
+  if (o.chip > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(-155, -10, 110, COL.green, 0.6 * o.chip); ctx.restore(); }
+  ctx.restore();
+}
