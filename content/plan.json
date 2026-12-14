@@ -726,17 +726,37 @@
     "d07-s2",
     "d08-s2"
    ],
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d07-long.mp4",
+   "title": "How GPS finds you anywhere on Earth (and why it needs Einstein) 🛰️",
+   "description": "About 30 GPS satellites circle the Earth twice a day, each carrying atomic clocks and calling out the exact time and where it is. Your phone only listens: it turns each signal's tiny delay into a distance, and with four or more satellites it works out where you are and fixes its own clock. Einstein's relativity makes the satellite clocks run about 38 millionths of a second fast every day, so engineers set them to tick a tiny bit slower before launch. When buildings hide the sky, your phone also uses Wi-Fi and phone towers, and it downloads satellite data over the internet to find you faster.\n\n0:00 How does your phone know where you are?\n0:30 1. The satellites and their atomic clocks\n1:10 2. Turning time into distance\n1:55 3. Why four satellites, not three\n2:42 4. Einstein's correction\n3:35 5. Wi-Fi and phone towers\n4:21 Recap\n\nNew videos every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science",
+   "tags": [
+    "gps",
+    "how does gps work",
+    "gps satellites",
+    "atomic clock",
+    "trilateration",
+    "why gps needs 4 satellites",
+    "gps relativity",
+    "einstein gps",
+    "assisted gps",
+    "wifi location",
+    "phone location",
+    "speed of light",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "longs/d07-long.json"
   },
   {
    "id": "d07-s2",

@@ -829,3 +829,106 @@ function cardSide(cx, y, t, o = {}) {
   if (o.chip > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(-155, -10, 110, COL.green, 0.6 * o.chip); ctx.restore(); }
   ctx.restore();
 }
+
+// ---------------- GPS (day 7 long video and its Shorts) ----------------
+// The four satellites of a fix use GPS4 colours (cyan, pink, yellow, green); signals travel as pulses() in the satellite's colour.
+const GPS4 = ['#3EE7FF', '#FF4FA8', '#FFD93D', '#5CFF8A'];
+// GPS satellite (about 540 x 260 at s = 1): gold body, two solar wings, antennas pointing down at the Earth.
+// o.rot (degrees), o.glow 0..1 (sending), o.color (glow colour), o.clock 0..1 shows a clock badge on the body.
+function gpsSat(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate((o.rot || 0) * Math.PI / 180); ctx.scale(s, s);
+  if (o.glow > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(0, 60, 300, o.color || COL.cyan, 0.45 * o.glow); ctx.restore(); }
+  [-1, 1].forEach(sd => {
+    ctx.fillStyle = '#9AA3B8'; ctx.fillRect(sd > 0 ? 70 : -112, -7, 42, 14);
+    const x0 = sd > 0 ? 110 : -270;
+    RR(x0, -58, 160, 116, 8); let g = ctx.createLinearGradient(x0, -58, x0 + 160, 58); g.addColorStop(0, '#1C3C9A'); g.addColorStop(1, '#3D7BFF');
+    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#B8C6E8'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,215,255,0.5)'; ctx.lineWidth = 2;
+    for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x0 + k * 40, -58); ctx.lineTo(x0 + k * 40, 58); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + 160, 0); ctx.stroke();
+  });
+  RR(-70, -82, 140, 164, 14); let g = ctx.createLinearGradient(-70, -82, 70, 82); g.addColorStop(0, '#FFE9A0'); g.addColorStop(0.5, '#E8B84A'); g.addColorStop(1, '#9A7012');
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#6A4A08'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-50, -62); ctx.lineTo(10, 62); ctx.moveTo(0, -72); ctx.lineTo(52, 32); ctx.stroke();
+  RR(-52, 82, 104, 26, 6); ctx.fillStyle = '#D9DFE9'; ctx.fill();
+  for (let k = 0; k < 4; k++) { RR(-46 + k * 24, 106, 16, 32, 5); ctx.fillStyle = '#C9D0DC'; ctx.fill(); }
+  const ck = o.clock || 0;
+  if (ck > 0) { ctx.save(); ctx.globalAlpha = clamp(ck); circ(0, 0, 50); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = COL.pink; ctx.stroke();
+    ctx.strokeStyle = '#0A0A12'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -32); ctx.stroke();
+    ctx.save(); ctx.rotate(t * 6); ctx.strokeStyle = COL.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, -40); ctx.stroke(); ctx.restore(); ctx.restore(); }
+  ctx.restore();
+}
+// Stylised Earth (orthographic globe) of radius r. o.spin (radians) turns it; default turns slowly with t.
+const GPS_LAND = [[-0.6, 0.55, 0.5, 0.32], [0.35, 0.3, 0.42, 0.3], [0.75, -0.25, 0.32, 0.45], [-1.45, -0.3, 0.42, 0.5], [2.2, 0.45, 0.62, 0.33],
+  [2.65, -0.45, 0.32, 0.22], [-2.3, 0.65, 0.42, 0.25], [1.6, 0.95, 0.9, 0.12], [-0.2, -1.2, 1.4, 0.12]];
+function gpsEarth(x, y, r, t, o = {}) {
+  const spin = o.spin === undefined ? t * 0.12 : o.spin;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(x, y, r * 1.45, '#3D7BFF', 0.32); ctx.restore();
+  circ(x, y, r); let g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, '#5FB0FF'); g.addColorStop(0.7, '#1A5FC4'); g.addColorStop(1, '#0B2E6B');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.save(); circ(x, y, r); ctx.clip();
+  GPS_LAND.forEach(([lon, lat, hw, hh]) => {
+    const L = lon + spin, cz = Math.cos(lat) * Math.cos(L);
+    if (cz < -0.15) return;
+    const px = x + r * Math.cos(lat) * Math.sin(L), py = y - r * Math.sin(lat);
+    ctx.beginPath(); ctx.ellipse(px, py, Math.max(4, r * hw * Math.max(0.12, Math.cos(L))), r * hh * Math.max(0.3, Math.cos(lat)), 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#3FBF6A'; ctx.fill();
+  });
+  g = ctx.createLinearGradient(x - r, y - r, x + r, y + r); g.addColorStop(0.4, 'rgba(0,0,25,0)'); g.addColorStop(1, 'rgba(0,0,25,0.6)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  ctx.restore();
+  circ(x, y, r); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(160,210,255,0.6)'; ctx.stroke();
+}
+// point on a tilted orbit ellipse; [x, y, depth] with depth > 0 = in front of the Earth
+function gpsOrbitPt(cx, cy, rx, ry, tilt, u) { const x = rx * Math.cos(u), y = ry * Math.sin(u), c = Math.cos(tilt), s = Math.sin(tilt); return [cx + x * c - y * s, cy + x * s + y * c, Math.sin(u)]; }
+function gpsOrbitPath(cx, cy, rx, ry, tilt, a = 0.25, color = '#FFFFFF') { if (a <= 0) return; ctx.save(); ctx.lineWidth = 3; ctx.setLineDash([10, 14]); ctx.strokeStyle = rgba(color, a); ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, tilt, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+// radio arcs leaving (x, y) towards angle ang, moving outwards
+function gpsArcs(x, y, ang, t, color, a, o = {}) {
+  if (a <= 0) return;
+  const n = o.n || 4, reach = o.reach || 260, spread = o.spread || 0.55, sp = o.speed || 0.9;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  for (let k = 0; k < n; k++) { const q = (t * sp + k / n) % 1, r = 40 + q * reach;
+    ctx.strokeStyle = rgba(color, a * (1 - q) * 0.9); ctx.lineWidth = o.width || 9; ctx.beginPath(); ctx.arc(x, y, r, ang - spread, ang + spread); ctx.stroke(); }
+  ctx.restore();
+}
+// Digital clock readout (660 x 160 at s = 1): 12:00:SS.nnnnnnnnn. o.time (seconds), o.text overrides, o.label above, o.color.
+function gpsClock(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  RR(-330, -80, 660, 160, 28); ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = o.color || COL.pink; ctx.stroke();
+  const sec = o.time === undefined ? t : o.time, whole = Math.floor(sec), frac = sec - whole;
+  // tenths follow the time; the tiny digits flicker every frame like a real fast counter
+  const str = '12:00:' + String(whole % 60).padStart(2, '0') + '.' + String(Math.floor(frac * 10)) + String(Math.floor(hash(Math.floor(t * 30) * 1.37 + 5) * 1e8)).padStart(8, '0');
+  txt(o.text || str, 0, 6, o.size || 50, o.color || COL.pink, { font: 'Plex', weight: 600 });
+  if (o.label) txt(o.label, 0, -118, 40, '#FFFFFF', { font: 'Plex', weight: 600, stroke: 8 });
+  ctx.restore();
+}
+// Mobile phone tower, base at (x, y), about 700 tall at s = 1. o.waves 0..1 sends arcs left and right.
+function cellTower(x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.strokeStyle = '#C9D0DC'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-95, 0); ctx.lineTo(-20, -600); ctx.moveTo(95, 0); ctx.lineTo(20, -600); ctx.stroke();
+  ctx.lineWidth = 4; for (let k = 0; k < 6; k++) { const y0 = -k * 100, y1 = -(k + 1) * 100, w0 = 95 - k * 12.5, w1 = 95 - (k + 1) * 12.5;
+    ctx.beginPath(); ctx.moveTo(-w0, y0); ctx.lineTo(w1, y1); ctx.moveTo(w0, y0); ctx.lineTo(-w1, y1); ctx.stroke(); }
+  [-1, 0, 1].forEach(k => { RR(k * 44 - 15, -700, 30, 120, 8); ctx.fillStyle = '#F4F6FA'; ctx.fill(); ctx.strokeStyle = '#8A93A8'; ctx.lineWidth = 3; ctx.stroke(); });
+  circ(0, -720, 12); ctx.fillStyle = (Math.floor(t * 2) % 2) ? COL.red : '#6A1A1A'; ctx.fill();
+  ctx.restore();
+  if (o.waves > 0) { gpsArcs(x - 60 * s, y - 640 * s, Math.PI, t, o.color || COL.orange, o.waves, { reach: o.reach || 260 }); gpsArcs(x + 60 * s, y - 640 * s, 0, t + 0.4, o.color || COL.orange, o.waves, { reach: o.reach || 260 }); }
+}
+// Wi-Fi router (about 440 x 330 at s = 1). glow 0..1
+function wifiRouter(x, y, s, t, glow = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha = 0.45; blob(10, 50, 300, '#000000', 0.6); ctx.restore();
+  [-1, 1].forEach(sd => { ctx.save(); ctx.translate(sd * 140, -40); ctx.rotate(sd * 0.22); RR(-14, -190, 28, 200, 14); ctx.fillStyle = '#2A2F3B'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#5E667A'; ctx.stroke(); ctx.restore(); });
+  RR(-210, -60, 420, 130, 34); let g = ctx.createLinearGradient(0, -60, 0, 70); g.addColorStop(0, '#4A5266'); g.addColorStop(1, '#1A1D25'); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#6E778C'; ctx.stroke();
+  for (let k = 0; k < 4; k++) { const on = (Math.floor(t * 6 + k * 1.7) % 3) !== 0; circ(-120 + k * 50, 10, 10); ctx.fillStyle = on ? COL.green : '#1E4A2A'; ctx.fill(); }
+  txt('Wi-Fi', 130, 10, 34, '#FFFFFF', { font: 'Plex', weight: 600 });
+  if (glow > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; blob(0, 0, 260, COL.yellow, 0.4 * glow); ctx.restore(); }
+  ctx.restore();
+}
+// A row of city buildings standing on the line y (full width). o.dim 0..1 darkens the windows.
+function citySkyline(y, t, o = {}) {
+  const B = [[70, 430], [205, 640], [335, 520], [470, 780], [615, 560], [750, 700], [890, 470], [1020, 600]];
+  B.forEach(([bx, bh], i) => { const bw = 128; RR(bx - bw / 2, y - bh, bw, bh + 40, 8); ctx.fillStyle = ['#2A2F4B', '#343A5C', '#22263E'][i % 3]; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = rgba('#FFD93D', 0.55 * (1 - (o.dim || 0)));
+    for (let wy = y - bh + 30; wy < y - 30; wy += 46) for (let wx = bx - bw / 2 + 18; wx < bx + bw / 2 - 18; wx += 34) if (hash(wx * 7.1 + wy * 0.37) > 0.42) ctx.fillRect(wx, wy, 16, 22); });
+}

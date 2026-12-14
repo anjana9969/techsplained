@@ -1,0 +1,11 @@
+{
+  "segments": [
+    {"project": "d07-long-intro", "chapter": "How does your phone know where you are?"},
+    {"project": "d07-long-ch1", "chapter": "1. The satellites and their atomic clocks"},
+    {"project": "d07-long-ch2", "chapter": "2. Turning time into distance"},
+    {"project": "d07-long-ch3", "chapter": "3. Why four satellites, not three"},
+    {"project": "d07-long-ch4", "chapter": "4. Einstein's correction"},
+    {"project": "d07-long-ch5", "chapter": "5. Wi-Fi and phone towers"},
+    {"project": "d07-long-outro", "chapter": "Recap"}
+  ]
+}
