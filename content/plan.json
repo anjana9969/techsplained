@@ -567,17 +567,34 @@
     "check": "NFC Forum; EMVCo"
    },
    "linked_long": "d05-long",
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d05-s2.mp4",
+   "title": "Your bank card has a chip but no battery. So how? 💳 #shorts",
+   "description": "A contactless bank card has a computer chip but no battery. The card machine has a coil of wire that makes an invisible magnetic field, flipping back and forth over 13 million times a second, and when you tap, that field pushes electricity around a loop of copper wire hidden in your card. That little bit of power wakes the chip just long enough to answer by making tiny changes to the machine's field, and the whole chat is usually over in less than a second. The field fades fast, which is why you have to tap so close.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "bank card",
+    "contactless card",
+    "how does a contactless card work",
+    "card without battery",
+    "nfc",
+    "tap to pay",
+    "card antenna",
+    "inductive coupling",
+    "13.56 mhz",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d05-s2"
   },
   {
    "id": "d06-s1",
