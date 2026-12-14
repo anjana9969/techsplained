@@ -5,7 +5,7 @@
 # its hopping rate is 1,600 hops per second (Electronics Notes; MathWorks: "1600 hops/sec"), so "up to 1,600 times a second";
 # a channel is selected at each transmission or reception event (Wikipedia, "Asynchronous connection-oriented logical transport");
 # every ACL data packet is acknowledged and a corrupted one is sent again (RF Wireless World, Bluetooth ARQ); adaptive frequency
-# hopping, added in version 1.2, excludes channels with high interference, such as Wi-Fi (Electronics Notes; MathWorks: one 802.11b
+# hopping, added in version 1.2 (2003), excludes channels with high interference, such as Wi-Fi (Electronics Notes; MathWorks: one 802.11b
 # signal covers 22 of the 79 channels). The name: King Harald "Bluetooth" Gormsson, who united Denmark and Norway in 958; Jim Kardach
 # of Intel suggested it as a temporary code name; the logo is a bind rune of the Younger Futhark runes Hagall and Bjarkan, Harald's
 # initials (bluetooth.com, "Origin of the Bluetooth name"). The video does not show the Bluetooth logo itself, only the two runes.
@@ -27,8 +27,8 @@ SCRIPT = [
      "Your phone and earbuds follow the same hopping pattern, so they jump together, in perfect step.", ["same", "together,", "perfect"]),
     (7, "F", "If a lane is busy, only a tiny piece of your song gets hit, and Bluetooth just sends it again.",
      "If a lane is busy, only a tiny piece of your song gets hit, and Bluetooth just sends it again.", ["busy,", "tiny", "again."]),
-    (8, "F", "Newer Bluetooth even learns which lanes the Wi-Fi is using, and skips them!",
-     "Newer Bluetooth even learns which lanes the Wi-Fi is using, and skips them!", ["learns", "Wi-Fi", "skips"]),
+    (8, "F", "Bluetooth can even learn which lanes the Wi-Fi is using, and skip them!",
+     "Bluetooth can even learn which lanes the Wi-Fi is using, and skip them!", ["learn", "Wi-Fi", "skip"]),
     (9, "F", "And the name? It comes from a Viking king, Harald Bluetooth, who united Denmark and Norway over a thousand years ago!",
      "And the name? It comes from a Viking king, Harald Bluetooth, who united Denmark and Norway over 1,000 years ago!",
      ["name?", "Viking", "king,", "Harald", "1,000"]),
@@ -40,8 +40,8 @@ SCRIPT = [
 ]
 KEYCOL = {"earbuds,": "c", "Wi-Fi,": "y", "speaker": "p", "same": "g", "crash?": "r", "busy": "o", "chatting": "y", "once.": "r",
           "music": "p", "squeeze": "y", "Bluetooth": "c", "79": "y", "channels,": "c", "lanes": "g", "never": "r", "one": "y",
-          "hops": "c", "1,600": "y", "together,": "g", "perfect": "y", "busy,": "r", "tiny": "c", "again.": "g", "learns": "p",
-          "Wi-Fi": "y", "skips": "g", "name?": "y", "Viking": "o", "king,": "y", "Harald": "c", "1,000": "y", "symbol": "c",
+          "hops": "c", "1,600": "y", "together,": "g", "perfect": "y", "busy,": "r", "tiny": "c", "again.": "g", "learn": "p",
+          "Wi-Fi": "y", "skip": "g", "name?": "y", "Viking": "o", "king,": "y", "Harald": "c", "1,000": "y", "symbol": "c",
           "initials,": "y", "H": "o", "B,": "o", "runes!": "g", "Like": "c", "subscribe": "r", "crowded": "o", "remember...": "c"}
 SPOKEN_SYLLABLES = {"79": 4, "1,600": 4, "1,000": 3, "Wi-Fi,": 2, "Wi-Fi": 2, "neighbour's": 2, "don't": 1, "It's": 1, "H": 1, "B,": 1,
                     "Harald": 2, "Bluetooth": 2, "Bluetooth,": 2, "Picture": 2, "earbuds": 2, "earbuds,": 2}

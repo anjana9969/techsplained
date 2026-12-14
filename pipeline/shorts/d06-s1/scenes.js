@@ -271,12 +271,12 @@ SC.push((lt, t) => {
   sticker('TINY PIECE', 540, 760, 3, COL.cyan, '#0A0A12', prog(t, tTi - 0.1, tTi + 0.2) * (t < tHi - 0.35 ? 1 : 0), 54, '🧩');
   sticker('SENT AGAIN!', 540, 760, -4, COL.green, '#0A0A12', prog(t, tSe - 0.1, tSe + 0.2), 58, '✅');
 });
-// 8 Newer Bluetooth even learns which lanes the Wi-Fi is using, and skips them
+// 8 Bluetooth can even learn which lanes the Wi-Fi is using, and skip them
 const WIFI = [8, 29];
 const FREE = Array.from({ length: NCH }, (_, i) => i).filter(i => i < WIFI[0] || i > WIFI[1]);
 SC.push((lt, t) => {
   themeBg('dark', t, 19);
-  const tLe = wt(8, 'learns'), tWi = wt(8, 'wi-fi'), tSk = wt(8, 'skips');
+  const tLe = wt(8, 'learn'), tWi = wt(8, 'wi-fi'), tSk = wt(8, 'skip');
   const wa = prog(t, tLe - 0.3, tLe + 0.2), sk = prog(t, tSk - 0.2, tSk + 0.4);
   laneBoard(t, { wifi: WIFI, wifiA: wa, skip: sk });
   const lanes = hopTrail(t, lt < 0 ? 0 : t - lt, 4, t > tSk - 0.2 ? FREE : null, 3);
@@ -334,4 +334,4 @@ function CUTS(idx) {
   if (idx === 9) return [wt(10, "it's") - 0.12];
   return [];
 }
-function IMPACTS() { return [[wt(1, 'crash'), 12], [wt(2, 'once'), 8], [wt(5, '1600'), 12], [wt(7, 'hit'), 12], [wt(8, 'skips'), 10], [wt(9, '1000'), 10], [wt(10, 'runes'), 10]]; }
+function IMPACTS() { return [[wt(1, 'crash'), 12], [wt(2, 'once'), 8], [wt(5, '1600'), 12], [wt(7, 'hit'), 12], [wt(8, 'skip'), 10], [wt(9, '1000'), 10], [wt(10, 'runes'), 10]]; }

@@ -49,10 +49,10 @@ def cues(wt, TL):
     a(("chime", wt(7, "sends") - 0.05, -15, 0, {}))
     a(("ding", wt(7, "again") + 0.05, -17, 0.3, {"f": 1760.0, "d": 0.6}))
     # 8 adaptive hopping
-    a(("riser", wt(8, "learns") - 0.3, -20, 0, {"d": 0.8}))
+    a(("riser", wt(8, "learn") - 0.3, -20, 0, {"d": 0.8}))
     a(("pop", wt(8, "wi-fi") - 0.1, -15, 0.3, {}))
-    a(("whoosh", wt(8, "skips") - 0.3, -16, 0, {"d": 0.5}))
-    a(("buzzer", wt(8, "skips") + 0.05, -22, 0, {}))
+    a(("whoosh", wt(8, "skip") - 0.3, -16, 0, {"d": 0.5}))
+    a(("buzzer", wt(8, "skip") + 0.05, -22, 0, {}))
     a(("sparkle", wt(8, "them"), -18, 0, {"d": 0.9, "count": 9, "seed": 62}))
     # 9 the Viking king
     a(("pop", wt(9, "name") - 0.15, -14, 0, {}))
