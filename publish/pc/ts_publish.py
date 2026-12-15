@@ -60,6 +60,7 @@ HOME = Path(os.environ.get('TS_HOME') or HERE)
 SECRETS = HOME / 'secrets'
 TOKEN = SECRETS / 'token.json'
 PUBLISHED = HOME / 'content' / 'published.json'
+MADE = HOME / 'content' / 'made.json'  # videos made on this PC by ts_make.py
 VIDEOS = HOME / 'videos'
 LOGS = HOME / 'logs'
 CONFIG = HOME / 'config.json'
@@ -248,6 +249,21 @@ def upload_status(it):
 def waiting(plan):
     items = [it for it in plan.get('items', []) if it.get('status') == 'made' and upload_status(it) == 'pending']
     return sorted(items, key=slot)
+
+
+def local_waiting(plan, mine):
+    """Videos ts_make.py made on this PC (content/made.json) that are not uploaded yet. One that plan.json
+    already shows as made or uploaded elsewhere is left alone, so nothing goes up twice."""
+    by_id = {it['id']: it for it in plan.get('items', [])}
+    out = []
+    for r in load_json(MADE, []):
+        it = by_id.get(r.get('id'))
+        if not isinstance(r, dict) or r.get('id') in mine or not r.get('file') or not (HOME / r['file']).exists():
+            continue
+        if it is not None and (it.get('status') != 'planned' or upload_status(it) not in (None, 'pending')):
+            continue
+        out.append(dict(r, local_file=str(HOME / r['file'])))
+    return sorted(out, key=slot)
 
 
 def media_tree(gh):
@@ -500,7 +516,8 @@ def run(cfg, dry=False, yt_factory=None):
                     log(f'{it["id"]}: could not record it in plan.json yet ({short(e)})')
 
     items = [it for it in waiting(plan) if it['id'] not in mine]
-    if not items:
+    local_items = local_waiting(plan, mine)
+    if not items and not local_items:
         log('Nothing waiting to upload.')
         if gh.token and not dry:
             try:
@@ -511,8 +528,12 @@ def run(cfg, dry=False, yt_factory=None):
                 log(f'Media branch not tidied: {short(e)}')
         return 0
 
-    commit, files = media_tree(gh)
+    commit, files = media_tree(gh) if items else (None, {})
     jobs, problems = [], []
+    for it in local_items:  # made on this PC: nothing to download
+        jobs.append((it, []))
+        late = slot(it) - now_sl() < MIN_LEAD
+        log(f'{it["id"]}: made on this PC; {"publish now (slot " + when_text(slot(it)) + " has passed)" if late else "schedule for " + when_text(slot(it))}: {it["title"]}')
     for it in items:
         paths = item_paths(it)
         missing = [p for p in paths if p not in files]
@@ -552,7 +573,7 @@ def run(cfg, dry=False, yt_factory=None):
     VIDEOS.mkdir(parents=True, exist_ok=True)
     for it, paths in jobs:
         try:
-            local = []
+            local = [Path(it['local_file'])] if it.get('local_file') else []
             for p in paths:
                 dest = VIDEOS / Path(p).name
                 log(f'  {p}: {gh.download(p, dest, files[p]["size"], files[p]["sha"])}')
@@ -616,6 +637,8 @@ def run(cfg, dry=False, yt_factory=None):
             except Exception as e:
                 log(f'  plan.json not updated yet ({short(e)}); the next run does it.')
         done.append((it, vid, publish_at))
+        if it.get('local_file'):  # made here: ts_make.py deletes it a few days after the upload
+            continue
         for f in set(local) | {VIDEOS / Path(p).name for p in paths}:
             try:
                 f.unlink()
@@ -676,6 +699,7 @@ def check(cfg, yt_factory=None):
         plan = json.loads(gh.get_text('content/plan.json')[0])
         mine = {r['id'] for r in load_published()}
         waiting_now = [it['id'] for it in waiting(plan) if it['id'] not in mine]
+        waiting_now += [r['id'] + ' (made on this PC)' for r in local_waiting(plan, mine)]
         log(f'GitHub: plan.json read; waiting to upload: {", ".join(waiting_now) or "nothing"}.')
     except Exception as e:
         log(f'GitHub: cannot read plan.json: {short(e)}')

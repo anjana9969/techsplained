@@ -703,19 +703,38 @@
     "wow": "The voltage is high but the charge is tiny and brief. Still, never touch the mesh while pressing the button.",
     "visual": "Cutaway handle: batteries, circuit and capacitor filling up; a spark crosses the mesh.",
     "category": "Home",
-    "check": "Electronics references on capacitors; product safety manuals"
+    "check": "Electronics references on capacitors; product safety manuals",
+    "props": [
+     "🦟",
+     "⚡"
+    ]
    },
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d07-s1.mp4",
+   "title": "How does a mosquito racket go ZAP? 🦟 #shorts",
+   "description": "A mosquito racket's small battery only gives a few volts, so a circuit in the handle boosts it to hundreds or even thousands of volts and stores the charge in a part called a capacitor. Many rackets have three layers of metal mesh: the live middle layer is kept apart from the two outer ones by small gaps, so nothing flows until a mosquito touches the middle and an outer layer at once and the stored charge rushes through it. The outer layers keep fingers away from the middle, but never touch the mesh, even just after you let go, because it can stay charged, and it's not a toy.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "mosquito racket",
+    "electric fly swatter",
+    "bug zapper racket",
+    "mosquito bat",
+    "how does a mosquito racket work",
+    "capacitor",
+    "high voltage",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d07-s1"
   },
   {
    "id": "d07-long",
@@ -790,20 +809,37 @@
     "wow": "GPS satellites orbit about 20,000 km above the ground.",
     "visual": "Satellites send rings outward; phones below only receive.",
     "category": null,
-    "check": "GPS.gov"
+    "check": "GPS.gov",
+    "props": [
+     "🛰️",
+     "📱"
+    ]
    },
    "linked_long": "d07-long",
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d07-s2.mp4",
+   "title": "Does your phone send signals to GPS satellites? 🛰️ #shorts",
+   "description": "No. GPS satellites only broadcast, and your phone only listens. That's why billions of people can use GPS at once, and why it finds you even without mobile data. GPS satellites orbit about 20,000 km above the ground.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "phone send signals gps satellites",
+    "phone",
+    "send",
+    "signals",
+    "satellites",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d07-s2"
   },
   {
    "id": "d08-s1",
@@ -819,7 +855,11 @@
     "wow": "Many use the same effect as a police speed radar: moving things change the echo.",
     "visual": "Invisible waves bounce off a person; the echo squeezes as they approach.",
     "category": "Out and about",
-    "check": "Door sensor makers' pages; physics references on the Doppler effect"
+    "check": "Door sensor makers' pages; physics references on the Doppler effect",
+    "props": [
+     "🚪",
+     "📡"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -843,11 +883,15 @@
    "topic": {
     "title": "Why your GPS needs Einstein",
     "hook": "Your map app depends on ideas Einstein published more than 100 years ago. Here's why.",
-    "answer": "Clocks on fast, high satellites tick at a slightly different speed from clocks on the ground. GPS corrects for this; without it, your location would drift about 10 km a day.",
-    "wow": "The satellite clocks gain about 38 millionths of a second every day.",
+    "answer": "Clocks on fast, high satellites tick at a slightly different speed from clocks on the ground. GPS sets the satellite clocks to allow for this, because even a tiny clock error throws off your position.",
+    "wow": "The satellite clocks gain about 38 millionths of a second every day. In that time, a radio signal travels more than 10 km!",
     "visual": "Two clocks, one on a satellite ticking faster; a map pin drifts away.",
     "category": null,
-    "check": "GPS.gov; physics references on relativity in GPS"
+    "check": "GPS.gov; physics references on relativity in GPS",
+    "props": [
+     "🛰️",
+     "⏰"
+    ]
    },
    "linked_long": "d07-long",
    "status": "planned",
@@ -872,11 +916,15 @@
    "topic": {
     "title": "How does a fingerprint sensor read your finger?",
     "hook": "How can a tiny sensor read the lines on your fingertip in a split second?",
-    "answer": "Many sensors are a grid of tiny cells. Where a ridge of your fingerprint touches, the electrical reading changes; where a valley leaves a gap, it doesn't. That builds a map of your print.",
+    "answer": "Many sensors are a grid of tiny cells. Where a ridge of your fingerprint touches, the electrical reading changes; where a valley leaves a gap, it changes less. That builds a map of your print.",
     "wow": "Some phones read your finger through the glass using sound waves.",
     "visual": "A fingertip presses on a glowing grid and the ridges light up cells.",
     "category": "Phone",
-    "check": "Sensor makers' pages (such as Qualcomm or Synaptics)"
+    "check": "Sensor makers' pages (such as Qualcomm or Synaptics)",
+    "props": [
+     "👆",
+     "📱"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -904,7 +952,11 @@
     "wow": "It works best on steady, low sounds like engines; sudden high sounds are mostly blocked by the ear cushions.",
     "visual": "A wave and its mirror-image wave meet and flatten into a line.",
     "category": "Gadgets",
-    "check": "Acoustics references; headphone makers' technology pages"
+    "check": "Acoustics references; headphone makers' technology pages",
+    "props": [
+     "🎧",
+     "🔊"
+    ]
    },
    "chapters": [
     "What sound waves look like",
@@ -939,11 +991,15 @@
    "topic": {
     "title": "How can adding sound make things quieter?",
     "hook": "What if the way to silence a noise is to play more noise?",
-    "answer": "Sound is a wave of ups and downs. Add a wave with downs exactly where the noise has ups, and they cancel, so you hear almost nothing.",
+    "answer": "Sound is a wave of ups and downs. Add a wave with downs exactly where the noise has ups, and they cancel, so you hear much less.",
     "wow": "The chip must react in a tiny fraction of a second, or the waves won't line up.",
     "visual": "Gold wave and blue mirror wave merge into a flat line.",
     "category": null,
-    "check": "Acoustics textbooks; physics education sites"
+    "check": "Acoustics textbooks; physics education sites",
+    "props": [
+     "🔊",
+     "🎧"
+    ]
    },
    "linked_long": "d09-long",
    "status": "planned",
@@ -972,7 +1028,11 @@
     "wow": "On top of Mount Everest, water boils at only about 70°C, so cooking takes longer up there.",
     "visual": "A thermometer climbs past 100 as the lid locks; pressure arrows push in.",
     "category": "Kitchen",
-    "check": "University food science pages; physics references on boiling point"
+    "check": "University food science pages; physics references on boiling point",
+    "props": [
+     "🍲",
+     "♨️"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1000,7 +1060,11 @@
     "wow": "Some earbuds can turn down sudden loud sounds, like a passing siren, while keeping voices clear.",
     "visual": "Sound enters an outer microphone and travels through the earbud into the ear.",
     "category": null,
-    "check": "Earbud makers' support pages on transparency mode"
+    "check": "Earbud makers' support pages on transparency mode",
+    "props": [
+     "🎧",
+     "👂"
+    ]
    },
    "linked_long": "d09-long",
    "status": "planned",
@@ -1029,7 +1093,11 @@
     "wow": "The blue LED, which made white LED bulbs possible, won the 2014 Nobel Prize in Physics.",
     "visual": "Electrons fall into gaps and release bursts of light.",
     "category": "Home",
-    "check": "nobelprize.org (Physics 2014); energy.gov LED pages"
+    "check": "nobelprize.org (Physics 2014); energy.gov LED pages",
+    "props": [
+     "💡",
+     "⚡"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1057,7 +1125,11 @@
     "wow": "A fridge moves more heat energy out of the box than the electrical energy it uses.",
     "visual": "Cutaway fridge with a gold refrigerant loop; heat arrows flow out the back.",
     "category": "Home",
-    "check": "US Department of Energy (energy.gov) pages on refrigerators and air conditioners"
+    "check": "US Department of Energy (energy.gov) pages on refrigerators and air conditioners",
+    "props": [
+     "🧊",
+     "🔥"
+    ]
    },
    "chapters": [
     "Cold is just missing heat",
@@ -1096,7 +1168,11 @@
     "wow": "That's why fridges need a gap behind them: trapped heat makes them work harder.",
     "visual": "Heat leaves the food as a red glow and travels through pipes to the outer coils.",
     "category": null,
-    "check": "Fridge makers' manuals; energy.gov"
+    "check": "Fridge makers' manuals; energy.gov",
+    "props": [
+     "🧊",
+     "🔥"
+    ]
    },
    "linked_long": "d11-long",
    "status": "planned",
@@ -1125,7 +1201,11 @@
     "wow": "That's why the first half is quick but the last 20% takes much longer.",
     "visual": "Phone and charger shake hands; the charge curve rises steeply, then flattens.",
     "category": "Phone",
-    "check": "USB-IF (USB Power Delivery); phone makers' charging pages"
+    "check": "USB-IF (USB Power Delivery); phone makers' charging pages",
+    "props": [
+     "🔌",
+     "🔋"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1153,7 +1233,11 @@
     "wow": "Air conditioners avoid this by putting their hot side outside the house.",
     "visual": "Split screen: cold air out the front, more heat out the back, a thermometer rising.",
     "category": null,
-    "check": "energy.gov; thermodynamics references"
+    "check": "energy.gov; thermodynamics references",
+    "props": [
+     "🧊",
+     "🌡️"
+    ]
    },
    "linked_long": "d11-long",
    "status": "planned",
@@ -1182,7 +1266,11 @@
     "wow": "An airbag can fill in about 30 milliseconds, several times faster than a blink.",
     "visual": "Slow motion: a sensor spike, a signal, the bag unfolding.",
     "category": "Car",
-    "check": "NHTSA (US road safety agency) airbag pages"
+    "check": "NHTSA (US road safety agency) airbag pages",
+    "props": [
+     "🚗",
+     "🎈"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1210,7 +1298,11 @@
     "wow": "Some phones can collect starlight for up to 4 minutes on a tripod.",
     "visual": "A stack of grainy frames slides together into one clean photo.",
     "category": "Phone",
-    "check": "Google Research blog on Night Sight; phone makers' camera pages"
+    "check": "Google Research blog on Night Sight; phone makers' camera pages",
+    "props": [
+     "📷",
+     "🌙"
+    ]
    },
    "chapters": [
     "Why tiny cameras struggle in the dark",
@@ -1249,7 +1341,11 @@
     "wow": "When it senses a tripod, some phones keep collecting light for much longer.",
     "visual": "Countdown on screen; frames stack up like playing cards.",
     "category": null,
-    "check": "Google Research blog on Night Sight"
+    "check": "Google Research blog on Night Sight",
+    "props": [
+     "📷",
+     "🌙"
+    ]
    },
    "linked_long": "d13-long",
    "status": "planned",
@@ -1278,7 +1374,11 @@
     "wow": "It was invented in 1892 by the scientist James Dewar, to keep very cold gases cold.",
     "visual": "Cutaway flask: heat arrows are stopped by the empty gap.",
     "category": "Kitchen",
-    "check": "Royal Institution pages on James Dewar"
+    "check": "Royal Institution pages on James Dewar",
+    "props": [
+     "🥤",
+     "🍵"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1306,7 +1406,11 @@
     "wow": "Your own two eyes use the same trick to judge distance.",
     "visual": "The scene splits into depth layers like cardboard cut-outs; back layers blur.",
     "category": null,
-    "check": "Phone makers' camera pages; Google Research blog on portrait mode"
+    "check": "Phone makers' camera pages; Google Research blog on portrait mode",
+    "props": [
+     "🤳",
+     "📷"
+    ]
    },
    "linked_long": "d13-long",
    "status": "planned",
@@ -1335,7 +1439,11 @@
     "wow": "That's why many mice struggle on glass: there's no texture to see.",
     "visual": "Underside view: light on the desk's texture as frames shift.",
     "category": "Computer",
-    "check": "Mouse sensor makers' pages; electronics references"
+    "check": "Mouse sensor makers' pages; electronics references",
+    "props": [
+     "🖱️",
+     "📷"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1363,7 +1471,11 @@
     "wow": "At normal air pressure, boiling water can't get hotter than 100°C, and the rice cooker uses that fact.",
     "visual": "Cutaways of a rice cooker, kettle and toaster with their switches glowing.",
     "category": "Kitchen",
-    "check": "Appliance makers' manuals; physics references on thermostats and Curie temperature"
+    "check": "Appliance makers' manuals; physics references on thermostats and Curie temperature",
+    "props": [
+     "🍚",
+     "🧲"
+    ]
    },
    "chapters": [
     "Rice cooker: the magnet that lets go",
@@ -1402,7 +1514,11 @@
     "wow": "The magnet is made to stop being magnetic just above the boiling point of water.",
     "visual": "Thermometer stuck at 100, then jumping; the magnet releases with a click.",
     "category": null,
-    "check": "Appliance makers' explanations; physics references on Curie temperature"
+    "check": "Appliance makers' explanations; physics references on Curie temperature",
+    "props": [
+     "🍚",
+     "🧲"
+    ]
    },
    "linked_long": "d15-long",
    "status": "planned",
@@ -1431,7 +1547,11 @@
     "wow": "The same kind of crystal works the other way round to make the beep in buzzers.",
     "visual": "A spring hammer strikes a crystal; a spark jumps a gap.",
     "category": "Home",
-    "check": "Physics references on piezoelectricity"
+    "check": "Physics references on piezoelectricity",
+    "props": [
+     "🔥",
+     "💎"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1459,7 +1579,11 @@
     "wow": "The disc is two metals stuck together that grow by different amounts when heated.",
     "visual": "The steam path glows; the disc snaps from a dome to a dip.",
     "category": null,
-    "check": "Kettle control makers (such as Strix); physics references on bimetallic strips"
+    "check": "Kettle control makers (such as Strix); physics references on bimetallic strips",
+    "props": [
+     "🫖",
+     "♨️"
+    ]
    },
    "linked_long": "d15-long",
    "status": "planned",
@@ -1485,10 +1609,14 @@
     "title": "How do traffic lights know a car is waiting?",
     "hook": "Some traffic lights change just for you. How do they know you're there?",
     "answer": "Many have a loop of wire buried in the road near the stop line. A car's metal body changes the loop's magnetic field, so the controller knows someone is waiting. Others use cameras or radar.",
-    "wow": "Look for rectangle-shaped cut lines in the road at the stop line: that's the loop.",
+    "wow": "Look for cut lines in the road near the stop line, often shaped like a rectangle or a diamond: that's usually the loop.",
     "visual": "Road cutaway: a buried wire loop glows as a car rolls over it.",
     "category": "Out and about",
-    "check": "US Federal Highway Administration guides on loop detectors"
+    "check": "US Federal Highway Administration guides on loop detectors",
+    "props": [
+     "🚦",
+     "🚗"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1516,7 +1644,11 @@
     "wow": "The grid is made of a metal oxide that carries electricity yet is almost completely clear.",
     "visual": "The glass peels back to show a glowing grid; a finger lights up crossing points.",
     "category": "Phone",
-    "check": "Display makers' technology pages; electronics references on capacitive touch"
+    "check": "Display makers' technology pages; electronics references on capacitive touch",
+    "props": [
+     "📱",
+     "👆"
+    ]
    },
    "chapters": [
     "The invisible grid under the glass",
@@ -1555,7 +1687,11 @@
     "wow": "Touchscreen gloves have conductive thread in the fingertips that carries the effect through.",
     "visual": "A finger's glow is blocked by a woolly glove; a conductive thread lights up.",
     "category": null,
-    "check": "Electronics references on capacitive touch"
+    "check": "Electronics references on capacitive touch",
+    "props": [
+     "🧤",
+     "📱"
+    ]
    },
    "linked_long": "d17-long",
    "status": "planned",
@@ -1584,7 +1720,11 @@
     "wow": "That second kind contains a speck of radioactive material, sealed and safe in normal use.",
     "visual": "Dark chamber: smoke particles scatter a beam onto a sensor.",
     "category": "Home",
-    "check": "US EPA or your national fire service pages on smoke alarms"
+    "check": "US EPA or your national fire service pages on smoke alarms",
+    "props": [
+     "🚨",
+     "💨"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1612,7 +1752,11 @@
     "wow": "Some phones and watches have a water lock mode that ignores touches.",
     "visual": "Raindrops land and each one lights a fake touch point on the grid.",
     "category": null,
-    "check": "Phone and watch makers' support pages"
+    "check": "Phone and watch makers' support pages",
+    "props": [
+     "💧",
+     "📱"
+    ]
    },
    "linked_long": "d17-long",
    "status": "planned",
@@ -1641,7 +1785,11 @@
     "wow": "Waving your phone in a figure 8 helps it ignore nearby magnets and metal.",
     "visual": "Earth's field lines flow through a phone; an arrow settles on north.",
     "category": "Phone",
-    "check": "Sensor makers' pages; phone support pages on compass calibration"
+    "check": "Sensor makers' pages; phone support pages on compass calibration",
+    "props": [
+     "🧭",
+     "📱"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1669,7 +1817,11 @@
     "wow": "Electric toothbrushes have charged this way for decades.",
     "visual": "The phone lifts away to reveal two coils with field lines pulsing between them.",
     "category": "Phone",
-    "check": "Wireless Power Consortium (Qi standard)"
+    "check": "Wireless Power Consortium (Qi standard)",
+    "props": [
+     "🔌",
+     "📱"
+    ]
    },
    "chapters": [
     "Electricity and magnetism: two sides of one force",
@@ -1708,7 +1860,11 @@
     "wow": "That's why newer chargers use magnets to snap the phone into place.",
     "visual": "Top view: two coil rings slide apart and the field lines fade.",
     "category": null,
-    "check": "Wireless Power Consortium (Qi2)"
+    "check": "Wireless Power Consortium (Qi2)",
+    "props": [
+     "🔌",
+     "🧲"
+    ]
    },
    "linked_long": "d19-long",
    "status": "planned",
@@ -1737,7 +1893,11 @@
     "wow": "The water that drips outside comes from your room's air: the cold coil pulls moisture out, like a cold glass on a hot day.",
     "visual": "Heat arrows travel from the room to the outdoor unit; droplets form on the coil.",
     "category": "Home",
-    "check": "energy.gov pages on air conditioners"
+    "check": "energy.gov pages on air conditioners",
+    "props": [
+     "❄️",
+     "🏠"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1765,7 +1925,11 @@
     "wow": "Heat is a battery's worst enemy, which is why phones protect themselves.",
     "visual": "Thermal-camera colours spread across the phone as the charging speed drops.",
     "category": null,
-    "check": "Wireless Power Consortium; phone makers' battery pages"
+    "check": "Wireless Power Consortium; phone makers' battery pages",
+    "props": [
+     "🔌",
+     "🌡️"
+    ]
    },
    "linked_long": "d19-long",
    "status": "planned",
@@ -1794,7 +1958,11 @@
     "wow": "Because it only needs the strongest notes, chatter and clinking cups barely matter.",
     "visual": "Sound turns into a star map; a matching constellation lights up.",
     "category": "Gadgets",
-    "check": "Avery Wang's 2003 paper on the Shazam algorithm"
+    "check": "Avery Wang's 2003 paper on the Shazam algorithm",
+    "props": [
+     "🎵",
+     "📱"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1822,7 +1990,11 @@
     "wow": "Blood looks red because it soaks up green light, which is exactly why watches use green.",
     "visual": "Wrist cross-section: green light flashes as blood vessels swell with each beat.",
     "category": "Wearables",
-    "check": "Apple and Samsung health-sensor pages; medical references on photoplethysmography"
+    "check": "Apple and Samsung health-sensor pages; medical references on photoplethysmography",
+    "props": [
+     "⌚",
+     "💓"
+    ]
    },
    "chapters": [
     "Heart rate with green light",
@@ -1861,7 +2033,11 @@
     "wow": "The lights can flash hundreds of times every second.",
     "visual": "Green pulses enter the skin; a graph of reflected light rises and falls.",
     "category": null,
-    "check": "Apple support page on Apple Watch heart rate"
+    "check": "Apple support page on Apple Watch heart rate",
+    "props": [
+     "⌚",
+     "💚"
+    ]
    },
    "linked_long": "d21-long",
    "status": "planned",
@@ -1890,7 +2066,11 @@
     "wow": "Locks with pins go back thousands of years, to wooden locks in ancient Egypt.",
     "visual": "Cutaway lock: the key slides in and the pins line up on a gold line.",
     "category": "Home",
-    "check": "Museum and lock-maker history pages"
+    "check": "Museum and lock-maker history pages",
+    "props": [
+     "🔑",
+     "🔒"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1918,7 +2098,11 @@
     "wow": "It studies the path your wrist takes and the force of the impact.",
     "visual": "The wrist's path traced in gold during a fall; an impact spike on a graph.",
     "category": null,
-    "check": "Apple and Samsung support pages on fall detection"
+    "check": "Apple and Samsung support pages on fall detection",
+    "props": [
+     "⌚",
+     "🆘"
+    ]
    },
    "linked_long": "d21-long",
    "status": "planned",
@@ -1947,7 +2131,11 @@
     "wow": "In 1854, Elisha Otis had his own lift's rope cut in front of a crowd to prove his safety brake worked.",
     "visual": "Shaft view: markers at each floor; the car slows and lines up.",
     "category": "Out and about",
-    "check": "Lift makers' history pages (such as Otis)"
+    "check": "Lift makers' history pages (such as Otis)",
+    "props": [
+     "🛗",
+     "🏢"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -1975,7 +2163,11 @@
     "wow": "Almost all internet traffic between continents travels through cables on the sea floor, not through satellites.",
     "visual": "A signal hops from phone to tower, then races as light along a cable on the ocean floor.",
     "category": "Internet",
-    "check": "TeleGeography submarine cable map; ITU"
+    "check": "TeleGeography submarine cable map; ITU",
+    "props": [
+     "🌐",
+     "📱"
+    ]
    },
    "chapters": [
     "Your phone to the tower: radio waves",
@@ -2014,7 +2206,11 @@
     "wow": "In the deep ocean, a cable can be about as thick as a garden hose.",
     "visual": "A cable unspools from a ship and sinks to the sea floor.",
     "category": null,
-    "check": "TeleGeography submarine cable map"
+    "check": "TeleGeography submarine cable map",
+    "props": [
+     "🌊",
+     "🌐"
+    ]
    },
    "linked_long": "d23-long",
    "status": "planned",
@@ -2043,7 +2239,11 @@
     "wow": "That's why it can work even when the screen is off and locked.",
     "visual": "A small chip glows alone; the big chip wakes when the phrase arrives.",
     "category": "Gadgets",
-    "check": "Apple Machine Learning Research article on Hey Siri; Google support pages"
+    "check": "Apple Machine Learning Research article on Hey Siri; Google support pages",
+    "props": [
+     "🗣️",
+     "📱"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2071,7 +2271,11 @@
     "wow": "The light can travel tens of kilometres before it needs a boost.",
     "visual": "A glowing beam zig-zags inside a glass thread around a bend.",
     "category": null,
-    "check": "ITU; fibre optic references"
+    "check": "ITU; fibre optic references",
+    "props": [
+     "💡",
+     "🎬"
+    ]
    },
    "linked_long": "d23-long",
    "status": "planned",
@@ -2100,7 +2304,11 @@
     "wow": "Satellites have run on solar panels since 1958.",
     "visual": "Light hits silicon and electrons stream into a wire.",
     "category": "Energy",
-    "check": "energy.gov solar pages; NASA history (Vanguard 1)"
+    "check": "energy.gov solar pages; NASA history (Vanguard 1)",
+    "props": [
+     "☀️",
+     "⚡"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2128,7 +2336,11 @@
     "wow": "Heat ages a battery faster than almost anything else.",
     "visual": "Glowing ions swim between two layers; the layers slowly crack over the years.",
     "category": "Phone",
-    "check": "Battery University; Apple and Samsung battery pages"
+    "check": "Battery University; Apple and Samsung battery pages",
+    "props": [
+     "🔋",
+     "📱"
+    ]
    },
    "chapters": [
     "What's inside a lithium-ion battery",
@@ -2167,7 +2379,11 @@
     "wow": "That's why a phone can shut down in the cold while still showing charge left.",
     "visual": "Ions crawl through icy blue, then speed up as it warms.",
     "category": null,
-    "check": "Battery University; phone makers' temperature guidance"
+    "check": "Battery University; phone makers' temperature guidance",
+    "props": [
+     "🥶",
+     "🔋"
+    ]
    },
    "linked_long": "d25-long",
    "status": "planned",
@@ -2196,7 +2412,11 @@
     "wow": "Many keys also have a backup chip that lets the car start even when the key's battery is dead.",
     "visual": "Codes scroll like a combination lock, each used once.",
     "category": "Car",
-    "check": "Car makers' owner manuals; electronics references on rolling codes"
+    "check": "Car makers' owner manuals; electronics references on rolling codes",
+    "props": [
+     "🚗",
+     "🔑"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2224,7 +2444,11 @@
     "wow": "Your phone can learn your routine and finish charging just before your alarm.",
     "visual": "The charge bar pauses at 80% overnight and finishes at sunrise.",
     "category": null,
-    "check": "Apple and Google support pages on optimised and adaptive charging"
+    "check": "Apple and Google support pages on optimised and adaptive charging",
+    "props": [
+     "🔋",
+     "🌙"
+    ]
    },
    "linked_long": "d25-long",
    "status": "planned",
@@ -2253,7 +2477,11 @@
     "wow": "Under ultraviolet light, real banknote paper stays dull while ordinary paper glows bright.",
     "visual": "A banknote slides past sensors; hidden marks glow under UV.",
     "category": "Money",
-    "check": "Your central bank's banknote security pages (such as the Central Bank of Sri Lanka)"
+    "check": "Your central bank's banknote security pages (such as the Central Bank of Sri Lanka)",
+    "props": [
+     "💵",
+     "🔍"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2281,7 +2509,11 @@
     "wow": "There is no yellow light on your screen: yellow is red and green shining together.",
     "visual": "Macro zoom from a photo into glowing red, green and blue subpixels.",
     "category": "Home",
-    "check": "Display makers' technology pages; colour science references"
+    "check": "Display makers' technology pages; colour science references",
+    "props": [
+     "🎨",
+     "📱"
+    ]
    },
    "chapters": [
     "Pixels and subpixels",
@@ -2320,7 +2552,11 @@
     "wow": "Try it: a drop of water on the screen works like a magnifying glass.",
     "visual": "A water droplet magnifies the subpixels.",
     "category": null,
-    "check": "Colour science references"
+    "check": "Colour science references",
+    "props": [
+     "🟥",
+     "🎨"
+    ]
    },
    "linked_long": "d27-long",
    "status": "planned",
@@ -2349,7 +2585,11 @@
     "wow": "Each nozzle can fire thousands of droplets every second.",
     "visual": "Nozzle cutaway: a bubble forms and a droplet flies onto paper.",
     "category": "Computer",
-    "check": "Printer makers' technology pages (such as HP or Canon)"
+    "check": "Printer makers' technology pages (such as HP or Canon)",
+    "props": [
+     "🖨️",
+     "🖋️"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2377,7 +2617,11 @@
     "wow": "On an OLED screen, true black is simply a pixel that's turned off.",
     "visual": "Two phones side by side: one with pixels switching off, one with a backlight glowing behind black.",
     "category": null,
-    "check": "Display makers' pages; independent battery tests"
+    "check": "Display makers' pages; independent battery tests",
+    "props": [
+     "🌙",
+     "🔋"
+    ]
    },
    "linked_long": "d27-long",
    "status": "planned",
@@ -2406,7 +2650,11 @@
     "wow": "A thumbnail-sized chip can hold hundreds of billions of these tiny traps.",
     "visual": "Electrons locked in tiny cages across a chip grid.",
     "category": "Computer",
-    "check": "Memory makers' pages (such as Micron or Samsung) on flash memory"
+    "check": "Memory makers' pages (such as Micron or Samsung) on flash memory",
+    "props": [
+     "💾",
+     "⚡"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2434,7 +2682,11 @@
     "wow": "QR codes were invented in 1994 to track car parts in Japanese factories.",
     "visual": "A QR code builds square by square; a logo drops into the middle.",
     "category": "Everyday objects",
-    "check": "Denso Wave (the QR code inventor) official site"
+    "check": "Denso Wave (the QR code inventor) official site",
+    "props": [
+     "🔳",
+     "📱"
+    ]
    },
    "chapters": [
     "Where QR codes came from",
@@ -2473,7 +2725,11 @@
     "wow": "At the highest setting, about 30% of a code can be missing.",
     "visual": "Covered squares are rebuilt from glowing clues.",
     "category": null,
-    "check": "Denso Wave official QR code site"
+    "check": "Denso Wave official QR code site",
+    "props": [
+     "🔳",
+     "🏷️"
+    ]
    },
    "linked_long": "d29-long",
    "status": "planned",
@@ -2502,7 +2758,11 @@
     "wow": "Old glowing watch hands used radioactive radium paint. Today's stickers just store ordinary light.",
     "visual": "Stars charge up with light, then glow slowly in the dark.",
     "category": "Home",
-    "check": "Chemistry references on phosphorescence"
+    "check": "Chemistry references on phosphorescence",
+    "props": [
+     "⭐",
+     "✨"
+    ]
    },
    "status": "planned",
    "video": null,
@@ -2530,7 +2790,11 @@
     "wow": "The fourth corner has no big square on purpose, so the phone knows which way is up.",
     "visual": "Camera view locks onto three squares; the code rotates into place.",
     "category": null,
-    "check": "Denso Wave official QR code site"
+    "check": "Denso Wave official QR code site",
+    "props": [
+     "🔳",
+     "📱"
+    ]
    },
    "linked_long": "d29-long",
    "status": "planned",

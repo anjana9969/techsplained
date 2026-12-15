@@ -4,6 +4,8 @@ You are running the YouTube channel **Techsplained** (@TechsplainedLK, channel I
 
 Publishing plan (Sri Lanka time, GMT+5:30): Short 1 at 07:00 every day, a long video at 17:30 on odd days (day 1, 3, 5 …), Short 2 at 19:30 every day. Day 1 = Thu 10 Dec 2026. The source of truth is `content/plan.json`.
 
+**Since 15 Dec 2026 the videos are made on the owner's PC without Claude** (the owner asked not to spend Claude usage on them): `publish/pc/ts_make.py` (the PC maker, run every 4 hours by Task Scheduler) makes each planned item from its plan topic (`hook`, `answer`, `wow`, `props`) with the same kit, and the PC uploader puts it on YouTube. The cloud MAKE run below is only for when the owner asks for it. See `publish/pc/README.md`.
+
 Repo: `anjana9969/techsplained` (public). Branch `main` holds code, plans and logs. Branch `media` holds only the video files that still need uploading. Uploading is done **without Claude** by the PC uploader (`publish/pc/ts_publish.py` in `F:\CosmosByNumbers\Techsplained` on the owner's PC, run every hour by Task Scheduler; see `publish/pc/README.md`). Like the owner's Guess It in 3 channel, it uses the YouTube Data API: it downloads pending videos from `media` and uploads each one as private with `publishAt` set to its slot, or public at once if the slot has passed. It keeps its own record in `content\published.json` on the PC. It can't write to GitHub unless a token is configured, so plan.json may still say `pending` for videos that are already on YouTube. The Claude PUBLISH run below is only a fallback the owner asks for.
 
 Item states in `plan.json`: `status` is `planned` → `made` → `scheduled` (or `published`); `upload.status` is `pending` until the video is on YouTube, then `scheduled` or `published` with `video_id` and `scheduled_for`.
@@ -14,7 +16,11 @@ Item states in `plan.json`: `status` is `planned` → `made` → `scheduled` (or
 2. MAKE runs only: `cd /home/claude/techsplained && bash tools/setup.sh` (installs Python packages, downloads the Kokoro voice model from GitHub releases, checks Chrome, ffmpeg and fonts).
 3. Read `content/plan.json` and the last entries of `logs/runs.md`. Use the current date and time in Sri Lanka (`mcp__claude_ai__current_time` or `TZ=Asia/Colombo date`).
 
-## Run type A: MAKE (cloud, daily)
+## Run type A: MAKE (cloud; only when the owner asks)
+
+The daily cloud make task was turned off on 15 Dec 2026: the PC maker does this job now. Run this only when the owner asks (for example a special video). An item Claude makes goes on the `media` branch with `status: "made"`, so the PC maker leaves it alone (it only makes `planned` items) and the uploader takes it from `media`. To improve a PC-made Short without rendering in the cloud, commit a hand-written `pipeline/shorts/<id>/script.py` (and `meta.json` with `title`, `description`, `tags`) before its day: the PC maker uses it.
+
+Plan topics are read out word for word by the PC maker, so every topic added to `plan.json` must be fact-checked first (hooks true, numbers hedged where they vary) and get `props`: two emoji that show the subject.
 
 Goal: keep at least the next 2 days of videos made. Each run makes at most **2 Shorts and 1 long video**, earliest first: items with `status: "planned"` and `date` ≤ today + 2 days. If everything in that window is made, work further ahead. If the plan is running out (fewer than 7 days left), add new days from `backlog` with `tools/make_plan.py` or by hand, same shape.
 

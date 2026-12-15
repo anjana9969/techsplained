@@ -265,6 +265,35 @@ def test_runs():
         print('10. check')
         check(run('check') == 0, 'check passes with a connection')
         check(run('check', yt=not_connected) == 1, 'check fails without a connection')
+
+        print('11. Videos made on this PC (ts_make.py: content/made.json)')
+        p = json.loads(repo.text('content/plan.json'))
+        extra = json.loads(json.dumps(items[2]))
+        extra.update(id='tst-7', status='planned', video=None, title=None, upload={'status': 'pending', 'video_id': None, 'scheduled_for': None, 'note': None})
+        p['items'].append(extra)
+        repo.set_text('content/plan.json', json.dumps(p, indent=1, ensure_ascii=False))
+        (home / 'made').mkdir(exist_ok=True)
+        (home / 'made/tst-7.mp4').write_bytes(os.urandom(54_321))
+        (home / 'made/tst-0.mp4').write_bytes(os.urandom(1_000))
+        rows = [{'id': 'tst-7', 'kind': 'short', 'date': extra['date'], 'time': extra['time'], 'title': 'Made on the PC 🛰️ #shorts',
+                 'description': 'From the plan topic.', 'tags': ['pc'], 'file': 'made/tst-7.mp4'},
+                {'id': 'tst-0', 'kind': 'short', 'date': items[0]['date'], 'time': items[0]['time'], 'title': 'Duplicate of an uploaded one',
+                 'description': '', 'tags': [], 'file': 'made/tst-0.mp4'},
+                {'id': 'x20990101-s1', 'kind': 'short', 'date': '2099-01-01', 'time': '07:00', 'title': 'Missing file', 'description': '',
+                 'tags': [], 'file': 'made/missing.mp4'}]
+        (home / 'content/made.json').write_text(json.dumps(rows), encoding='utf-8')
+        n = len(fake.uploads)
+        check(run('check') == 0 and 'tst-7 (made on this PC)' in (home / 'logs/uploader.log').read_text(encoding='utf-8'), 'check lists the PC-made video')
+        code = run()
+        check(code == 0 and len(fake.uploads) == n + 1, 'one upload: the PC-made video only (not an uploaded id, not a missing file)')
+        if len(fake.uploads) == n + 1:
+            u = fake.uploads[-1]
+            check(u['size'] == 54_321 and u['body']['snippet']['title'] == 'Made on the PC 🛰️ #shorts', 'its own file and title from made.json')
+            check(u['body']['status'].get('publishAt'), 'scheduled for its slot')
+        check(published()[-1]['id'] == 'tst-7' and (home / 'made/tst-7.mp4').exists(), 'recorded in published.json; the file stays for ts_make.py to tidy')
+        check(plan_now()['tst-7']['status'] == 'scheduled', 'with a token: plan.json shows it scheduled')
+        n = len(fake.uploads)
+        check(run() == 0 and len(fake.uploads) == n, 'never uploaded twice')
     finally:
         mock.stop()
         shutil.rmtree(home, ignore_errors=True)
