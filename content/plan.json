@@ -659,17 +659,35 @@
     "check": "EMVCo pages on cryptograms and tokenisation"
    },
    "linked_long": "d05-long",
-   "status": "planned",
-   "video": null,
-   "title": null,
-   "description": null,
-   "tags": null,
+   "status": "made",
+   "video": "videos/d06-s2.mp4",
+   "title": "Could someone copy your card when you tap to pay? 💳 #shorts",
+   "description": "Every time you tap, the chip in your card uses a secret key that never leaves the chip to make a brand-new code for that one payment, mixed from details like the amount and a random number from the card machine. Your bank checks the code, and each code only works once, so a recorded tap can't be used to pay again. A reader held right up to a card might grab its number, but not the secret key or the security code on the back. Most phone wallets go further and send a stand-in number, called a token, instead of your real card number.\n\nNew Shorts every day. Subscribe for more hidden tech!\nNarration: AI voice. Animation: made by Techsplained.\n\n#techsplained #howitworks #everydaytech #science #shorts",
+   "tags": [
+    "contactless card",
+    "is contactless safe",
+    "can contactless cards be copied",
+    "card skimming",
+    "one-time code",
+    "emv chip",
+    "cryptogram",
+    "tap to pay",
+    "payment token",
+    "phone wallet",
+    "how it works",
+    "everyday tech",
+    "technology explained",
+    "science explained",
+    "techsplained",
+    "tech facts"
+   ],
    "upload": {
     "status": "pending",
     "video_id": null,
     "scheduled_for": null,
     "note": null
-   }
+   },
+   "project": "pipeline/shorts/d06-s2"
   },
   {
    "id": "d07-s1",
