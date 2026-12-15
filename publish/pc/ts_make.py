@@ -410,7 +410,7 @@ have has had having of to in on at by for from with without into onto over under
 your you you're we our us they their them he she his her i me my not no yes all any some many most more much very just only also too
 can can't could would should will won't may might must what what's when where which who whom why how here there now ever even still
 like each every one other others same such own both few lots lot get gets got make makes made way ways thing things inside outside
-let's let lets really almost about around'''.split())
+let's let lets really almost about around that's here's there's what's who's we're they're i'm you'll we'll you've it'll'''.split())
 
 EMO = {
     'phone': '📱', 'smartphone': '📱', 'screen': '📱', 'touchscreen': '📱', 'app': '📱', 'apps': '📱', 'card': '💳', 'bank': '🏦', 'money': '💰',
@@ -810,34 +810,43 @@ def make_short(src, it, env, force=False):
 
 # ---------- a long video: a compilation of recent Shorts ----------
 
-def compile_candidates(src, plan, made_rows, state):
-    """Recent Shorts whose project can be rendered here, newest first, not yet in a long video."""
-    tree = src.tree()
-    used = set(state.get('compiled', []))
-    for p in tree:
-        if p.startswith('pipeline/longs/') and p.endswith('.json'):
+def compile_counts(src, state):
+    """How many long videos each Short is already in (the cloud-made long videos count too)."""
+    counts = dict(state.get('compiled_counts') or {})
+    for proj in state.get('compiled', []):  # older state files
+        counts.setdefault(proj, 1)
+    for p in src.tree():
+        if p.startswith('pipeline/longs/') and p.endswith('.json') and not p.endswith(tuple(f'{k}.json' for k in state.get('my_longs', []))):
             try:
                 for seg in json.loads(src.text(p)).get('segments', []):
-                    used.add(seg.get('project'))
+                    counts[seg.get('project')] = max(counts.get(seg.get('project'), 0), 1)
             except Exception:
                 pass
-    by_id = {it['id']: it for it in plan.get('items', [])}
+    return counts
+
+
+def compile_candidates(src, plan, made_rows, state):
+    """Shorts whose project can be rendered here and that are in fewer than 2 long videos: the ones in none
+    first, newest first. (A long video every 2 days needs about 8 Shorts, and 4 new ones come in that time.)"""
+    tree = src.tree()
+    counts = compile_counts(src, state)
     out = []
     for r in made_rows:  # made on this PC
-        if r.get('kind') == 'short' and (PIPE / 'shorts' / r['id'] / 'timeline.json').exists() and r['id'] not in used:
+        if r.get('kind') == 'short' and (PIPE / 'shorts' / r['id'] / 'timeline.json').exists():
             out.append((r['date'] + ' ' + r['time'], r['id'], r['title'], 'local'))
     for it in plan.get('items', []):  # made by the cloud runs (their projects are in the repo)
         proj = (it.get('project') or '').split('/')[-1]
-        if it.get('kind') != 'short' or it.get('status') not in ('made', 'scheduled', 'published') or not proj or proj in used:
+        if it.get('kind') != 'short' or it.get('status') not in ('made', 'scheduled', 'published') or not proj:
             continue
         has_scenes = f'pipeline/shorts/{proj}/scenes.js' in tree or f'pipeline/shorts/{proj}/auto.js' in tree
         if has_scenes and f'pipeline/shorts/{proj}/voice.wav' in tree and it.get('title'):
             out.append((it['date'] + ' ' + it['time'], proj, it['title'], 'repo'))
     seen, uniq = set(), []
     for row in sorted(out, reverse=True):
-        if row[1] not in seen:
+        if row[1] not in seen and counts.get(row[1], 0) < 2:
             seen.add(row[1])
             uniq.append(row)
+    uniq.sort(key=lambda r: counts.get(r[1], 0))  # stable: newest first within each count
     return uniq
 
 
@@ -877,7 +886,8 @@ def make_long(src, it, plan, made_rows, state, env):
             break
     if total < 200:
         raise RuntimeError(f'not enough Shorts for a long video yet ({len(picked)} Shorts, {total:.0f} s; it needs about 3.5 minutes)')
-    picked.reverse()  # oldest first
+    order = {c[1]: c[0] for c in cands}
+    picked.sort(key=lambda x: order.get(x[0], ''))  # oldest first
     n = len(picked)
     props = []
     for proj, title, _ in picked:
@@ -912,12 +922,14 @@ def make_long(src, it, plan, made_rows, state, env):
     os.replace(tmp, final)
     shutil.rmtree(PIPE / 'build_long' / f'{pid}.tmp', ignore_errors=True)
     shutil.rmtree(PIPE / 'build_long' / pid, ignore_errors=True)
-    emo = props[0] if props else '🔍'
-    title = f'{n} hidden tech secrets in everyday things (part {part}) {emo}'
+    title = f'{n} hidden tech secrets in everyday things (part {part}) 🔍'
     desc = (f'{n} quick explainers in one video: the hidden tech inside things you use every day, from our Shorts.'
             + (f'\n\nChapters:\n{chap}' if chap else '') + FOOTER)
     tags = ['hidden tech', 'everyday tech compilation', 'how things work'] + CHANNEL_TAGS
-    state.setdefault('compiled', []).extend(p for p, _, _ in picked)
+    counts = state.setdefault('compiled_counts', compile_counts(src, state))
+    for p, _, _ in picked:
+        counts[p] = counts.get(p, 0) + 1
+    state.setdefault('my_longs', []).append(pid)
     state['compilation_count'] = part
     return {'id': pid, 'kind': 'long', 'date': it['date'], 'time': it['time'], 'title': title, 'description': desc, 'tags': tags,
             'file': f'made/{pid}.mp4', 'duration': round(vdur, 1), 'lufs': lufs, 'size': final.stat().st_size, 'source': 'compilation',
